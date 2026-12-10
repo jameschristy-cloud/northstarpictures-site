@@ -572,18 +572,28 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
 .hero-art:hover .play.sm{transform:scale(1.1);background:rgba(224,20,30,.85)}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(3,4,8,.94);display:none;align-items:center;justify-content:center;padding:24px}
 .modal.open{display:flex}
-.modal .box{width:min(1100px,100%)}
+.modal .box{width:min(1100px,100%);width:min(1100px,100%,calc((100vh - 150px)*16/9));width:min(1100px,100%,calc((100dvh - 150px)*16/9))}
 .modal .frame{margin-top:0}.modal .frame::before,.modal .frame::after{content:none}
 .modal .subs,.modal .subctl{display:none}
-.modal.bigsubs .subctl{display:flex;gap:10px;justify-content:center;margin-top:14px}
-.subctl button,.subctl select{min-height:46px;padding:0 14px;background:#10131d;color:#fff;border:1px solid #556;font-size:16px;cursor:pointer}
+.modal.bigsubs .subctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.subctl button,.subctl select{min-height:46px;padding:0 14px;background:#10131d;color:#fff;border:1px solid #556;font-size:16px;white-space:nowrap;cursor:pointer}
 .modal.bigsubs{padding:12px;background:#000}
 .modal.bigsubs .subs{display:block;min-height:4.2em;margin-top:8px;color:#fff;font-weight:700;font-size:clamp(24px,8vw,40px);line-height:1.4;text-align:center;text-wrap:balance;word-break:auto-phrase}
 .modal .x{position:absolute;top:18px;right:22px;background:none;border:1px solid var(--line);color:var(--bone);font:700 14px var(--display);letter-spacing:.2em;padding:10px 16px;cursor:pointer}
+@media (orientation:landscape) and (max-height:600px){
+.modal,.modal.bigsubs{padding:0}
+.modal .box{position:relative;width:100%;height:100%}
+.modal .frame{aspect-ratio:auto;width:100%;height:100%;border:0}
+.modal .x{top:8px;right:12px;z-index:2;background:rgba(0,0,0,.6)}
+.modal.bigsubs .subs{position:absolute;left:0;right:0;bottom:6px;z-index:2;min-height:0;margin:0;font-size:clamp(22px,8vh,36px);line-height:1.3;text-shadow:0 0 4px #000,0 0 8px #000,0 2px 2px #000;pointer-events:none}
+.modal.bigsubs .subctl{position:fixed;top:8px;left:12px;z-index:2;margin:0}
+.modal.bigsubs .subctl button,.modal.bigsubs .subctl select{min-height:40px;font-size:14px}
+.modal.playing .x,.modal.playing .subctl{opacity:0;pointer-events:none;transition:opacity .3s}
+}
 </style>
 <div class="modal" id="tmodal" role="dialog" aria-modal="true" aria-label="KAIJU teaser">
   <button class="x" type="button" data-en="CLOSE" data-ja="閉じる">CLOSE</button>
-  <div class="box"><div class="frame" id="tframe"><iframe id="tvid" title="KAIJU teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe></div><div class="subs" id="tsubs"></div><div class="subctl"><button type="button" id="tsubon"></button><select id="tsublang"></select></div></div>
+  <div class="box"><div class="frame" id="tframe"><iframe id="tvid" title="KAIJU teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe></div><div class="subs" id="tsubs"></div><div class="subctl"><button type="button" id="tsubon"></button><select id="tsublang"></select><button type="button" id="tfull"></button></div></div>
 </div>
 <script>
 (function(){
@@ -674,10 +684,10 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
       'th':['ไทย','เราถูกหลอกให้มาที่นี่','เราไม่ควรยุ่งกับเรื่องนี้','เราจะพาทุกคนออกไปจากที่นี่'],
       'vi':['Tiếng Việt','Họ đã lừa chúng ta đến đây.','Lẽ ra chúng ta không nên dây vào chuyện này.','Chúng ta sẽ đưa tất cả mọi người ra khỏi đây.']
     };
-    var big=false,lang='en',on=true,cur=0,offTries=0,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang');
+    var state=-1,hideT=0,big=false,lang='en',on=true,cur=0,offTries=0,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull');
     Object.keys(SUBS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SUBS[k][0];sel.appendChild(o);});
     function paint(){var text='';if(on)TIMES.forEach(function(q,i){if(cur>=q[0]&&cur<q[1])text=SUBS[lang][i+1];});if(subs.textContent!==text)subs.textContent=text;}
-    function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;}
+    function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;full.textContent=document.fullscreenElement?(ja?'全画面を終了':'Exit full screen'):(ja?'全画面':'Full screen');full.hidden=!m.requestFullscreen;}
     function store(k,x){try{localStorage.setItem(k,x);}catch(e){}}
     btn.addEventListener('click',function(){on=!on;store('nsp-sub-on',on?'1':'0');labels();paint();});
     sel.addEventListener('change',function(){lang=sel.value;on=true;store('nsp-sub-lang',lang);store('nsp-sub-on','1');labels();paint();});
@@ -686,15 +696,19 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
     window.addEventListener('message',function(e){
       if(!big||e.source!==v.contentWindow||e.origin!=='https://www.youtube-nocookie.com')return;
       var d;try{d=JSON.parse(e.data);}catch(x){return;}
+      var st=d&&d.info&&d.info.playerState;if(typeof st==='number'&&st!==state){state=st;clearTimeout(hideT);if(st===1)hideT=setTimeout(function(){m.classList.add('playing');},2500);else m.classList.remove('playing');}
       var t=d&&d.info&&d.info.currentTime;if(typeof t!=='number')return;
       if(t>0&&offTries<12){offTries++;['captions','cc'].forEach(function(n){say({event:'command',func:'unloadModule',args:[n]});});}
       cur=t;paint();
     });
+    function goFull(){if(!m.requestFullscreen)return;var p=m.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}
+    full.addEventListener('click',function(){if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}else goFull();});
+    document.addEventListener('fullscreenchange',function(){if(big)labels();});
     function open(){var site=document.documentElement.lang==='ja'?'ja':'en';lang=site;on=true;
       try{var p=localStorage.getItem('nsp-sub-lang');if(p&&Object.prototype.hasOwnProperty.call(SUBS,p))lang=p;on=localStorage.getItem('nsp-sub-on')!=='0';}catch(e){}
-      big=window.matchMedia('(max-width:700px) and (orientation:portrait)').matches;offTries=0;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
-      v.src='https://www.youtube-nocookie.com/embed/OqWrJIDjTZs?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl='+site+'&cc_lang_pref='+(big?lang:site)+(big&&!on?'':'&cc_load_policy=1')+(big?'&fs=0&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');m.classList.add('open');m.querySelector('.x').focus();}
-    function close(){m.classList.remove('open');big=false;subs.textContent='';v.src='about:blank';}
+      big=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:600px) and (pointer:coarse)').matches;offTries=0;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
+      v.src='https://www.youtube-nocookie.com/embed/OqWrJIDjTZs?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl='+site+'&cc_lang_pref='+(big?lang:site)+(big&&!on?'':'&cc_load_policy=1')+(big?'&fs=0&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');m.classList.add('open');m.querySelector('.x').focus();if(big)goFull();}
+    function close(){clearTimeout(hideT);state=-1;m.classList.remove('playing');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';v.src='about:blank';}
         document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-teaser]');if(a){e.preventDefault();open();}});
     m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
