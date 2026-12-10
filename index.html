@@ -691,6 +691,7 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
       'en':['English','We were sent here on a lie.','We shouldn’t be messing with this.','We’re going to get everybody out.'],
       'ja':['日本語','任務は嘘だったんだ。','これ以上関わるべきじゃない。','全員をここから連れ出す。'],
       'zh-Hant':['繁體中文','我們是被謊言騙到這裡來的。','我們不該招惹這個東西。','我們會把所有人都帶出去。'],
+      'zh-Hans':['简体中文','我们是被谎言骗到这里来的。','我们不该招惹这个东西。','我们会把所有人都带出去。'],
       'ko':['한국어','우린 거짓말에 속아서 여기까지 온 거야.','이런 건 건드리면 안 돼.','다 같이 여기서 빠져나간다.'],
       'es':['Español','Nos mandaron aquí con una mentira.','No deberíamos meternos con esto.','Vamos a sacar a todos de aquí.'],
       'pt':['Português','Mandaram a gente até aqui com mentiras.','A gente não devia mexer com isso.','Vamos tirar todo mundo daqui.'],
@@ -701,12 +702,17 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
       'fil':['Filipino','Nilinlang tayo para dalhin dito.','Hindi tayo dapat nakikialam dito.','Ilalabas natin ang lahat dito.'],
       'th':['ไทย','เราถูกหลอกให้มาที่นี่','เราไม่ควรยุ่งกับเรื่องนี้','เราจะพาทุกคนออกไปจากที่นี่'],
       'vi':['Tiếng Việt','Họ đã lừa chúng ta đến đây.','Lẽ ra chúng ta không nên dây vào chuyện này.','Chúng ta sẽ đưa tất cả mọi người ra khỏi đây.'],
-      'ru':['Русский','Нас отправили сюда обманом.','Не надо нам в это лезть.','Мы всех отсюда вытащим.']
+      'ru':['Русский','Нас отправили сюда обманом.','Не надо нам в это лезть.','Мы всех отсюда вытащим.'],
+      'hi':['हिन्दी','हमें झूठ बोलकर यहाँ भेजा गया था।','हमें इससे छेड़छाड़ नहीं करनी चाहिए।','हम सबको यहाँ से निकालेंगे।'],
+      'ar':['العربية','أُرسلنا إلى هنا بناءً على كذبة.','لا ينبغي أن نعبث بهذا.','سنُخرج الجميع من هنا.'],
+      'tr':['Türkçe','Buraya yalan söylenerek gönderildik.','Buna bulaşmamalıyız.','Herkesi buradan çıkaracağız.'],
+      'nl':['Nederlands','Ze hebben ons onder valse voorwendselen hierheen gestuurd.','We moeten hier niet mee rommelen.','We krijgen iedereen hier weg.'],
+      'pl':['Polski','Wysłano nas tu pod fałszywym pretekstem.','Nie powinniśmy się w to mieszać.','Wyciągniemy stąd wszystkich.']
     };
     var state=-1,hideT=0,big=false,lang='en',on=true,cur=0,offTries=0,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull'),zoom=document.getElementById('tzoom');
     Object.keys(SUBS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SUBS[k][0];sel.appendChild(o);});
     function paint(){var text='';if(on)TIMES.forEach(function(q,i){if(cur>=q[0]&&cur<q[1])text=SUBS[lang][i+1];});if(subs.textContent!==text)subs.textContent=text;}
-    function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;full.textContent=document.fullscreenElement?(ja?'全画面を終了':'Exit full screen'):(ja?'全画面':'Full screen');full.hidden=!m.requestFullscreen;zoom.textContent=m.classList.contains('zoom')?(ja?'ワイド表示':'Widescreen'):(ja?'拡大':'Enlarge');}
+    function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;subs.dir=lang==='ar'?'rtl':'ltr';full.textContent=document.fullscreenElement?(ja?'全画面を終了':'Exit full screen'):(ja?'全画面':'Full screen');full.hidden=!m.requestFullscreen;zoom.textContent=m.classList.contains('zoom')?(ja?'ワイド表示':'Widescreen'):(ja?'拡大':'Enlarge');}
     function store(k,x){try{localStorage.setItem(k,x);}catch(e){}}
     btn.addEventListener('click',function(){on=!on;store('nsp-sub-on',on?'1':'0');labels();paint();});
     sel.addEventListener('change',function(){lang=sel.value;on=true;store('nsp-sub-lang',lang);store('nsp-sub-on','1');labels();paint();});
