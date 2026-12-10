@@ -54,6 +54,13 @@ html[lang=ja] .sec h1{word-break:auto-phrase;font-size:clamp(34px,9vw,80px);max-
 @media (max-width:700px),(max-height:600px) and (pointer:coarse){.watch{display:none}}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}@media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{border:1px solid var(--line);padding:0 0 24px}.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}.card>*:not(img){margin:14px 22px 0}.card h2{font-family:var(--display);font-size:30px;line-height:1.15}.card p{color:var(--mute)}
+/* menu: fit on one screen, page stays put */
+html.menu-open{overflow:hidden}
+.drawer-bg{touch-action:none}
+.drawer-panel{overflow-y:auto;overscroll-behavior:contain;gap:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom))}
+.drawer-panel>*{flex:none}
+.drawer-x{margin-bottom:4px;padding:8px 14px}
+.drawer-panel .dl{font-size:clamp(18px,3.4vh,26px);line-height:1.25;padding:clamp(7px,1.5vh,14px) 0}
 '''
 (OUT / 'site.css').write_text(css)
 
@@ -63,7 +70,9 @@ teaser = js[js.index('  (function(){\n    var m=document.getElementById(\'tmodal
 extra = '''
 (function(){
   var d=document.getElementById('drawer'),b=document.getElementById('menubtn');
-  function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');d.inert=!o;b.setAttribute('aria-expanded',o?'true':'false');}
+  function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');d.inert=!o;b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('menu-open',o);}
+  var p=d.querySelector('.drawer-panel');
+  d.addEventListener('touchmove',function(e){if(!p.contains(e.target)||p.scrollHeight<=p.clientHeight)e.preventDefault();},{passive:false});
   d.inert=true;
   b.addEventListener('click',function(){set(true);});
   d.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a.dl'))set(false);});

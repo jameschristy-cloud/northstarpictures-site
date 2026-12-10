@@ -71,7 +71,9 @@
 
 (function(){
   var d=document.getElementById('drawer'),b=document.getElementById('menubtn');
-  function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');d.inert=!o;b.setAttribute('aria-expanded',o?'true':'false');}
+  function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');d.inert=!o;b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('menu-open',o);}
+  var p=d.querySelector('.drawer-panel');
+  d.addEventListener('touchmove',function(e){if(!p.contains(e.target)||p.scrollHeight<=p.clientHeight)e.preventDefault();},{passive:false});
   d.inert=true;
   b.addEventListener('click',function(){set(true);});
   d.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a.dl'))set(false);});
