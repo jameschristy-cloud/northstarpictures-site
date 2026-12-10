@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>North Star Pictures</title>
 <script>
 (function(){
   var p=location.pathname.toLowerCase().split('/').filter(Boolean);
-  var map={news:'news',film:'film',films:'film',stills:'stills',gallery:'stills',contact:'contact',support:'support','support-us':'support',newsletter:'support',privacy:'privacy',disclaimer:'disclaimer'};
+  var map={news:'/news/',film:'/films/',films:'/films/',stills:'/gallery/',gallery:'/gallery/',contact:'/contact/',support:'/kickstarter/','support-us':'/kickstarter/',newsletter:'/kickstarter/',clients:'/services/',studio:'/company/',about:'/company/',privacy:'/privacy/',disclaimer:'/disclaimer/'};
   var to='/';
-  for(var i=p.length-1;i>=0;i--){if(map.hasOwnProperty(p[i])){to='/#'+map[p[i]];break;}}
+  for(var i=p.length-1;i>=0;i--){if(map.hasOwnProperty(p[i])){to=map[p[i]];break;}}
   location.replace(to);
 })();
 </script>

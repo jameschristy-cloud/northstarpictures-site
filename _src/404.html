@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North Star Pictures</title>
+<script>
+(function(){
+  var p=location.pathname.toLowerCase().split('/').filter(Boolean);
+  var map={news:'news',film:'film',films:'film',stills:'stills',gallery:'stills',contact:'contact',support:'support','support-us':'support',newsletter:'support',privacy:'privacy',disclaimer:'disclaimer'};
+  var to='/';
+  for(var i=p.length-1;i>=0;i--){if(map.hasOwnProperty(p[i])){to='/#'+map[p[i]];break;}}
+  location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+<style>body{margin:0;background:#000;color:#ece8e0;font-family:system-ui,sans-serif;text-align:center;padding:20vh 20px}a{color:#ff7a3d}</style>
+</head>
+<body><p><a href="/">North Star Pictures</a></p></body>
+</html>

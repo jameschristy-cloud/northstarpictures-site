@@ -9,780 +9,86 @@ gtag('js',new Date());gtag('config','G-4W6HLNF41G');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';var l=document.documentElement.lang;
 if(a.hasAttribute('data-teaser'))gtag('event','teaser_play',{page_language:l});
 else if(h.indexOf('/newsletter')>-1)gtag('event','newsletter_click',{page_language:l});
+else if(h.indexOf('kickstarter.com')>-1)gtag('event','kickstarter_click',{page_language:l});
 else if(h.indexOf('imdb.com')>-1)gtag('event','imdb_click',{page_language:l});},true);
 </script>
+<script>(function(){var m={"film": "/films/", "stills": "/gallery/", "news": "/news/", "support": "/kickstarter/", "plan": "/kickstarter/", "signup": "/kickstarter/", "contact": "/contact/", "privacy": "/privacy/", "disclaimer": "/disclaimer/", "teaser": "/"},h=location.hash.slice(1);if(m.hasOwnProperty(h)){location.replace(''+m[h]);return}var s=null;try{s=localStorage.getItem('nsp-lang')}catch(e){}if(s==='ja'||(!s&&(navigator.language||'').toLowerCase().indexOf('ja')===0))location.replace('/ja/'+location.search+location.hash);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KAIJU | North Star Pictures</title>
-<meta name="claude:search" content="Website for KAIJU, a short monster film by North Star Pictures. A dark cinematic landing page with an animated night sky and giant creature silhouette, a teaser slot, the plan for the short film and its Kickstarter, a stills gallery and a support section. English and Japanese. Draft with bracketed placeholders.">
-<meta name="description" content="KAIJU is a short film by North Star Pictures. Follow the production and back the film on Kickstarter.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Cardo:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-/* Plan: night-sky black from the logo, star-blue and creature-red as the only two colours. Giant type, hard edges, film-frame furniture. One big moment: the hero sky with a colossal dorsal ridge. */
-:root{
-  --ink:#000; --deep:#000; --line:#1c2744; --bone:#ece8e0; --mute:#b5aaa4;
-  --blue:#ff7a3d; --red:#e0141e; --redbtn:#b80f18;
-  --display:"Big Shoulders Display","Noto Sans JP",Impact,sans-serif;
-  --body:"Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.65}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{text-wrap:balance}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+<title>North Star Pictures | KAIJU – Japanese Monster Films</title>
+<meta name="description" content="Discover KAIJU, an original sci-fi action horror film series made in Japan. Explore our short and feature films, watch the teaser and follow our upcoming Kickstarter campaign.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://www.northstarpictures.jp/">
+<link rel="alternate" hreflang="en" href="https://www.northstarpictures.jp/">
+<link rel="alternate" hreflang="ja" href="https://www.northstarpictures.jp/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.northstarpictures.jp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="North Star Pictures">
+<meta property="og:title" content="North Star Pictures | KAIJU – Japanese Monster Films">
+<meta property="og:description" content="Discover KAIJU, an original sci-fi action horror film series made in Japan. Explore our short and feature films, watch the teaser and follow our upcoming Kickstarter campaign.">
+<meta property="og:url" content="https://www.northstarpictures.jp/">
+<meta property="og:image" content="https://www.northstarpictures.jp/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png" type="image/png">
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Cardo:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.northstarpictures.jp/#organization", "name": "North Star Pictures", "alternateName": "ノース・スター・ピクチャーズ", "legalName": "ノース・スター・ピクチャーズ合同会社", "url": "https://www.northstarpictures.jp/", "logo": "https://www.northstarpictures.jp/logo.png", "email": "contact@northstarpictures.jp", "sameAs": ["https://www.youtube.com/@NorthStarPicturesJP"], "contactPoint": [{"@type": "ContactPoint", "contactType": "press", "email": "press@northstarpictures.jp"}, {"@type": "ContactPoint", "contactType": "sales", "email": "business@northstarpictures.jp"}]}, {"@type": "WebSite", "@id": "https://www.northstarpictures.jp/#website", "url": "https://www.northstarpictures.jp/", "name": "North Star Pictures", "alternateName": "ノース・スター・ピクチャーズ", "publisher": {"@id": "https://www.northstarpictures.jp/#organization"}, "inLanguage": ["en", "ja"]}, {"@type": "WebPage", "@id": "https://www.northstarpictures.jp/#webpage", "url": "https://www.northstarpictures.jp/", "name": "North Star Pictures | KAIJU – Japanese Monster Films", "description": "Discover KAIJU, an original sci-fi action horror film series made in Japan. Explore our short and feature films, watch the teaser and follow our upcoming Kickstarter campaign.", "inLanguage": "en", "isPartOf": {"@id": "https://www.northstarpictures.jp/#website"}, "primaryImageOfPage": "https://www.northstarpictures.jp/og-home.jpg", "video": {"@id": "https://www.northstarpictures.jp/#video-teaser"}}, {"@type": "VideoObject", "@id": "https://www.northstarpictures.jp/#video-teaser", "name": "KAIJU official teaser", "description": "The official KAIJU teaser, with subtitles in 20 languages.", "thumbnailUrl": "https://www.northstarpictures.jp/og-teaser.jpg", "uploadDate": "2026-12-10", "embedUrl": "https://www.youtube-nocookie.com/embed/OqWrJIDjTZs", "url": "https://www.northstarpictures.jp/", "publisher": {"@id": "https://www.northstarpictures.jp/#organization"}}]}</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-
-<style>
-.draft{background:#1a0d10;color:#ffd9dc;font-size:13px;text-align:center;padding:8px 16px;border-bottom:1px solid #3b161b}
-.nav{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap;padding-block:6px}
-.brand{font-family:var(--display);font-weight:900;letter-spacing:.14em;font-size:20px;text-decoration:none}
-.brand b{color:var(--red);font-weight:900}
-.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.nav a.l{font-size:14px;letter-spacing:.08em;text-decoration:none;color:var(--mute);padding:10px 2px;display:inline-block}
-.nav a.l:hover{color:var(--bone)}
-.brandrow{display:flex;align-items:center;gap:12px;min-width:0}
-.menu-btn{background:none;border:1px solid var(--line);color:var(--bone);font:700 26px/1 var(--body);width:44px;height:44px;cursor:pointer;display:grid;place-items:center;padding:0 0 6px}
-.menu-btn:hover{background:var(--bone);color:var(--ink)}
-.drawer{position:fixed;inset:0;z-index:50;display:none}
-.drawer.open{display:block}
-.drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
-.drawer-panel{position:absolute;left:0;top:0;bottom:0;width:min(300px,84vw);background:#000;border-right:1px solid var(--line);padding:20px 24px;display:flex;flex-direction:column;gap:4px}
-.drawer-x{align-self:flex-end;background:none;border:1px solid var(--line);color:var(--bone);font:700 13px var(--body);letter-spacing:.1em;padding:10px 14px;cursor:pointer;margin-bottom:18px}
-.dl{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.06em;color:var(--bone);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
-.dl:hover{color:var(--red)}
-@media (max-width:700px){.nav nav{display:none}.nav .brandrow{order:1;gap:8px;flex:1 1 auto}.menu-btn{width:40px;height:40px;font-size:22px}.nav .wrap{flex-wrap:nowrap}.nav .brand span{font-size:11px;letter-spacing:.06em;white-space:nowrap}.nav .brand .mark{width:22px;height:22px}.nav .brand{gap:6px;min-width:0}.lang button{padding:6px 8px;font-size:12px;min-height:34px;white-space:nowrap}}
-@media (max-width:420px){.nav .brand .mark{display:none}.nav .brand span{font-size:10.5px;letter-spacing:.05em}.nav .wrap{gap:8px}.lang button{padding:6px 7px;font-size:11.5px}}
-.lang{display:flex;border:1px solid var(--line)}
-.lang button{background:none;border:0;color:var(--mute);font:600 13px var(--body);padding:10px 14px;cursor:pointer;min-height:44px}
-.lang button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
-@media (max-width:900px){.nav nav{display:none}.nav .brand span{font-size:12px;letter-spacing:.1em}.nav .brand .mark{width:26px;height:26px}.nav .brand{gap:8px}.nav .wrap{gap:0 10px;min-height:0;padding-block:4px}.brand{order:1;font-size:14px;letter-spacing:.08em;display:flex;align-items:center;min-width:0}.lang{order:2}.lang button{padding:6px 10px;min-height:36px}.nav ul{justify-content:space-between;gap:8px}.nav a.l{font-size:13px;letter-spacing:.04em;padding:8px 2px}}
-html,body{overflow-x:clip}
-@media (max-width:1140px){.nav nav{display:none}.lang{flex:none}}
-</style>
 <header class="nav">
-  <div class="wrap">
-    <div class="brandrow"><button type="button" class="menu-btn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer">&#8943;</button><a class="brand" href="#top" aria-label="North Star Pictures"><svg class="mark" viewBox="-90 -90 180 180" aria-hidden="true"><g fill="#ece8e0"><circle r="84" fill="none" stroke="#ece8e0" stroke-width="2"/><g transform="translate(0 -24) scale(1.9)"><path d="M0 -19 L1.3 -1.3 L13 0 L1.3 1.3 L0 19 L-1.3 1.3 L-13 0 L-1.3 -1.3 Z"/></g><rect x="-40" y="-25.5" width="80" height="1" opacity=".5"/><rect x="-84" y="38" width="168" height="2"/><rect x="-70" y="52" width="140" height="1.3" opacity=".5"/><rect x="-52" y="62" width="104" height="1.3" opacity=".3"/></g></svg><span>NORTH STAR <b>PICTURES</b></span></a></div>
-    <nav aria-label="Main"><ul>
-      <li><a class="l" href="#film" data-en="Films" data-ja="作品紹介">Films</a></li>
-      <li><a class="l" href="#stills" data-en="Stills &amp; Artwork" data-ja="ギャラリー">Stills &amp; Artwork</a></li>
-      <li><a class="l" href="#news" data-en="News" data-ja="ニュース">News</a></li>
-      <li><a class="l" href="#support" data-en="Support Us" data-ja="応援する">Support Us</a></li>
-      <li><a class="l" href="#contact" data-en="Contact" data-ja="お問い合わせ">Contact</a></li>
-    </ul></nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="b-en" aria-pressed="true">EN</button>
-      <button type="button" id="b-ja" aria-pressed="false">日本語</button>
-    </div>
-  </div>
-</header>
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-bg" data-close="1"></div>
-  <nav class="drawer-panel" aria-label="Menu">
-    <button type="button" class="drawer-x" data-close="1" data-en="CLOSE" data-ja="閉じる">CLOSE</button>
-    <a class="dl" href="#top" data-en="Home" data-ja="ホーム">Home</a>
-    <a class="dl" href="#film" data-en="Films" data-ja="作品紹介">Films</a>
-    <a class="dl" href="#stills" data-en="Stills &amp; Artwork" data-ja="ギャラリー">Stills &amp; Artwork</a>
-    <a class="dl" href="#news" data-en="News" data-ja="ニュース">News</a>
-    <a class="dl" href="#support" data-en="Support Us" data-ja="応援する">Support Us</a>
-    <a class="dl" href="#contact" data-en="Contact" data-ja="お問い合わせ">Contact</a>
-  </nav>
+<div class="wrap">
+<div class="brandrow"><button aria-controls="drawer" aria-expanded="false" aria-label="Menu" class="menu-btn" id="menubtn" type="button">⋯</button><a aria-label="North Star Pictures" class="brand" href="/"><svg aria-hidden="true" class="mark" viewbox="-90 -90 180 180"><g fill="#ece8e0"><circle fill="none" r="84" stroke="#ece8e0" stroke-width="2"></circle><g transform="translate(0 -24) scale(1.9)"><path d="M0 -19 L1.3 -1.3 L13 0 L1.3 1.3 L0 19 L-1.3 1.3 L-13 0 L-1.3 -1.3 Z"></path></g><rect height="1" opacity=".5" width="80" x="-40" y="-25.5"></rect><rect height="2" width="168" x="-84" y="38"></rect><rect height="1.3" opacity=".5" width="140" x="-70" y="52"></rect><rect height="1.3" opacity=".3" width="104" x="-52" y="62"></rect></g></svg><span>NORTH STAR <b>PICTURES</b></span></a></div>
+<nav aria-label="Main"><ul>
+<li><a class="l" href="/films/">Films</a></li>
+<li><a class="l" href="/gallery/">Stills &amp; Artwork</a></li>
+<li><a class="l" href="/news/">News</a></li>
+<li><a class="l" href="/kickstarter/">Support Us</a></li>
+<li><a class="l" href="/contact/">Contact</a></li>
+</ul></nav>
+<div aria-label="Language" class="lang" role="group"><a href="/" hreflang="en" aria-current="true" id="b-en" lang="en">EN</a><a href="/ja/" hreflang="ja" id="b-ja" lang="ja">日本語</a></div>
 </div>
-
-
-<style>
-.hero{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;background:#000}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-main{position:relative}
-.hero-art,.hero-still{position:relative;height:100%;background:url(art-island-of-fire.jpg) center/cover no-repeat;border:1px solid var(--line);box-shadow:0 0 60px rgba(224,20,30,.22)}
-.hero-art{display:block}
-.hero-still{background-image:url(still-osprey.jpg);background-position:center;box-shadow:none}
-.hero-head{text-align:center}
-.hero-head .cta{justify-content:center}
-.hero-pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:40px}.hp{display:flex;flex-direction:column;gap:14px;min-width:0}.hp .btn{width:100%}.hp .hero-art{aspect-ratio:1;height:auto;flex:none}.hp .hero-still{flex:1;min-height:300px;background-position:center;background-size:cover;background-color:#000}
-@media (max-width:760px){.hero-pics{grid-template-columns:minmax(0,1fr)}.hp .hero-still{height:220px;flex:none;min-height:0}.hp .hero-art{height:auto;aspect-ratio:1}}
-.hero-in{position:relative;z-index:2;padding:72px 0 72px;animation:stomp 9s infinite}
-.eyebrow{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--bone);font-weight:700}
-@media(max-width:600px){html[lang=ja] .eyebrow .eb2{display:block;margin-top:.5em}}
-.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(88px,16vw,210px);line-height:.82;letter-spacing:.02em;margin:18px 0 22px;color:var(--bone);text-shadow:0 0 60px rgba(224,20,30,.35)}
-.hero h1 span{color:var(--red)}
-.hero h1 .kaiju-logo{display:block;margin:0 auto;width:min(576px,78vw);height:auto;mix-blend-mode:screen}
-
-.hero h1 .en-t,.hero h1 .ja-t{color:inherit}
-.hero h1 .ja-t{display:none;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:.8em;line-height:1;letter-spacing:.06em}
-.hero h1 .tm-wrap{display:block;position:relative;width:min(576px,78vw);margin:0 auto}
-.hero h1 .tm-wrap .kaiju-logo{width:100%}
-.hero h1 .tm{position:absolute;left:100%;bottom:0;margin-left:6px;font:700 clamp(11px,1.6vw,18px)/1 Arial,sans-serif;letter-spacing:0;text-shadow:none}
-html[lang="ja"] .hero h1 .en-t{display:none}
-html[lang="ja"] .hero h1 .ja-t{display:inline;font-size:1.02em;letter-spacing:.08em}
-html[lang="ja"] .hero .tag{font-size:clamp(28px,5.4vw,54px);letter-spacing:.08em}
-
-.brand{display:flex;align-items:center;gap:10px}
-.brand .mark{width:34px;height:34px;flex:none}
-.brand span{font-family:"Cardo",serif;font-weight:400;letter-spacing:.22em;font-size:17px}
-.brand b{color:var(--bone);font-weight:400;opacity:1}
-.brand,.brand span{color:var(--bone)}
-.bumper{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 34px;width:max-content;max-width:100%;animation:bump 3s ease both}
-.bumper svg.big{width:112px;height:112px}
-.bumper .word{font-family:"Cardo",serif;font-weight:400;letter-spacing:.3em;margin-right:-.3em;font-size:clamp(22px,4.6vw,34px);color:var(--bone)}
-.bumper .sub{font-family:"Cardo",serif;font-size:12px;letter-spacing:.8em;margin-right:-.8em;color:var(--mute)}
-@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
-@keyframes bump{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
-
-.pg-hidden{display:none!important}
-main{animation:none}
-.pg-in{animation:pgin .5s ease both}
-@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-body.sub main{padding-top:24px}
-nav a.l[aria-current="page"]{color:var(--bone);border-bottom:2px solid var(--bone)}
-.hero h1{animation:track 2.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes track{from{letter-spacing:.34em;opacity:0;filter:blur(12px)}to{letter-spacing:.02em;opacity:1;filter:blur(0)}}
-.grain{position:fixed;inset:-50px;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain .8s steps(5) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-12px,8px)}50%{transform:translate(10px,-14px)}75%{transform:translate(-8px,-6px)}100%{transform:translate(6px,12px)}}
-.tag{font-family:var(--display);font-weight:700;font-size:clamp(24px,4.4vw,44px);letter-spacing:.06em;max-width:none}
-.hero .tag{color:var(--red);text-shadow:0 0 28px rgba(224,20,30,.45)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;font:700 15px var(--body);letter-spacing:.08em;text-decoration:none;border:2px solid var(--bone);color:var(--bone);background:transparent;transition:background .2s,color .2s}
-.btn:hover{background:var(--bone);color:var(--ink)}
-.imdbbtn{border:2px solid rgba(236,232,224,.35);background:rgba(8,10,20,.7);padding:0 20px}.imdbbtn:hover{border-color:#f5c518;background:#000}.imdbbtn img{display:block;height:84px;width:auto}.hero-loc{margin:14px 0 0;text-align:center;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--bone);opacity:.85}html[lang=ja] .hero-loc{letter-spacing:.18em;text-transform:none}.film-loc{margin:14px 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--bone);opacity:.85}html[lang=ja] .film-loc{letter-spacing:.18em;text-transform:none}.hero-imdb{display:flex;width:100%;margin-top:16px;min-height:96px}
-.btn.red{background:var(--redbtn);border-color:var(--redbtn);color:#fff}
-.btn.red:hover{background:#fff;border-color:#fff;color:var(--redbtn)}
-@keyframes stomp{0%,90%,100%{transform:translate(0,0)}92%{transform:translate(0,4px)}94%{transform:translate(0,-3px)}96%{transform:translate(0,2px)}}
-</style>
+</header>
+<div aria-hidden="true" class="drawer" id="drawer">
+<div class="drawer-bg" data-close="1"></div>
+<nav aria-label="Menu" class="drawer-panel">
+<button class="drawer-x" data-close="1" type="button">CLOSE</button>
+<a class="dl" href="/">Home</a>
+<a class="dl" href="/films/">Films</a>
+<a class="dl" href="/gallery/">Stills &amp; Artwork</a>
+<a class="dl" href="/news/">News</a>
+<a class="dl" href="/kickstarter/">Support Us</a>
+<a class="dl" href="/contact/">Contact</a>
+<a class="dl" href="/company/">Company</a><a class="dl" href="/services/">Production Services</a></nav>
+</div>
 <main id="top">
-<section class="hero" id="hero" aria-label="KAIJU">
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="wrap hero-in">
-    <div class="hero-main"><div class="hero-head">
-    <p class="eyebrow" data-en="North Star Pictures Presents" data-ja="ノース・スター・ピクチャーズ<span class='eb2'> プレゼンツ</span>">North Star Pictures Presents</p>
-    <h1><span class="en-t"><span class="tm-wrap"><img class="kaiju-logo" src="kaiju-title.jpg" alt="KAIJU"><span class="tm">TM</span></span></span><span class="ja-t" lang="ja"><span class="tm-wrap"><img class="kaiju-logo" src="kaiju-title-ja.jpg" alt="カイジュウ"><span class="tm">TM</span></span></span></h1>
-  </div>
-  <div class="hero-pics"><div class="hp"><a class="btn red" href="#" data-teaser="1" data-en="WATCH THE TEASER" data-ja="予告編を見る">WATCH THE TEASER</a><div class="hero-art" id="heroart" role="img" aria-label="KAIJU creature concept art"></div></div><div class="hp"><a class="btn red" href="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter-en" data-href-en="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter-en" data-href-ja="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter" target="_blank" rel="noopener" data-en="SIGN UP FOR THE NEWSLETTER" data-ja="ニュースレターを受け取る">SIGN UP FOR THE NEWSLETTER</a><div class="hero-still" role="img" aria-label="Osprey flying over the island"></div></div></div>
-  <a class="btn imdbbtn hero-imdb" href="https://www.imdb.com/title/tt8572290/" target="_blank" rel="noopener" aria-label="KAIJU on IMDb" data-aria-ja="IMDbで『カイジュウ』を見る"><img src="imdb-logo.svg" alt="IMDb" width="180" height="100"></a>
-  <p class="hero-loc" data-en="Shot on location in Japan" data-ja="日本ロケ作品">Shot on location in Japan</p>
-  </div></div>
-</section>
+<section aria-label="KAIJU" class="hero" id="hero">
 
-<style>
-@keyframes slide{to{transform:translateX(-50%)}}
-</style>
-
-<style>
-.sec{padding:96px 0;border-top:1px solid var(--line)}
-html[lang=ja] #plan .kicker{display:none}
-.kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:14px}
-.sec h2{font-family:var(--display);font-weight:900;font-size:clamp(44px,7vw,92px);line-height:.95;letter-spacing:.02em;max-width:14ch}
-#film h2,#news h2{max-width:none}
-#film h2{font-size:clamp(40px,6.2vw,80px)}
-@media (max-width:700px){#news h2{font-size:9vw;letter-spacing:.01em}#film h2{font-size:7.8vw;letter-spacing:.01em}}
-#stills h2{max-width:none;white-space:nowrap}
-@media (max-width:700px){#stills h2{font-size:8.6vw;letter-spacing:.01em}}
-.lead{color:var(--mute);max-width:62ch;margin-top:20px}
-.frame{position:relative;margin-top:44px;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 70%,#2a1020 0,#000 55%,#000 100%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:5%;background:#000}
-.frame::before{top:0}.frame::after{bottom:0}
-.play{width:92px;height:92px;border-radius:50%;border:3px solid var(--bone);display:grid;place-items:center;background:rgba(5,7,13,.5)}
-.play i{display:block;border-left:26px solid var(--bone);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
-.ph{font-size:13px;color:#ffd9dc;border:1px dashed #6b2a31;padding:4px 10px;display:inline-block;background:rgba(26,13,16,.8)}
-.frame .ph{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);white-space:nowrap}
-@media (max-width:560px){.frame .ph{white-space:normal;text-align:center;width:88%}}
-</style>
-
-
-<style>
-.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.go a{display:block;border:1px solid var(--line);padding:34px 24px;text-decoration:none;color:var(--bone);transition:border-color .2s,background .2s}
-.go a:hover{border-color:var(--bone);background:rgba(236,232,224,.04)}
-.go b{display:block;font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:.04em;line-height:1}
-.go span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
-.go i{font-style:normal;float:right;color:var(--mute)}
-@media (max-width:760px){.go{grid-template-columns:minmax(0,1fr)}}
-</style>
-
-
-<style>
-.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
-.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
-.step:last-child{border-bottom:1px solid var(--line)}
-.num{font-family:var(--display);font-weight:900;font-size:84px;line-height:.9;color:var(--line);-webkit-text-stroke:2px #34426b}
-.step .num{color:var(--red)!important;-webkit-text-stroke:0!important}
-.step.now .num{color:#ff7a3d;-webkit-text-stroke:0}
-.step.goal .num{color:var(--blue);-webkit-text-stroke:0}
-.step:nth-child(2) .num{color:var(--red);-webkit-text-stroke:0}
-.step:nth-child(3) .num{color:#ece8e0;-webkit-text-stroke:0}
-.step h3{font-family:var(--display);font-weight:900;font-size:clamp(30px,4vw,46px);letter-spacing:.04em;line-height:1}
-.step .when{display:inline-block;margin:10px 0 8px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
-html[lang=ja] .step .when{text-transform:none;letter-spacing:.12em}
-.step p{color:var(--mute);max-width:60ch}
-.step p+p{margin-top:22px}
-.step h3+p{margin-top:16px}
-.step.goal{background:linear-gradient(90deg,rgba(224,20,30,.12),transparent 70%)}
-@media (max-width:640px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.num{font-size:60px}}
-html[lang=ja] .step h3,html[lang=ja] .nfeat h3,html[lang=ja] .contact-card h3{line-height:1.35}
-html[lang=ja] .sec h2{line-height:1.25}
-html[lang=ja] #plan h2{max-width:none;font-size:clamp(40px,14vw,92px);font-feature-settings:"palt"}#plan h2 .ln{display:block;white-space:nowrap}
-.nw{white-space:nowrap}
-@media (max-width:640px){html[lang=ja] .step h3{font-size:min(30px,6.5vw)}}
-html[lang=ja] .go b,html[lang=ja] .hero h1 .ja-t{line-height:1.3}
-</style>
-<section class="sec" id="plan">
-  <div class="wrap">
-    <p class="kicker" data-en="How you can help" data-ja="あなたにできること">How you can help</p>
-    <h2 data-en="Four ways" data-ja="<span class='ln'>『カイジュウ』</span><span class='ln'>を応援する</span><span class='ln'>4つの方法</span>">Four ways</h2>
-    <p class="lead" data-en="Join the newsletter now, spread the word, connect us with a business or organization, and back the short film when the Kickstarter opens in January 2027." data-ja="まずはニュースレターに登録して、『カイジュウ』の最新情報をチェック。ご友人やご家族にも作品を紹介していただけるとうれしいです。応援してくださりそうな企業や団体をご存じでしたら、ぜひご紹介ください。2027年1月に始まるKickstarterでは、短編映画の完成に向けたご支援を募ります。">Join the newsletter now, spread the word, connect us with a business or organization, and back the short film when the Kickstarter opens in January 2027.</p>
-    <ol class="steps">
-      <li class="step now"><div class="num">01</div><div><h3 data-en="Sign up for the newsletter" data-ja="<span class='nw'>ニュースレター</span>を受け取る">Sign up for the newsletter</h3><p data-en="Get developments on the short film and news about the feature film, with notifications leading up to, throughout and after the Kickstarter campaign." data-ja="短編映画の制作状況や長編映画に関するニュースを、Kickstarterの開始前から期間中、終了後まで、随時お知らせします。">Get developments on the short film and news about the feature film, with notifications leading up to, throughout and after the Kickstarter campaign.</p><p><a class="btn" href="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter-en" data-href-en="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter-en" data-href-ja="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter" target="_blank" rel="noopener" data-en="SIGN UP" data-ja="登録する">SIGN UP</a></p></div></li>
-      <li class="step"><div class="num">02</div><div><h3 data-en="Tell your friends and family" data-ja="友人や家族に紹介する">Tell your friends and family</h3><p data-en="Have your friends and family sign up too. The more people who hear about the film, the stronger the campaign will be." data-ja="ご友人やご家族に、ぜひこのページをシェアしてください。一人でも多くの方に作品を知っていただくことが、キャンペーンの力になります。">Have your friends and family sign up too. The more people who hear about the film, the stronger the campaign will be.</p></div></li>
-      <li class="step"><div class="num">03</div><div><h3 data-en="Know a business or organization?" data-ja="<span class='nw'>ご縁のある</span><span class='nw'>企業や団体はありませんか？</span>">Know a business or organization?</h3><p data-en="Do you have, or know, a business or organization that would be interested in supporting or collaborating with us? We would love to hear from you." data-ja="『カイジュウ』の支援や協業に関心をもってくださりそうな企業や団体をご存じでしたら、ぜひご紹介ください。">Do you have, or know, a business or organization that would be interested in supporting or collaborating with us? We would love to hear from you.</p><p><a href="mailto:business@northstarpictures.jp" style="color:var(--bone);text-decoration:none;border-bottom:1px solid var(--red);overflow-wrap:anywhere">business@northstarpictures.jp</a></p></div></li>
-      <li class="step goal"><div class="num">04</div><div><h3 data-en="Back the short film" data-ja="短編映画『カイジュウ：禁断の地』を支援する">Back the short film</h3><span class="when" data-en="Kickstarter, January 2027" data-ja="Kickstarterは2027年1月スタート">Kickstarter, January 2027</span><p data-en="Join our Kickstarter in January 2027. Details below." data-ja="2027年1月に始まるKickstarterで、ぜひご支援ください。詳しくは下をご覧ください。">Join our Kickstarter in January 2027. Details below.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<style>
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:48px;background:var(--line);border:1px solid var(--line)}
-.col{background:var(--ink);padding:32px 28px;min-width:0}
-.col h3{font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:.05em;margin-bottom:12px}
-.col p{color:var(--mute);font-size:16px}
-.col .ph{margin-top:14px}
-.narr{margin-top:12px;max-width:62ch}.narr.short{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}.narr.top{margin-top:12px;padding-top:0;border-top:0}.narr.short .role{display:block;margin-bottom:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}html[lang=ja] .narr.short .role{text-transform:none;letter-spacing:.12em}.narr p{font-size:clamp(19px,2.2vw,24px);line-height:1.7;color:var(--bone);margin:0 0 1.1em}.narr.hook p:first-of-type{font-size:clamp(22px,2.8vw,30px);line-height:1.45;font-weight:600}.narr p.end{color:var(--red);font-weight:700;margin-top:1.6em;margin-bottom:0}
-@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="sec" id="film">
-  <div class="wrap">
-    <p class="kicker" data-en="Films" data-ja="作品について">Films</p>
-    <h2 data-en="Films in production" data-ja="制作中の作品">Films in production</h2>
-    <h3 style="font-family:var(--display);font-weight:900;font-size:clamp(26px,4.2vw,50px);letter-spacing:.04em;line-height:1.1;color:var(--red);margin:20px 0 0" data-en="KAIJU: The Forbidden Land" data-ja="カイジュウ：禁断の地">KAIJU: The Forbidden Land</h3>
-    <div class="narr short top" style="margin-top:14px"><span class="role" style="margin-bottom:0" data-en="The short film" data-ja="短編映画">The short film</span></div>
-    <p class="film-loc" data-en="Shot on location in Japan" data-ja="日本ロケ作品">Shot on location in Japan</p>
-    
-    <figure class="creature"><img src="kaiju-concept.jpg" alt="Concept render of the KAIJU creature standing over a person for scale" width="1800" height="945"><figcaption data-en="Creature concept render, shown against a person for scale." data-ja="怪獣のコンセプトCG。人物とのサイズ比較。">Creature concept render, shown against a person for scale.</figcaption></figure>
-    <div class="narr short top"><p data-en="The short film is a sci-fi action horror in the vein of <em>Aliens</em>. A group of soldiers faces off with the Kaiju in a full action sequence, blending practical effects with CG. The short film shows our look, our tone and our creature. The short film opens the door to producing the feature film in development." data-ja="『エイリアン2』を彷彿とさせるSFアクションホラー。兵士たちと怪獣の激闘を、プラクティカルエフェクト（実写による特殊効果）とCGを組み合わせた本格的なアクションシーンで描きます。本作は、私たちが目指す映像表現や作品の雰囲気、そして怪獣そのものを映像として提示する作品であり、現在企画開発中の長編映画の実現に向けた第一歩となります。">The short film is a sci-fi action horror in the vein of <em>Aliens</em>. A group of soldiers faces off with the Kaiju in a full action sequence, blending practical effects with CG. The short film shows our look, our tone and our creature. The short film opens the door to producing the feature film in development.</p></div>
-    <h2 style="margin-top:80px;padding-top:48px;border-top:1px solid var(--line)" data-en="Films in development" data-ja="企画開発中の作品">Films in development</h2>
-    <h3 style="font-family:var(--display);font-weight:900;font-size:clamp(26px,4.2vw,50px);letter-spacing:.04em;line-height:1.1;color:var(--red);margin:20px 0 0" data-en="KAIJU: Island of Fire" data-ja="カイジュウ：火の島">KAIJU: Island of Fire</h3>
-    <div class="narr short top"><span class="role" data-en="The feature film" data-ja="長編映画">The feature film</span><p data-en="The Japanese Monster Film genre returns to its exciting origins in this all new, epic adventure bursting with spectacular action and pioneering the use of cutting edge visual effects techniques." data-ja="日本の怪獣映画が、胸躍る原点へと帰ってくる。圧巻のアクションが炸裂する、まったく新しい壮大な冒険活劇。最先端の視覚効果技術を駆使し、映像表現の新境地を切り開く。">The Japanese Monster Film genre returns to its exciting origins in this all new, epic adventure bursting with spectacular action and pioneering the use of cutting edge visual effects techniques.</p><p data-en="Following the disappearance of all military and scientific personnel stationed on a remote Japanese island, a combined military task force is sent to secure the area and search for survivors, but upon arrival, they find themselves in a foreboding, fiery landscape now home to a strange and terrifying creature, capable of utterly destroying them...and all who venture near!" data-ja="日本のとある離島で、駐留していた軍関係者と科学者が全員、姿を消した。島の確保と生存者の捜索のため、軍の合同任務部隊が派遣される。しかし、島に到着した彼らを待ち受けていたのは、炎が燃え盛る不気味な光景だった。島は今や、異様で恐ろしい怪獣の棲み処と化していた。その怪獣は、彼らも、近づく者すべても、跡形もなく葬り去るほどの力を秘めていた――！">Following the disappearance of all military and scientific personnel stationed on a remote Japanese island, a combined military task force is sent to secure the area and search for survivors, but upon arrival, they find themselves in a foreboding, fiery landscape now home to a strange and terrifying creature, capable of utterly destroying them...and all who venture near!</p></div>
-  </div>
-</section>
-
-<style>
-.scale{margin-top:44px;border:1px solid var(--line);background:linear-gradient(#000,#000);padding:28px 24px 20px}
-.stage{position:relative;height:340px;border-bottom:2px solid var(--bone);display:flex;align-items:flex-end;gap:clamp(14px,5vw,64px);padding-inline:clamp(8px,4vw,56px)}
-.obj{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.obj .body{width:100%;background:var(--line)}
-.obj .lab{position:absolute;top:100%;margin-top:8px;font-size:12px;color:var(--mute);white-space:nowrap}
-.human .body{width:auto;background:none;mix-blend-mode:screen;display:block}
-.house .body{width:80px}
-.tower .body{width:96px}
-.beast{margin-left:auto}
-.creature{margin:0 0 40px}
-.creature img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-.creature figcaption{margin-top:10px;color:var(--mute);font-size:13px;letter-spacing:.04em}
-.beast .body{background:url(kaiju-body.jpg) center/100% 100% no-repeat;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
-.readout{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:46px}
-.readout label{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.06em}
-.readout input{flex:1 1 260px;min-width:0;accent-color:var(--red);height:44px}
-.readout output{font-family:var(--display);font-weight:900;font-size:40px;color:var(--red);min-width:9ch;text-align:right}
-</style>
-
-
-
-<style>
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:44px}
-.still{position:relative;min-width:0;background:linear-gradient(135deg,#000,#1a0f22 60%,#2a0f18);border:1px solid var(--line);display:grid;place-items:center;padding:12px;text-align:center}
-.still .ph{white-space:normal}
-.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.s1{grid-column:span 4;aspect-ratio:21/9}.s2{grid-column:span 2;aspect-ratio:1}
-.s3,.s4,.s5{grid-column:span 2;aspect-ratio:4/3}
-.sw{grid-column:span 3;aspect-ratio:12/5}
-.sx{grid-column:span 6;aspect-ratio:21/9}
-.still::after{content:"";position:absolute;inset:6px;border:1px solid rgba(236,232,224,.12);pointer-events:none}
-@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.still{grid-column:auto!important;aspect-ratio:16/10!important}.still.s2{aspect-ratio:1/1!important}.still img[src="s-shout.jpg"]{object-position:0% center}}
-</style>
-<section class="sec" id="stills">
-  <div class="wrap">
-    <p class="kicker" data-en="Stills &amp; Artwork" data-ja="ギャラリー">Stills &amp; Artwork</p>
-    <h2 data-en="Frames from the dark" data-ja="闇に浮かぶ光景">Frames from the dark</h2>
-    <div class="grid">
-      <div class="still s1"><img src="still-headlamps.jpg" alt="Two soldiers with headlamps in a narrow rock passage"></div>
-      <div class="still s2"><img src="art-island-of-fire.jpg" alt="KAIJU creature concept art"></div>
-      <div class="still sw"><img src="s-smoke.jpg" alt="Soldiers advancing through smoke, from the teaser" loading="lazy"></div>
-      <div class="still sw"><img src="s-kaiju-fire.jpg" alt="The Kaiju breathing fire over a burning city, from the teaser" loading="lazy"></div>
-      <div class="still sw"><img src="s-rocks.jpg" alt="A soldier in night vision among jagged rocks, from the teaser" loading="lazy"></div>
-      <div class="still sw"><img src="s-wreck.jpg" alt="A burning C-130 wreck on the ridge, from the teaser" loading="lazy"></div>
-      <div class="still sw"><img src="s-rescue.jpg" alt="A rescue worker lying on the sand, from the teaser" loading="lazy"></div>
-      <div class="still sw"><img src="s-shout.jpg" alt="A soldier shouting behind his rifle, from the trailer" loading="lazy"></div>
-      <div class="still sw"><img src="s-crawl.jpg" alt="A wounded soldier crawling out of the water at dusk, from the trailer" loading="lazy"></div>
-      <div class="still sw"><img src="s-fierce.jpg" alt="A soldier in a night-vision helmet with mud on his face, from the trailer" loading="lazy"></div>
-      <div class="still sw"><img src="s-forest.jpg" alt="A soldier crouched behind a tree in the forest, from the trailer" loading="lazy"></div>
-      <div class="still sw"><img src="s-plane.jpg" alt="A burning aircraft going down through the smoke, from the teaser" loading="lazy"></div>
-      <div class="still sx"><img src="still-cave.jpg" alt="Soldiers moving through a cave entrance" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
-.person{min-width:0;border:1px solid var(--line);padding:18px}
-.person .pic{aspect-ratio:1;background:var(--deep);margin-bottom:14px}
-.person h3{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.05em}
-.person p{color:var(--mute);font-size:14px}
-@media (max-width:820px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:460px){.team{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
-.nplan{margin-top:28px;border-left:4px solid var(--redbtn);padding:6px 0 6px 20px;max-width:760px}.nplan p{margin:0;font-size:20px;line-height:1.5;color:var(--bone)}.nplan .nk{font-size:12px;letter-spacing:.2em;color:var(--mute);margin-bottom:6px;font-weight:700}
-.nfeat{position:relative;margin-top:40px;border:1px solid var(--line);min-height:380px;display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.nfeat .bg{position:absolute;inset:0;background:url(s-kaiju-fire.jpg) center/cover;opacity:.55}
-.nfeat::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.92) 78%);z-index:1}
-.nfeat .in{position:relative;z-index:2;padding:34px;max-width:760px}
-.nfeat .tag{display:inline-block;background:var(--redbtn);color:#fff;font:700 12px var(--body);letter-spacing:.18em;padding:6px 10px;margin-bottom:14px}
-.nfeat h3{margin:12px 0 10px;font-size:clamp(28px,4.4vw,48px);line-height:1.05;color:var(--bone)}
-.nfeat p{margin:0 0 18px;line-height:1.55;font-size:17px}
-.nmeta{margin:0;color:var(--mute);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.nlink{display:inline-block;color:var(--bone);font-weight:700;font-size:13px;letter-spacing:.12em;text-decoration:none;border-bottom:2px solid var(--redbtn);padding-bottom:3px}
-.nlink:hover{color:#fff;border-color:#fff}
-.nsub{margin:64px 0 0;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line)}
-.nlist{margin-top:0;display:block}
-.ncard{position:relative;isolation:isolate;overflow:hidden;display:grid;padding-left:22px!important;padding-right:22px!important;border:1px solid var(--line);border-top:0;grid-template-columns:190px minmax(0,1fr);gap:8px 28px;padding-top:34px;padding-bottom:34px;border-bottom:1px solid var(--line);align-items:start}
-.ncard::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) var(--pos,center)/var(--sz,cover) no-repeat;opacity:.95}.ncard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.7) 40%,rgba(0,0,0,.08) 100%)}
-.ncard:first-child{border-top:1px solid var(--line)}.ncard:hover::before{opacity:1}
-.ncredit{position:absolute;right:10px;bottom:6px;font-size:11px;letter-spacing:.08em;color:rgba(236,232,224,.7);text-shadow:0 1px 3px #000}
-.ncard .nmeta{grid-column:1;grid-row:1/4;padding-top:6px}
-.ncard .nmeta b{display:block;color:var(--bone);font-size:15px;letter-spacing:.1em;margin-bottom:6px}
-.ncard h3{margin:0;font-size:26px;line-height:1.15;color:var(--bone);grid-column:2}
-.ncard p{margin:0;line-height:1.55;grid-column:2}
-.ncard .nlink{grid-column:2;justify-self:start;margin-top:6px}
-@media (max-width:760px){.nfeat{min-height:340px}.nfeat .in{padding:22px}.ncard{grid-template-columns:minmax(0,1fr);gap:8px}.ncard .nmeta{grid-column:1;grid-row:auto}.ncard h3,.ncard p,.ncard .nlink{grid-column:1}}
-</style>
-<section class="sec" id="news">
-  <div class="wrap">
-    <p class="kicker" data-en="News" data-ja="ニュース">News</p>
-    <h2 data-en="KAIJU in the press" data-ja="メディア掲載情報">KAIJU in the press</h2>
-    <p class="lead" data-en="Press coverage of KAIJU: Island of Fire, the feature film. Newest first, each item links to the original article." data-ja="長編映画『カイジュウ：火の島』を取り上げた記事を、新着順にご紹介します。">Press coverage of KAIJU: Island of Fire, the feature film. Newest first, each item links to the original article.</p>
-    <div class="nplan"><p class="nk" data-en="TOWARD THE FEATURE FILM" data-ja="長編映画化に向けて">TOWARD THE FEATURE FILM</p><p data-en="These stories are about the feature film. We have already started scouting actors for it. The success of the short film will help us raise financing to make the feature." data-ja="長編版に向けて、すでにキャストのスカウトを始めています。この短編の成功は、長編版の製作資金を集める後押しになります。">These stories are about the feature film. We have already started scouting actors for it. The success of the short film will help us raise financing to make the feature.</p></div>
-    <div class="nfeat"><div class="bg"></div><div class="in"><span class="tag" data-en="LATEST" data-ja="最新">LATEST</span><p class="nmeta"><span data-en="June 16, 2026" data-ja="6月16日">June 16, 2026</span> &middot; HorrorFix</p><h3 data-en="New cast announced as the film shoots in Japan" data-ja="日本で撮影中の長編版、新キャスト発表">New cast announced as the film shoots in Japan</h3><p data-en="HorrorFix reports new cast additions, including a reunion of three actors from the 1991 Godzilla vs. King Ghidorah, and says the film is in production in Japan for 2026." data-ja="HorrorFixは、新キャストとして『ゴジラvsキングギドラ』（1991年）の出演者3人が再共演すると報じました。記事によると、撮影は日本で進んでおり、2026年の公開を目指しているとのことです。">HorrorFix reports new cast additions, including a reunion of three actors from the 1991 Godzilla vs. King Ghidorah, and says the film is in production in Japan for 2026.</p><a class="nlink" href="https://horror-fix.com/kaiju-island-of-fire-new-cast-additions/" target="_blank" rel="noopener" data-en="READ AT HORRORFIX" data-ja="HorrorFixで読む">READ AT HORRORFIX</a></div></div>
-    <h3 class="nsub" data-en="Past year" data-ja="2026年">Past year</h3>
-    <div class="nlist">      <article class="ncard" style="--bg:url(s-smoke.jpg)"><p class="nmeta"><b data-en="June 15, 2026" data-ja="6月15日">June 15, 2026</b>Film Combat Syndicate</p><h3 data-en="Cameras are rolling in Japan" data-ja="日本で撮影進行中">Cameras are rolling in Japan</h3><p data-en="A press announcement confirms production is underway in Japan, with Philip Granger, Yuki Morita, Jason Schombing, Jerry Trimble, Dylan Schombing and Seth Whittaker joining the cast." data-ja="Film Combat Syndicateは、日本で撮影が進んでいると報じました。フィリップ・グレンジャー、森田友希、ジェイソン・ショーンビング、ジェリー・トリンブル、ディラン・ショーンビング、セス・ウィテカーの出演も伝えています。">A press announcement confirms production is underway in Japan, with Philip Granger, Yuki Morita, Jason Schombing, Jerry Trimble, Dylan Schombing and Seth Whittaker joining the cast.</p><a class="nlink" href="https://filmcombatsyndicate.com/kaiju-island-of-fire-casts-up-as-cameras-roll-in-japan-for-a-2026-release/" target="_blank" rel="noopener" data-en="READ AT FILM COMBAT SYNDICATE" data-ja="Film Combat Syndicateで読む">READ AT FILM COMBAT SYNDICATE</a></article>
-      <article class="ncard" style="--bg:url(art-island-of-fire.jpg)"><p class="nmeta"><b data-en="June 7, 2026" data-ja="6月7日">June 7, 2026</b>Godzilla-Movies.com</p><h3 data-en="Monster-movie stars join the cast" data-ja="怪獣映画の出演者が参加">Monster-movie stars join the cast</h3><p data-en="The site covers the cast lineup, which includes actors from Godzilla Minus Zero and other monster films, and calls the film a giant-monster release for this year." data-ja="『ゴジラ-0.0』などの怪獣映画に出演した俳優を含む、キャスト陣を紹介。">The site covers the cast lineup, which includes actors from Godzilla Minus Zero and other monster films, and calls the film a giant-monster release for this year.</p><a class="nlink" href="https://godzilla-movies.com/news/kaiju-island-fire-2026-adds-godzilla-minus-zero-other-notable-monster-movie-stars-cast" target="_blank" rel="noopener" data-en="READ AT GODZILLA-MOVIES.COM" data-ja="Godzilla-Movies.comで読む">READ AT GODZILLA-MOVIES.COM</a></article>
-      <article class="ncard" style="--bg:url(s-wreck.jpg)"><p class="nmeta"><b data-en="June 5, 2026" data-ja="6月5日">June 5, 2026</b>JoBlo</p><h3 data-en="Cast includes Godzilla and Gamera alumni" data-ja="ゴジラ・ガメラ作品の出演者が参加">Cast includes Godzilla and Gamera alumni</h3><p data-en="JoBlo lists the cast, led by Wes Wing, Tom Constantine, Robert Scott Field and Tomoko Ai, and the story of a task force sent to a Japanese island." data-ja="ウェス・ウィング、トム・コンスタンティン、ロバート・スコット・フィールド、藍とも子らの出演に加え、日本の孤島に派遣された部隊を描く本作のあらすじを紹介。">JoBlo lists the cast, led by Wes Wing, Tom Constantine, Robert Scott Field and Tomoko Ai, and the story of a task force sent to a Japanese island.</p><a class="nlink" href="https://www.joblo.com/kaiju-island-of-fire/" target="_blank" rel="noopener" data-en="READ AT JOBLO" data-ja="JoBloで読む">READ AT JOBLO</a></article>
-      <article class="ncard" style="--bg:url(s-fierce.jpg)"><p class="nmeta"><b data-en="June 3, 2026" data-ja="6月3日">June 3, 2026</b>Collider</p><h3 data-en="New cast revealed as a franchise takes shape" data-ja="新キャストを独占発表、シリーズ化も視野に">New cast revealed as a franchise takes shape</h3><p data-en="Collider exclusively announces new cast members, including Philip Granger, Yuki Morita and Jason Schombing, and describes the film as the first entry in a planned franchise." data-ja="Colliderは、フィリップ・グレンジャー、森田友希、ジェイソン・ショーンビングらの新たな出演を独占で報じ、本作はシリーズ化を見据えた第1作になると伝えています。">Collider exclusively announces new cast members, including Philip Granger, Yuki Morita and Jason Schombing, and describes the film as the first entry in a planned franchise.</p><a class="nlink" href="https://collider.com/kaiju-island-of-fire-casting-update/" target="_blank" rel="noopener" data-en="READ AT COLLIDER" data-ja="Colliderで読む">READ AT COLLIDER</a></article>
-    </div>
-    <h3 class="nsub" data-en="Earlier coverage" data-ja="2025年以前">Earlier coverage</h3>
-    <div class="nlist">
-      <article class="ncard" style="--bg:url(s-volcano.jpg)"><p class="nmeta"><b data-en="July 2025" data-ja="2025年7月">July 2025</b>Bloody Disgusting</p><h3 data-en="Posters unveiled for the volcanic Kaiju" data-ja="火山怪獣を描いたポスターを公開">Posters unveiled for the volcanic Kaiju</h3><p data-en="Two exclusive posters and teaser art reveal the film, with a teaser trailer shown at the G-Fest convention in Chicago." data-ja="2枚のポスターとティザーアートを独占公開。シカゴのG-Festでティザー予告編を上映。">Two exclusive posters and teaser art reveal the film, with a teaser trailer shown at the G-Fest convention in Chicago.</p><a class="nlink" href="https://bloody-disgusting.com/movie/3887703/kaiju-island-of-fire-a-new-volcanic-kaiju-rises-in-2026-exclusive-poster/" target="_blank" rel="noopener" data-en="READ AT BLOODY DISGUSTING" data-ja="Bloody Disgustingで読む">READ AT BLOODY DISGUSTING</a></article>
-      <article class="ncard" style="--bg:url(s-plane.jpg)"><p class="nmeta"><b data-en="July 2025" data-ja="2025年7月">July 2025</b>Kaiju United</p><h3 data-en="Nicholas Hatfield joins as scenic artist" data-ja="ニコラス・ハットフィールドが美術担当に">Nicholas Hatfield joins as scenic artist</h3><p data-en="Coverage after G-Fest: the film is in production in Japan and a new crew member is announced." data-ja="Kaiju Unitedは、シカゴのG-Fest後に、日本で撮影が進む本作にニコラス・ハットフィールドが美術スタッフとして参加すると報じました。">Coverage after G-Fest: the film is in production in Japan and a new crew member is announced.</p><a class="nlink" href="https://kaijuunited.com/2025/07/16/exclusive-nicholas-hatfield-joins-production-of-kaiju-island-of-fire-as-scenic-artist/" target="_blank" rel="noopener" data-en="READ AT KAIJU UNITED" data-ja="Kaiju Unitedで読む">READ AT KAIJU UNITED</a></article>
-      <article class="ncard" style="--bg:url(s-rocks.jpg)"><p class="nmeta"><b data-en="Earlier" data-ja="以前">Earlier</b>SciFi Japan</p><h3 data-en="Tokyo Marui to supply the weapons" data-ja="東京マルイが撮影用のエアソフトガンを提供">Tokyo Marui to supply the weapons</h3><p data-en="Japan's largest airsoft company signs a sponsorship deal to supply realistic weapon props." data-ja="エアソフトガンメーカーの東京マルイがスポンサー契約を結び、撮影用の小道具としてエアソフトガンを提供します。">Japan's largest airsoft company signs a sponsorship deal to supply realistic weapon props.</p><a class="nlink" href="https://www.scifijapan.com/news/exclusive-tokyo-marui-to-arm-kaiju-island-of-fire" target="_blank" rel="noopener" data-en="READ AT SCIFI JAPAN" data-ja="SciFi Japanで読む">READ AT SCIFI JAPAN</a></article>
-      <article class="ncard" style="--bg:url(carl-craig.jpg);--pos:center 34%;--sz:cover"><p class="nmeta"><b data-en="Earlier" data-ja="以前">Earlier</b>SciFi Japan</p><h3 data-en="Gamera star Carl Craig joins the cast" data-ja="『ガメラ対宇宙怪獣バイラス』のカール・クレイグが出演">Gamera star Carl Craig joins the cast</h3><p data-en="Carl Craig, known from Gamera vs. Viras, is cast in the film." data-ja="『ガメラ対宇宙怪獣バイラス』で知られるカール・クレイグの出演が決定。">Carl Craig, known from Gamera vs. Viras, is cast in the film.</p><a class="nlink" href="https://www.scifijapan.com/news/exclusive-gamera-star-carl-craig-joins-the-cast-of-kaiju-island-of-fire" target="_blank" rel="noopener" data-en="READ AT SCIFI JAPAN" data-ja="SciFi Japanで読む">READ AT SCIFI JAPAN</a></article>
-    </div>
-  </div>
-</section>
-
-
-
-<style>
-.support{background:linear-gradient(180deg,#000,#1a0d12)}
-#plan{padding-bottom:32px}#support{padding-top:48px}
-.big{font-family:var(--display);font-weight:900;font-size:clamp(34px,9.5vw,150px);line-height:.88;letter-spacing:.02em;margin-top:14px}
-.big span{color:var(--red);display:inline-block;margin-top:.18em}
-.support .btn{margin-top:34px}
-.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
-.note{margin-top:18px;color:var(--mute);font-size:15px}
-</style>
-<section class="sec support" id="support">
-  <div class="wrap">
-    <p class="big" data-en="KICKSTARTER<br><span>JANUARY 2027</span>" data-ja="KICKSTARTER<br><span>2027年1月</span>">KICKSTARTER<br><span>JANUARY 2027</span></p>
-    <p class="lead" data-en="The story has already begun. The monster is already alive on screen. With your support, we will finish this short film, take it to the studios, and work to make the feature. Every big story has a beginning. This is our first chapter." data-ja="『カイジュウ』の物語は、もう動き出しています。映像には、すでに怪獣も姿を現しています。<br><br>皆さまと一緒にこの短編を完成させ、長編映画化への第一歩を踏み出したいと考えています。どんな物語にも、始まりがあります。この短編が、『カイジュウ』の第一章です。">The story has already begun. The monster is already alive on screen. With your support, we will finish this short film, take it to the studios, and work to make the feature. Every big story has a beginning. This is our first chapter.</p>
-    
-  </div>
-</section>
-<style>
-.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:44px;background:var(--line);border:1px solid var(--line);max-width:900px}
-.contact-card{background:var(--ink);padding:32px 28px;min-width:0}
-.contact-card .role{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
-.contact-card h3{font-family:var(--display);font-weight:900;font-size:clamp(28px,3.4vw,38px);letter-spacing:.04em;margin:10px 0 14px;line-height:1.05}
-.contact-card a{color:var(--bone);text-decoration:none;border-bottom:1px solid var(--red);overflow-wrap:anywhere}
-.contact-card a:hover{color:var(--red)}
-.contact-card h3 a.imdb-name{font-size:inherit;font-weight:inherit;letter-spacing:inherit;border-bottom:1px solid var(--red)}.contact-mail{margin:36px 0 0}.contact-mail .role{display:block;font-size:13px;letter-spacing:.12em;color:var(--blue);font-weight:700}.contact-mail .mail{font-size:clamp(15px,4.6vw,26px);display:inline-block;margin-top:10px;color:var(--bone);text-decoration:none;border-bottom:1px solid var(--red)}
-.contact-grid.one{grid-template-columns:minmax(0,1fr);max-width:640px}.contact-card .role{display:block}.contact-card .mail{font-size:clamp(18px,2.6vw,26px);display:inline-block;margin-top:12px}@media (max-width:820px){.contact-card .mail{font-size:clamp(15px,4.6vw,22px)}}
-.worked{margin-top:56px;max-width:900px}
-.worked h3{font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,34px);letter-spacing:.04em}
-.worked p{color:var(--mute);margin-top:10px;max-width:62ch}
-.worked ul.logos{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px}.worked ul.logos li{padding:0;border:0;background:none}.worked ul.logos img{display:block;height:96px;width:auto;border:1px solid var(--line)}@media (max-width:700px){.worked ul.logos{gap:10px}.worked ul.logos img{height:64px}}
-.worked ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.worked li{border:1px solid var(--line);padding:10px 16px;font-size:15px;letter-spacing:.06em;color:var(--bone);background:rgba(236,232,224,.03)}
-html[lang=ja] .contact-card .role{text-transform:none;letter-spacing:.12em}
-.worked ul.names{gap:12px;margin-top:28px}
-.worked ul.names li{font-family:var(--display);font-weight:700;font-size:clamp(18px,2.4vw,24px);letter-spacing:.14em;text-transform:uppercase;padding:0;border:1px solid var(--line);background:rgba(236,232,224,.03);color:var(--bone);transition:border-color .2s,background .2s}
-.worked ul.names li:hover{border-color:var(--bone);background:rgba(236,232,224,.06)}
-html[lang=ja] .worked ul.names li{text-transform:none}
-.worked ul.names li a{display:block;padding:14px 22px;color:inherit;text-decoration:none}
-@media (max-width:700px){.worked ul.names{gap:8px}.worked ul.names li{font-size:16px;letter-spacing:.1em}.worked ul.names li a{padding:10px 14px}}
-@media (max-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr)}.contact-card{padding:26px 22px}.contact-card:nth-child(2){order:-1}.contact-card a{font-size:15px;overflow-wrap:normal}}
-</style>
-<section class="sec" id="contact">
-  <div class="wrap">
-    <p class="kicker" data-en="Contact" data-ja="お問い合わせ">Contact</p>
-    <h2 data-en="Contact us" data-ja="お問い合わせ">Contact us</h2>
-    <p class="lead" data-en="For press, sponsorship and collaboration, or to talk about commercials, promotional material and other video work for your business, please get in touch directly." data-ja="取材、ご支援、協業のご相談に加え、CMやプロモーション映像など、企業様向けの映像制作のご依頼も承ります。下記まで直接ご連絡ください。">For press, sponsorship and collaboration, or to talk about commercials, promotional material and other video work for your business, please get in touch directly.</p>
-    <p class="contact-mail"><span class="role" data-en="General Inquiries" data-ja="総合窓口">General Inquiries</span><a class="mail" href="mailto:contact@northstarpictures.jp">contact@northstarpictures.jp</a></p>
-    <p class="contact-mail" style="margin-top:20px"><span class="role" data-en="Business" data-ja="ビジネス">Business</span><a class="mail" href="mailto:business@northstarpictures.jp">business@northstarpictures.jp</a></p>
-    <p class="contact-mail" style="margin-top:20px"><span class="role" data-en="Press" data-ja="取材・報道">Press</span><a class="mail" href="mailto:press@northstarpictures.jp">press@northstarpictures.jp</a></p>
-    
-    <div class="worked"><h3 data-en="Our team’s experience" data-ja="メンバーの主な実績">Our team’s experience</h3><p data-en="Our director and several members of our team have worked with these companies and organizations on a variety of projects. These are their individual credits, from work done independently of North Star Pictures." data-ja="当社の監督および一部のメンバーは、以下の企業・組織とさまざまなプロジェクトに取り組んできました。ここで紹介するのは、当社の事業とは別に、各メンバーが個人として携わったプロジェクトの実績です。">Our director and several members of our team have worked with these companies and organizations on a variety of projects. These are their individual credits, from work done independently of North Star Pictures.</p><ul class="names"><li><a href="https://www.marvel.com/" target="_blank" rel="noopener">Marvel Studios</a></li><li><a href="https://www.universalpictures.com/" target="_blank" rel="noopener">Universal</a></li><li><a href="https://www.paramount.com/" target="_blank" rel="noopener">Paramount</a></li><li><a href="https://www.20thcenturystudios.com/" target="_blank" rel="noopener">20th Century Fox</a></li><li><a href="https://www.warnerbros.com/" target="_blank" rel="noopener">Warner Bros. Pictures</a></li><li><a href="https://www.dreamworks.com/" target="_blank" rel="noopener">DreamWorks</a></li><li><a href="https://www.channel4.com/" target="_blank" rel="noopener">Channel 4</a></li><li><a href="https://www.itv.com/" target="_blank" rel="noopener">LWT / ITV</a></li><li><a href="https://www.bbcstudios.com/" target="_blank" rel="noopener">BBC Worldwide</a></li><li><a href="https://www.nhk.or.jp/" target="_blank" rel="noopener">NHK</a></li><li><a href="https://www.ctv.co.jp/" target="_blank" rel="noopener" data-en="Chukyo TV" data-ja="中京テレビ">Chukyo TV</a></li></ul></div>
-  </div>
-</section>
-<style>
-.flinks{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
-.flinks a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
-.flinks a:hover{color:var(--bone);border-color:var(--red)}
-#privacy h2,#disclaimer h2{max-width:none;font-size:clamp(38px,6vw,72px)}
-html[lang=ja] #privacy .kicker,html[lang=ja] #disclaimer .kicker{display:none}
-.legal{max-width:760px;margin-top:36px}
-.legal h3{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.05em;margin:38px 0 10px;color:var(--bone)}
-html[lang=ja] .legal h3{font-family:var(--body);font-size:20px;letter-spacing:.04em}
-.legal p,.legal li{color:var(--mute);font-size:16px;line-height:1.75}
-.legal p{margin:0 0 12px}
-.legal ul{margin:0 0 12px;padding-left:22px}
-.legal li{margin-bottom:6px}
-.legal a{color:var(--bone);border-bottom:1px solid var(--red);text-decoration:none;overflow-wrap:anywhere}
-.legal .upd{font-size:13px;letter-spacing:.08em;color:var(--mute);margin-top:18px}
-.backlink{display:inline-block;margin-top:44px;color:var(--bone);font-weight:700;font-size:13px;letter-spacing:.12em;text-decoration:none;border-bottom:2px solid var(--redbtn);padding-bottom:3px}
-</style>
-<section class="sec" id="privacy">
-  <div class="wrap">
-    <p class="kicker" data-en="Legal">Legal</p>
-    <h2 data-en="Privacy Policy" data-ja="プライバシーポリシー">Privacy Policy</h2>
-    <div class="legal">
-      <p class="upd" data-en="Last updated: December 10, 2026" data-ja="最終更新日：2026年12月10日">Last updated: December 10, 2026</p>
-      <p data-en="North Star Pictures (&quot;we&quot;) regards the protection of personal information as an important responsibility. We comply with Japan's Act on the Protection of Personal Information and other applicable laws, and strive to handle and protect personal information appropriately." data-ja="ノース・スター・ピクチャーズ合同会社（以下「当社」といいます。）は、個人情報の保護を重要な責務と認識し、個人情報の保護に関する法律その他の関連法令を遵守するとともに、個人情報の適切な取り扱いおよび保護に努めます。">North Star Pictures ("we") regards the protection of personal information as an important responsibility. We comply with Japan's Act on the Protection of Personal Information and other applicable laws, and strive to handle and protect personal information appropriately.</p>
-
-      <h3 data-en="1. Personal information we collect" data-ja="1. 取得する個人情報">1. Personal information we collect</h3>
-      <p data-en="Through this website, we collect the following personal information." data-ja="当社は、本ウェブサイトを通じて、以下の個人情報を取得します。">Through this website, we collect the following personal information.</p>
-      <ul>
-        <li data-en="<b>Newsletter sign-up:</b> the email address you enter in the sign-up form." data-ja="<b>ニュースレターへの登録：</b>登録フォームにご入力いただいたメールアドレス"><b>Newsletter sign-up:</b> the email address you enter in the sign-up form.</li>
-        <li data-en="<b>Inquiries:</b> the name, email address and message content you provide when you contact us." data-ja="<b>お問い合わせ：</b>お問い合わせの際にご提供いただいたお名前、メールアドレスおよびお問い合わせ内容"><b>Inquiries:</b> the name, email address and message content you provide when you contact us.</li>
-      </ul>
-      <p data-en="This website uses Google Analytics to understand how visitors use it. Google Analytics uses cookies and sends information such as pages viewed and device type to Google. You can opt out with <a href='https://tools.google.com/dlpage/gaoptout' target='_blank' rel='noopener'>Google's browser add-on</a>." data-ja="本ウェブサイトでは、利用状況を把握するためにGoogleアナリティクスを利用しています。GoogleアナリティクスはCookieを使用し、閲覧ページや端末の種類などの情報をGoogleに送信します。<a href='https://tools.google.com/dlpage/gaoptout' target='_blank' rel='noopener'>Googleのオプトアウト アドオン</a>で無効にできます。">This website uses Google Analytics to understand how visitors use it. Google Analytics uses cookies and sends information such as pages viewed and device type to Google. You can opt out with <a href='https://tools.google.com/dlpage/gaoptout' target='_blank' rel='noopener'>Google's browser add-on</a>.</p>
-
-      <h3 data-en="2. Purposes of use" data-ja="2. 個人情報の利用目的">2. Purposes of use</h3>
-      <p data-en="We use the personal information we collect for the following purposes." data-ja="当社は、取得した個人情報を以下の目的で利用します。">We use the personal information we collect for the following purposes.</p>
-      <ul>
-        <li data-en="To deliver updates on the production of the KAIJU short film and feature film, the Kickstarter campaign and other related information." data-ja="『カイジュウ』の短編映画および長編映画の制作状況、Kickstarterキャンペーン、その他関連情報をお届けするため">To deliver updates on the production of the KAIJU short film and feature film, the Kickstarter campaign and other related information.</li>
-        <li data-en="To respond to press, support, collaboration, business partnership and other inquiries." data-ja="取材、支援、協業・業務提携その他のお問い合わせに対応するため">To respond to press, support, collaboration, business partnership and other inquiries.</li>
-      </ul>
-      <p data-en="Except where permitted by law, we will not handle personal information beyond the purposes above without your consent. We do not sell the personal information we collect." data-ja="法令により認められる場合を除き、ご本人の同意なく、上記の利用目的の範囲を超えて個人情報を取り扱うことはありません。また、取得した個人情報を販売することはありません。">Except where permitted by law, we will not handle personal information beyond the purposes above without your consent. We do not sell the personal information we collect.</p>
-
-      <h3 data-en="3. Use of external services and handling of personal information abroad" data-ja="3. 外部サービスの利用および国外での個人情報の取り扱い">3. Use of external services and handling of personal information abroad</h3>
-      <p data-en="We use the following external services to operate this website and conduct our business." data-ja="当社は、本ウェブサイトの運営および業務の遂行にあたり、以下の外部サービスを利用しています。">We use the following external services to operate this website and conduct our business.</p>
-      <ul>
-        <li data-en="<b>Kit (kit.com):</b> managing newsletter subscribers' email addresses and sending the newsletter" data-ja="<b>Kit（kit.com）：</b>ニュースレター登録者のメールアドレスの管理およびニュースレターの配信"><b>Kit (kit.com):</b> managing newsletter subscribers' email addresses and sending the newsletter</li>
-        <li data-en="<b>Google Workspace:</b> sending, receiving and managing business email" data-ja="<b>Google Workspace：</b>業務用メールの送受信および管理"><b>Google Workspace:</b> sending, receiving and managing business email</li>
-        <li data-en="<b>Google Fonts:</b> displaying fonts on this website. When you view the website, information such as your IP address may be sent from your browser to Google's servers." data-ja="<b>Google Fonts：</b>本ウェブサイトにおけるフォントの表示。ウェブサイトの閲覧時に、利用者のブラウザからGoogleのサーバーにIPアドレス等の情報が送信される場合があります。"><b>Google Fonts:</b> displaying fonts on this website. When you view the website, information such as your IP address may be sent from your browser to Google's servers.</li>
-        <li data-en="<b>YouTube (embedded video player):</b> playing the KAIJU teaser on this website. When you play the video, information such as your IP address may be sent from your browser to YouTube and Google's servers." data-ja="<b>YouTube（埋め込み動画プレーヤー）：</b>本ウェブサイトにおけるカイジュウのティザー映像の再生。動画を再生した際に、利用者のブラウザからYouTubeおよびGoogleのサーバーにIPアドレス等の情報が送信される場合があります。"><b>YouTube (embedded video player):</b> playing the KAIJU teaser on this website. When you play the video, information such as your IP address may be sent from your browser to YouTube and Google's servers.</li>
-      </ul>
-      <p data-en="As a result of using these services, personal information may be stored or processed in the United States or other countries. These countries and regions may apply personal information protection systems that differ from Japan's." data-ja="これらのサービスの利用に伴い、個人情報が米国その他の国外で保存または処理される場合があります。これらの国・地域では、日本とは異なる個人情報保護制度が適用される場合があります。">As a result of using these services, personal information may be stored or processed in the United States or other countries. These countries and regions may apply personal information protection systems that differ from Japan's.</p>
-      <p data-en="We will take the necessary measures when handling personal information abroad, in accordance with applicable laws." data-ja="当社は、個人情報の国外での取り扱いについて、関連法令に従い、必要な措置を講じます。">We will take the necessary measures when handling personal information abroad, in accordance with applicable laws.</p>
-
-      <h3 data-en="4. Provision of personal information to third parties" data-ja="4. 個人情報の第三者提供">4. Provision of personal information to third parties</h3>
-      <p data-en="Except where you have given consent or where permitted by law, we will not provide the personal data we have collected to any third party." data-ja="当社は、ご本人の同意がある場合または法令により認められる場合を除き、取得した個人データを第三者に提供することはありません。">Except where you have given consent or where permitted by law, we will not provide the personal data we have collected to any third party.</p>
-      <p data-en="We may, within the scope necessary to achieve the purposes of use and in accordance with applicable laws, entrust the handling of personal data to external service providers." data-ja="なお、利用目的の達成に必要な範囲内で、関連法令に従い、個人データの取り扱いを外部事業者に委託することがあります。">We may, within the scope necessary to achieve the purposes of use and in accordance with applicable laws, entrust the handling of personal data to external service providers.</p>
-
-      <h3 data-en="5. Security management of personal information" data-ja="5. 個人情報の安全管理">5. Security management of personal information</h3>
-      <p data-en="We take necessary and appropriate security measures to prevent the leakage, loss or damage of personal information and unauthorized access to it. When we entrust the handling of personal information to an external service provider, we exercise necessary and appropriate supervision over that provider." data-ja="当社は、個人情報の漏えい、滅失、毀損および不正アクセス等を防止するため、必要かつ適切な安全管理措置を講じます。また、個人情報の取り扱いを外部事業者に委託する場合は、委託先に対して必要かつ適切な監督を行います。">We take necessary and appropriate security measures to prevent the leakage, loss or damage of personal information and unauthorized access to it. When we entrust the handling of personal information to an external service provider, we exercise necessary and appropriate supervision over that provider.</p>
-
-      <h3 data-en="6. Retention period" data-ja="6. 個人情報の保存期間">6. Retention period</h3>
-      <p data-en="We retain personal information only for as long as necessary to achieve the purposes of use. When we no longer need to retain it, we will delete or destroy it appropriately in accordance with applicable laws." data-ja="取得した個人情報は、利用目的の達成に必要な期間に限り保有し、保有する必要がなくなった場合は、法令等に従い、適切に削除または廃棄します。">We retain personal information only for as long as necessary to achieve the purposes of use. When we no longer need to retain it, we will delete or destroy it appropriately in accordance with applicable laws.</p>
-      <p data-en="After you unsubscribe from the newsletter, we may continue to retain certain information to the extent necessary, for example to prevent mistaken deliveries." data-ja="なお、ニュースレターの配信停止後も、誤配信の防止等に必要な範囲で情報を保持する場合があります。">After you unsubscribe from the newsletter, we may continue to retain certain information to the extent necessary, for example to prevent mistaken deliveries.</p>
-
-      <h3 data-en="7. Unsubscribing, and disclosure and correction of personal information" data-ja="7. 配信停止および個人情報の開示・訂正等">7. Unsubscribing, and disclosure and correction of personal information</h3>
-      <p data-en="You can unsubscribe from the newsletter at any time using the unsubscribe link at the bottom of each email." data-ja="ニュースレターの配信は、各メールの末尾に記載された配信停止リンクから、いつでも停止することができます。">You can unsubscribe from the newsletter at any time using the unsubscribe link at the bottom of each email.</p>
-      <p data-en="If you wish to request disclosure, correction, addition, deletion, suspension of use or similar action regarding the personal information we hold about you, please contact us at the address below. After confirming your identity, we will respond appropriately in accordance with applicable laws." data-ja="当社が保有するご本人の個人情報について、開示、訂正、追加、削除、利用停止等をご希望の場合は、下記のお問い合わせ先までご連絡ください。ご本人であることを確認したうえで、関連法令に従い、適切に対応いたします。">If you wish to request disclosure, correction, addition, deletion, suspension of use or similar action regarding the personal information we hold about you, please contact us at the address below. After confirming your identity, we will respond appropriately in accordance with applicable laws.</p>
-
-      <h3 data-en="8. Revisions to this Privacy Policy" data-ja="8. プライバシーポリシーの改定">8. Revisions to this Privacy Policy</h3>
-      <p data-en="We may revise this Privacy Policy in response to changes in laws or in our services." data-ja="当社は、法令の改正やサービス内容の変更等に応じて、本プライバシーポリシーを改定することがあります。">We may revise this Privacy Policy in response to changes in laws or in our services.</p>
-      <p data-en="The revised version will be posted on this website together with its update date." data-ja="改定後の内容は、更新日とともに本ウェブサイトに掲載します。">The revised version will be posted on this website together with its update date.</p>
-
-      <h3 data-en="9. Contact" data-ja="9. お問い合わせ先">9. Contact</h3>
-      <p data-en="For inquiries about our handling of personal information, please contact:" data-ja="個人情報の取り扱いに関するお問い合わせは、以下までご連絡ください。">For inquiries about our handling of personal information, please contact:</p>
-      <p data-en="North Star Pictures<br><a href='mailto:contact@northstarpictures.jp'>contact@northstarpictures.jp</a>" data-ja="ノース・スター・ピクチャーズ合同会社<br><a href='mailto:contact@northstarpictures.jp'>contact@northstarpictures.jp</a>">North Star Pictures<br><a href="mailto:contact@northstarpictures.jp">contact@northstarpictures.jp</a></p>
-      <a class="backlink" href="#top" data-en="BACK TO HOME" data-ja="ホームに戻る">BACK TO HOME</a>
-    </div>
-  </div>
-</section>
-<section class="sec" id="disclaimer">
-  <div class="wrap">
-    <p class="kicker" data-en="Legal">Legal</p>
-    <h2 data-en="Disclaimer" data-ja="免責事項">Disclaimer</h2>
-    <div class="legal">
-      <p class="upd" data-en="Last updated: December 9, 2026" data-ja="最終更新日：2026年12月9日">Last updated: December 9, 2026</p>
-
-      <h3 data-en="Information on this website" data-ja="掲載情報について">Information on this website</h3>
-      <p data-en="KAIJU is currently in production. The schedules, production plans and details of the work shown on this website, including the start date of the Kickstarter campaign, may change without notice." data-ja="『カイジュウ』は現在制作中の作品です。Kickstarterキャンペーンの開始時期を含め、本ウェブサイトに掲載されているスケジュール、制作計画および作品内容は、予告なく変更される場合があります。">KAIJU is currently in production. The schedules, production plans and details of the work shown on this website, including the start date of the Kickstarter campaign, may change without notice.</p>
-      <p data-en="We strive to publish accurate and up-to-date information, but we do not guarantee its accuracy, completeness or timeliness." data-ja="当社は、正確かつ最新の情報を掲載するよう努めておりますが、掲載情報の正確性、完全性および最新性を保証するものではありません。">We strive to publish accurate and up-to-date information, but we do not guarantee its accuracy, completeness or timeliness.</p>
-
-      <h3 data-en="Kickstarter" data-ja="Kickstarterについて">Kickstarter</h3>
-      <p data-en="We plan to run our crowdfunding campaign through Kickstarter. Kickstarter's terms of use and related rules apply to participating in and backing the campaign." data-ja="クラウドファンディングは、Kickstarterを通じて実施する予定です。キャンペーンへの参加および支援にあたっては、Kickstarterの利用規約等が適用されます。">We plan to run our crowdfunding campaign through Kickstarter. Kickstarter's terms of use and related rules apply to participating in and backing the campaign.</p>
-      <p data-en="This website does not accept pledges or process payments. The information on this website is not intended as a solicitation of investment, and does not guarantee any financial benefit or investment return." data-ja="本ウェブサイトでは、支援金の受付や決済は行っておりません。また、本ウェブサイトに掲載されている情報は、投資の勧誘を目的とするものではなく、金銭的な利益や投資収益を保証するものでもありません。">This website does not accept pledges or process payments. The information on this website is not intended as a solicitation of investment, and does not guarantee any financial benefit or investment return.</p>
-
-      <h3 data-en="Trademarks and company names" data-ja="商標・企業名について">Trademarks and company names</h3>
-      <p data-en="The company, organization and service names, trademarks and logos shown on this website (including the names of film studios and broadcasters, and the IMDb logo) belong to their respective rights holders." data-ja="本ウェブサイトに掲載されている企業名、団体名、サービス名、商標およびロゴ（映画スタジオや放送局の名称、IMDbのロゴ等を含みます。）は、それぞれの権利者に帰属します。">The company, organization and service names, trademarks and logos shown on this website (including the names of film studios and broadcasters, and the IMDb logo) belong to their respective rights holders.</p>
-      <p data-en="They are shown to introduce the past work of our director and some members of our team, done independently of North Star Pictures." data-ja="これらは、当社の監督および一部のメンバーが、当社とは別に携わってきた過去の制作実績を紹介する目的で掲載しています。">They are shown to introduce the past work of our director and some members of our team, done independently of North Star Pictures.</p>
-      <p data-en="Their display does not indicate any official endorsement, sponsorship, support, partnership or other relationship between these companies or organizations and KAIJU or North Star Pictures." data-ja="これらの掲載は、各企業・団体等による『カイジュウ』またはNorth Star Picturesの公認、協賛、後援、提携その他の関係を示すものではありません。">Their display does not indicate any official endorsement, sponsorship, support, partnership or other relationship between these companies or organizations and KAIJU or North Star Pictures.</p>
-
-      <h3 data-en="News articles and external links" data-ja="報道記事・外部リンクについて">News articles and external links</h3>
-      <p data-en="The News page of this website provides links to news articles published by external media, together with our own summaries of those articles. Copyright and other rights in the original articles belong to their respective rights holders." data-ja="本ウェブサイトのニュースページでは、外部メディアが掲載した報道記事等へのリンクおよび当社による記事の要約を掲載しています。原記事に関する著作権その他の権利は、それぞれの権利者に帰属します。">The News page of this website provides links to news articles published by external media, together with our own summaries of those articles. Copyright and other rights in the original articles belong to their respective rights holders.</p>
-      <p data-en="Linked external websites are not under our control, and we are not responsible for their content, accuracy or safety, except where we are required by law to be responsible." data-ja="リンク先の外部ウェブサイトは当社の管理下にないため、その掲載内容、正確性および安全性について、当社は責任を負いかねます。ただし、法令により当社が責任を負うべき場合を除きます。">Linked external websites are not under our control, and we are not responsible for their content, accuracy or safety, except where we are required by law to be responsible.</p>
-
-      <h3 data-en="Copyright" data-ja="著作権について">Copyright</h3>
-      <p data-en="Copyright and other intellectual property rights in the footage, trailers, stills, artwork, creature design, text and other material on this website belong to North Star Pictures or the relevant rights holders, unless otherwise stated." data-ja="本ウェブサイトに掲載されている映像、予告編、スチール写真、アートワーク、怪獣のデザイン、文章等に関する著作権その他の知的財産権は、別途記載のあるものを除き、North Star Picturesまたは正当な権利者に帰属します。">Copyright and other intellectual property rights in the footage, trailers, stills, artwork, creature design, text and other material on this website belong to North Star Pictures or the relevant rights holders, unless otherwise stated.</p>
-      <p data-en="Except where permitted by law, copying, reproducing, modifying, redistributing or otherwise using these works without the prior written permission of the rights holder is prohibited." data-ja="法令により認められる場合を除き、権利者の事前の書面による許諾なく、これらの著作物を複製、転載、改変、再配布等することを禁止します。">Except where permitted by law, copying, reproducing, modifying, redistributing or otherwise using these works without the prior written permission of the rights holder is prohibited.</p>
-      <p data-en="Members of the press who wish to use material from this website, please contact us at the address below." data-ja="報道関係者の方で、掲載素材の使用をご希望の場合は、下記のお問い合わせ先までご連絡ください。">Members of the press who wish to use material from this website, please contact us at the address below.</p>
-
-      <h3 data-en="Contact" data-ja="お問い合わせ先">Contact</h3>
-      <p data-en="North Star Pictures<br><a href='mailto:press@northstarpictures.jp'>press@northstarpictures.jp</a>" data-ja="ノース・スター・ピクチャーズ合同会社<br><a href='mailto:press@northstarpictures.jp'>press@northstarpictures.jp</a>">North Star Pictures<br><a href="mailto:press@northstarpictures.jp">press@northstarpictures.jp</a></p>
-      <a class="backlink" href="#top" data-en="BACK TO HOME" data-ja="ホームに戻る">BACK TO HOME</a>
-    </div>
-  </div>
+<div class="wrap hero-in">
+<div class="hero-main"><div class="hero-head">
+<p class="eyebrow">North Star Pictures Presents</p>
+<h1 aria-label="KAIJU"><span class="en-t"><span class="tm-wrap"><img alt="KAIJU" class="kaiju-logo" height="415" src="/kaiju-title.jpg" width="925"/><span class="tm">TM</span></span></span></h1>
+</div>
+<div class="hero-pics"><div class="hp"><a class="btn red" data-teaser="1" href="https://www.youtube.com/watch?v=OqWrJIDjTZs">WATCH THE TEASER</a><div aria-label="KAIJU creature concept art" class="hero-art" id="heroart" role="img"></div></div><div class="hp"><a class="btn red" href="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter-en" rel="noopener" target="_blank">SIGN UP FOR THE NEWSLETTER</a><div aria-label="Osprey flying over the island" class="hero-still" role="img"></div></div></div>
+<a aria-label="KAIJU on IMDb" class="btn imdbbtn hero-imdb" href="https://www.imdb.com/title/tt8572290/" rel="noopener" target="_blank"><img alt="IMDb" height="100" src="/imdb-logo.svg" width="180"/></a>
+<p class="hero-loc">Shot on location in Japan</p>
+</div></div>
 </section>
 </main>
-
-<style>
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
-footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a.imdb img{display:block;height:44px;width:auto}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-</style>
-<style>@media (max-width:700px){body.sub main{padding-top:0}.sec{padding:48px 0}body.sub #plan,body.sub #film,body.sub #stills,body.sub #news,body.sub #contact,body.sub #privacy,body.sub #disclaimer{border-top:0}}</style>
 <footer>
-  <div class="wrap">
-    <span>© 2026 North Star Pictures</span>
-    <span class="flinks"><a href="#privacy" data-en="Privacy Policy" data-ja="プライバシーポリシー">Privacy Policy</a><a href="#disclaimer" data-en="Disclaimer" data-ja="免責事項">Disclaimer</a></span>
-    <a class="imdb" href="https://www.imdb.com/title/tt8572290/" target="_blank" rel="noopener" aria-label="KAIJU on IMDb"><img src="imdb-logo.svg" alt="IMDb" width="108" height="60"></a>
-  </div>
-</footer>
-
-
-<style>
-.hero-art .play.sm{width:84px;height:84px;background:rgba(5,7,13,.55);transition:transform .25s,background .25s}
-.hero-art:hover .play.sm{transform:scale(1.1);background:rgba(224,20,30,.85)}
-.modal{position:fixed;inset:0;z-index:100;background:rgba(3,4,8,.94);display:none;align-items:center;justify-content:center;padding:24px}
-.modal.open{display:flex}
-.modal .box{width:min(1100px,100%);width:min(1100px,100%,calc((100vh - 150px)*16/9));width:min(1100px,100%,calc((100dvh - 150px)*16/9))}
-.modal .frame{margin-top:0}.modal .frame::before,.modal .frame::after{content:none}
-.modal .subs,.modal .subctl,#tshield{display:none}
-#tshield{position:absolute;inset:0;z-index:1}
-@media (orientation:landscape){#tzoom{display:none}}
-@media (orientation:portrait){#tfull{display:none}
-.modal.bigsubs.open .subctl{flex-wrap:nowrap;gap:6px}
-.modal.bigsubs.open .subctl button{flex:none;padding:0 8px;font-size:clamp(12px,3.8vw,16px)}
-.modal.bigsubs.open .subctl select{flex:0 1 160px;min-width:0;padding:0 4px;font-size:clamp(12px,3.8vw,16px)}
-.modal.bigsubs.zoom{padding-left:0;padding-right:0}
-.modal.bigsubs.open.zoom .frame{aspect-ratio:11/8;border-left:0;border-right:0}
-.modal.bigsubs.open.zoom #tvid{left:-37.5%!important;width:175%!important}
-.modal.bigsubs.open.zoom .subs,.modal.bigsubs.open.zoom .subctl{padding:0 8px}
-}
-.modal.bigsubs .subctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.subctl button,.subctl select{min-height:46px;padding:0 14px;background:#10131d;color:#fff;border:1px solid #556;font-size:16px;white-space:nowrap;cursor:pointer}
-.modal.bigsubs{padding:12px;background:#000}
-.modal.bigsubs .subs{display:block;min-height:4.2em;margin-top:8px;color:#fff;font-weight:700;font-size:clamp(24px,8vw,40px);line-height:1.4;text-align:center;text-wrap:balance;word-break:auto-phrase}
-.modal .x{position:absolute;top:18px;right:22px;background:none;border:1px solid var(--line);color:var(--bone);font:700 14px var(--display);letter-spacing:.2em;padding:10px 16px;cursor:pointer}
-@media (orientation:landscape) and (max-height:600px){
-.modal,.modal.bigsubs{padding:0}
-.modal .box{position:relative;width:100%;height:100%}
-.modal .frame{aspect-ratio:auto;width:100%;height:100%;border:0}
-.modal .x{top:8px;right:12px;z-index:2;background:rgba(0,0,0,.6)}
-.modal.bigsubs .subs{position:absolute;left:0;right:0;bottom:6px;z-index:2;min-height:0;margin:0;font-size:clamp(22px,8vh,36px);line-height:1.3;text-shadow:0 0 4px #000,0 0 8px #000,0 2px 2px #000;pointer-events:none}
-.modal.bigsubs .subctl{position:fixed;top:8px;left:12px;z-index:2;margin:0}
-.modal.bigsubs .subctl button,.modal.bigsubs .subctl select{min-height:40px;font-size:14px}
-.modal.bigsubs .x{left:12px;right:auto;width:88px;height:40px;padding:0;letter-spacing:.12em}
-.modal.bigsubs .subctl{left:106px;gap:6px}
-.modal.bigsubs .subctl button,.modal.bigsubs .subctl select{padding:0 10px}
-.modal.playing .x,.modal.playing .subctl{opacity:0;pointer-events:none;transition:opacity .3s}
-.modal.playing #tshield{display:block}
-.modal.bigsubs.notice .subs{bottom:24%}
-}
-</style>
-<div class="modal" id="tmodal" role="dialog" aria-modal="true" aria-label="KAIJU teaser">
-  <button class="x" type="button" data-en="CLOSE" data-ja="閉じる">CLOSE</button>
-  <div class="box"><div class="frame" id="tframe"><iframe id="tvid" title="KAIJU teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe><div id="tshield"></div></div><div class="subs" id="tsubs"></div><div class="subctl"><button type="button" id="tsubon"></button><select id="tsublang"></select><button type="button" id="tfull"></button><button type="button" id="tzoom"></button></div></div>
+<div class="wrap">
+<span>© 2026 North Star Pictures</span>
+<span class="flinks"><a class="" href="/company/">Company</a><a class="" href="/services/">Production Services</a><a href="/privacy/">Privacy Policy</a><a href="/disclaimer/">Disclaimer</a></span>
+<a aria-label="KAIJU on IMDb" class="imdb" href="https://www.imdb.com/title/tt8572290/" rel="noopener" target="_blank"><img alt="IMDb" height="60" src="/imdb-logo.svg" width="108"/></a>
 </div>
-<script>
-(function(){
-  /* Language toggle: every element with data-en and data-ja swaps its text. */
-  var nodes=[].slice.call(document.querySelectorAll('[data-en]'));
-  nodes.forEach(function(n){ if(!n.getAttribute('data-ja')) return; });
-  function setLang(l){
-    document.documentElement.lang=l;
-    nodes.forEach(function(n){
-      var t=n.getAttribute('data-'+l);
-      if(t!==null && t!=="") n.innerHTML=t;
-    });
-    [].forEach.call(document.querySelectorAll('[data-href-'+l+']'),function(n){n.setAttribute('href',n.getAttribute('data-href-'+l));});
-    [].forEach.call(document.querySelectorAll('[data-ph-'+l+']'),function(n){n.setAttribute('placeholder',n.getAttribute('data-ph-'+l));});
-    document.getElementById('b-en').setAttribute('aria-pressed',String(l==='en'));
-    document.getElementById('b-ja').setAttribute('aria-pressed',String(l==='ja'));
-  }
-  function saveLang(l){try{localStorage.setItem('nsp-lang',l)}catch(e){}}
-  document.getElementById('b-en').addEventListener('click',function(){setLang('en');saveLang('en')});
-  document.getElementById('b-ja').addEventListener('click',function(){setLang('ja');saveLang('ja')});
-  var saved=null;try{saved=localStorage.getItem('nsp-lang')}catch(e){}
-  if(saved==='ja'||saved==='en'){ if(saved==='ja') setLang('ja'); }
-  else if((navigator.language||'').toLowerCase().indexOf('ja')===0) setLang('ja');
-
-  /* Hero sky: stars, a colossal dorsal ridge lit red from behind, a city at its feet. */
-  var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,stars=[],bld=[],t=0;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function seed(){
-    stars=[];for(var i=0;i<220;i++)stars.push({x:Math.random(),y:Math.random()*.72,r:Math.random()*1.4+.3,p:Math.random()*6});
-    bld=[];var px=0;while(px<W){var bw=24+Math.random()*58,bh=30+Math.random()*(H*.16);bld.push({x:px,w:bw,h:bh,l:Math.random()});px+=bw+2}
-  }
-  function size(){var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);seed();draw()}
-  function ridge(){
-    var base=H*.80,cx=W*.66,span=Math.min(W*.95,1200),n=11;
-    x.save();
-    var glow=x.createRadialGradient(cx,base,10,cx,base,span*.7);
-    glow.addColorStop(0,'rgba(224,20,30,.40)');glow.addColorStop(1,'rgba(224,20,30,0)');
-    x.fillStyle=glow;x.fillRect(0,0,W,H);
-    var pts=[[cx-span/2,base]];
-    for(var i=0;i<=n;i++){
-      var u=i/n,px=cx-span/2+u*span,env=Math.sin(Math.PI*u),tall=H*(.16+.50*env)*(i%2?1:.62);
-      pts.push([px-span/n*.22,base-tall*.35]);pts.push([px,base-tall]);
-    }
-    pts.push([cx+span/2,base]);
-    x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var k=1;k<pts.length;k++)x.lineTo(pts[k][0],pts[k][1]);x.closePath();
-    var g=x.createLinearGradient(0,base-H*.7,0,base);g.addColorStop(0,'#0a0d1c');g.addColorStop(1,'#000');
-    x.fillStyle=g;x.fill();
-    x.lineWidth=1;x.strokeStyle='rgba(224,20,30,'+(.14+.06*Math.sin(t*.8))+')';x.shadowColor='#e0141e';x.shadowBlur=36;x.stroke();
-    x.restore();
-  }
-  function city(){
-    var base=H*.80;
-    x.fillStyle='#04060b';x.fillRect(0,base,W,H-base);
-    bld.forEach(function(b){
-      x.fillStyle='#070a14';x.fillRect(b.x,base-b.h,b.w,b.h+2);
-      for(var wy=base-b.h+6;wy<base-4;wy+=9){for(var wx=b.x+4;wx<b.x+b.w-5;wx+=8){
-        var v=Math.sin(wx*12.9+wy*78.2+b.l*43)*43758.5;v=v-Math.floor(v);
-        if(v>.86){x.fillStyle=v>.95?'rgba(74,163,255,.8)':'rgba(255,200,120,.65)';x.fillRect(wx,wy,3,4)}
-      }}
-    });
-    var f=x.createLinearGradient(0,base-H*.12,0,base+10);f.addColorStop(0,'rgba(120,40,60,0)');f.addColorStop(1,'rgba(120,40,60,.35)');
-    x.fillStyle=f;x.fillRect(0,base-H*.12,W,H*.12+10);
-  }
-  function draw(){
-    x.clearRect(0,0,W,H);
-    
-  }
-  function loop(){t+=.016;draw();requestAnimationFrame(loop)}
-  window.addEventListener('resize',size);size();
-  if(!reduce)requestAnimationFrame(loop);
-})();
-
-  (function(){
-    var m=document.getElementById('tmodal'),art=document.getElementById('heroart');
-    var TIMES=[[1.25,4.4],[14.58,17.3],[17.97,19.55]];
-    var SUBS={
-      'en':['English','We were sent here on a lie.','We shouldn’t be messing with this.','We’re going to get everybody out.'],
-      'ja':['日本語','任務は嘘だったんだ。','これ以上関わるべきじゃない。','全員をここから連れ出す。'],
-      'zh-Hant':['繁體中文','我們是被謊言騙到這裡來的。','我們不該招惹這個東西。','我們會把所有人都帶出去。'],
-      'zh-Hans':['简体中文','我们是被谎言骗到这里来的。','我们不该招惹这个东西。','我们会把所有人都带出去。'],
-      'ko':['한국어','우린 거짓말에 속아서 여기까지 온 거야.','이런 건 건드리면 안 돼.','다 같이 여기서 빠져나간다.'],
-      'es':['Español','Nos mandaron aquí con una mentira.','No deberíamos meternos con esto.','Vamos a sacar a todos de aquí.'],
-      'pt':['Português','Mandaram a gente até aqui com mentiras.','A gente não devia estar mexendo com isso.','Vamos tirar todo mundo daqui.'],
-      'fr':['Français','On nous a envoyés ici avec un mensonge.','On ne devrait pas toucher à ça.','On va sortir tout le monde d’ici.'],
-      'de':['Deutsch','Man hat uns mit einer Lüge hierhergeschickt.','Wir sollten die Finger davon lassen.','Wir holen alle hier raus.'],
-      'it':['Italiano','Ci hanno mandati qui con una bugia.','Non dovremmo immischiarci in questa storia.','Porteremo tutti fuori di qui.'],
-      'id':['Bahasa Indonesia','Kita dikirim ke sini dengan kebohongan.','Seharusnya kita tidak mengusik ini.','Kita akan membawa semuanya keluar dari sini.'],
-      'fil':['Filipino','Nilinlang tayo para dalhin dito.','Hindi tayo dapat nakikialam dito.','Ilalabas natin ang lahat dito.'],
-      'th':['ไทย','เราถูกหลอกให้มาที่นี่','เราไม่ควรยุ่งกับเรื่องนี้','เราจะพาทุกคนออกไปจากที่นี่'],
-      'vi':['Tiếng Việt','Họ đã lừa chúng ta đến đây.','Lẽ ra chúng ta không nên dây vào chuyện này.','Chúng ta sẽ đưa tất cả mọi người ra khỏi đây.'],
-      'ru':['Русский','Нас отправили сюда обманом.','Не надо нам в это лезть.','Мы всех отсюда вытащим.'],
-      'hi':['हिन्दी','हमें झूठ बोलकर यहाँ भेजा गया था।','हमें इससे छेड़छाड़ नहीं करनी चाहिए।','हम सबको यहाँ से निकालेंगे।'],
-      'ar':['العربية','أُرسلنا إلى هنا بناءً على كذبة.','لا ينبغي أن نعبث بهذا.','سنُخرج الجميع من هنا.'],
-      'tr':['Türkçe','Buraya yalan söylenerek gönderildik.','Buna bulaşmamalıyız.','Herkesi buradan çıkaracağız.'],
-      'nl':['Nederlands','Ze hebben ons onder valse voorwendselen hierheen gestuurd.','We moeten hier niet mee rommelen.','We krijgen iedereen hier weg.'],
-      'pl':['Polski','Wysłano nas tu pod fałszywym pretekstem.','Nie powinniśmy się w to mieszać.','Wyciągniemy stąd wszystkich.']
-    };
-    var state=-1,hideT=0,big=false,lang='en',on=true,cur=0,offTries=0,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull'),zoom=document.getElementById('tzoom');
-    Object.keys(SUBS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SUBS[k][0];sel.appendChild(o);});
-    function paint(){var text='';if(on)TIMES.forEach(function(q,i){if(cur>=q[0]&&cur<q[1])text=SUBS[lang][i+1];});if(subs.textContent!==text)subs.textContent=text;}
-    function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;subs.dir=lang==='ar'?'rtl':'ltr';full.textContent=document.fullscreenElement?(ja?'全画面を終了':'Exit full screen'):(ja?'全画面':'Full screen');full.hidden=!m.requestFullscreen;zoom.textContent=m.classList.contains('zoom')?(ja?'ワイド表示':'Widescreen'):(ja?'拡大':'Enlarge');}
-    function store(k,x){try{localStorage.setItem(k,x);}catch(e){}}
-    btn.addEventListener('click',function(){on=!on;store('nsp-sub-on',on?'1':'0');labels();paint();});
-    sel.addEventListener('change',function(){lang=sel.value;on=true;store('nsp-sub-lang',lang);store('nsp-sub-on','1');labels();paint();});
-    function say(o){if(v.contentWindow)v.contentWindow.postMessage(JSON.stringify(o),'https://www.youtube-nocookie.com');}
-    v.addEventListener('load',function(){if(big)say({event:'listening',id:'tvid',channel:'widget'});});
-    window.addEventListener('message',function(e){
-      if(!big||e.source!==v.contentWindow||e.origin!=='https://www.youtube-nocookie.com')return;
-      var d;try{d=JSON.parse(e.data);}catch(x){return;}
-      var st=d&&d.info&&d.info.playerState;if(typeof st==='number'&&st!==state){state=st;clearTimeout(hideT);if(st===1)hideSoon(2500);else m.classList.remove('playing');}
-      var t=d&&d.info&&d.info.currentTime;if(typeof t!=='number')return;
-      if(t>0&&offTries<12){offTries++;['captions','cc'].forEach(function(n){say({event:'command',func:'unloadModule',args:[n]});});}
-      cur=t;paint();
-    });
-    function hideSoon(ms){clearTimeout(hideT);hideT=setTimeout(function(){if(state!==1)return;if(document.activeElement===sel)hideSoon(ms);else m.classList.add('playing');},ms);}
-    function reveal(){m.classList.remove('playing');hideSoon(4000);}
-    document.getElementById('tshield').addEventListener('click',reveal);
-    btn.addEventListener('click',reveal);
-    sel.addEventListener('change',function(){sel.blur();reveal();});
-    zoom.addEventListener('click',function(){m.classList.toggle('zoom');labels();});
-    var resume=false;
-    function holdVideo(){if(state===1&&!resume){resume=true;say({event:'command',func:'pauseVideo',args:[]});}}
-    function resumeVideo(){if(resume){resume=false;say({event:'command',func:'playVideo',args:[]});}}
-    sel.addEventListener('pointerdown',holdVideo);sel.addEventListener('focus',holdVideo);
-    sel.addEventListener('change',resumeVideo);sel.addEventListener('blur',resumeVideo);
-    document.addEventListener('pointerdown',function(e){if(resume&&e.target!==sel){sel.blur();resumeVideo();}});
-    var noticeT=0,wide=window.matchMedia('(orientation:landscape)');
-    function liftSubs(){if(!big||!document.fullscreenElement)return;clearTimeout(noticeT);m.classList.add('notice');noticeT=setTimeout(function(){m.classList.remove('notice');},8000);}
-    document.addEventListener('fullscreenchange',liftSubs);
-    if(wide.addEventListener)wide.addEventListener('change',liftSubs);
-    function goFull(){if(!m.requestFullscreen)return;var p=m.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}
-    full.addEventListener('click',function(){if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}else goFull();});
-    document.addEventListener('fullscreenchange',function(){if(big)labels();});
-    function open(){var site=document.documentElement.lang==='ja'?'ja':'en';lang=site;on=true;
-      try{var p=localStorage.getItem('nsp-sub-lang');if(p&&Object.prototype.hasOwnProperty.call(SUBS,p))lang=p;on=localStorage.getItem('nsp-sub-on')!=='0';}catch(e){}
-      big=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:600px) and (pointer:coarse)').matches;offTries=0;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
-      v.src='https://www.youtube-nocookie.com/embed/OqWrJIDjTZs?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl='+site+'&cc_lang_pref='+(big?lang:site)+(big?'&fs=0&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');m.classList.add('open');m.querySelector('.x').focus();if(big)goFull();}
-    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';v.src='about:blank';}
-        document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-teaser]');if(a){e.preventDefault();open();}});
-    m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  })();
-  (function(){
-    var views={home:['hero','tick'],film:['film'],stills:['stills'],news:['news'],support:['plan','support'],contact:['contact'],privacy:['privacy'],disclaimer:['disclaimer']};
-    var all=['hero','tick','teaser','explore','film','scale','plan','stills','news','support','contact','privacy','disclaimer'];
-    function route(first){
-      var h=(location.hash||'').replace('#','');
-      if(h==='top'||h==='')h='home';
-      if(h==='teaser')h='home';
-      var sg=!!window.__sg;window.__sg=false;if(h==='signup'){sg=true;h='support';}if(h==='scale')h='film';if(h==='plan')h='support';
-      if(!views[h])h='home';
-      var show=views[h];
-      all.forEach(function(id){var e=document.getElementById(id);if(e)e.classList.toggle('pg-hidden',show.indexOf(id)<0)});
-      document.body.classList.toggle('sub',h!=='home');
-      document.querySelectorAll('nav a.l').forEach(function(a){
-        if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-      });
-      if(!first){var m=document.querySelector('main');m.classList.remove('pg-in');void m.offsetWidth;m.classList.add('pg-in');window.scrollTo(0,0);}else if(!sg){window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},60);}
-      if(sg){var t=document.getElementById('signup');if(t){t.scrollIntoView({block:'center'});var i=t.querySelector('input');if(i)i.focus({preventScroll:true});}}
-      window.dispatchEvent(new Event('resize'));
-    }
-    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-signup]');if(a){window.__sg=true;if(location.hash==='#support'){e.preventDefault();route(false);}}});
-    (function(){var d=document.getElementById('drawer'),b=document.getElementById('menubtn');function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');b.setAttribute('aria-expanded',o?'true':'false');}
-    b.addEventListener('click',function(){set(true);});
-    d.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a.dl')){set(false);}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
-    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.brand');if(a){e.preventDefault();if(location.hash!==''&&location.hash!=='#top'){location.hash='#top';}else{window.scrollTo(0,0);}}});
-    window.addEventListener('hashchange',function(){route(false)});
-    route(true);
-  })();
-
-</script>
+</footer>
+<div aria-label="KAIJU teaser" aria-modal="true" class="modal" id="tmodal" role="dialog">
+<button class="x" type="button">CLOSE</button>
+<div class="box"><div class="frame" id="tframe"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" id="tvid" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000" title="KAIJU teaser"></iframe><div id="tshield"></div></div><div class="subs" id="tsubs"></div><div class="subctl"><button id="tsubon" type="button"></button><select id="tsublang"></select><button id="tfull" type="button"></button><button id="tzoom" type="button"></button></div></div>
+</div>
+<script src="/site.js"></script>
 </body>
 </html>

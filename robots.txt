@@ -1,0 +1,14 @@
+# All public pages are open to search crawlers, including AI search.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+# Everyone else, including AI training crawlers, is allowed too (unchanged from before).
+# To opt out of training without leaving search, add a "Disallow: /" group for
+# GPTBot, Google-Extended and CCBot.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.northstarpictures.jp/sitemap.xml

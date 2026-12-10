@@ -1,0 +1,82 @@
+  (function(){
+    var m=document.getElementById('tmodal'),art=document.getElementById('heroart');
+    var TIMES=[[1.25,4.4],[14.58,17.3],[17.97,19.55]];
+    var SUBS={
+      'en':['English','We were sent here on a lie.','We shouldn’t be messing with this.','We’re going to get everybody out.'],
+      'ja':['日本語','任務は嘘だったんだ。','これ以上関わるべきじゃない。','全員をここから連れ出す。'],
+      'zh-Hant':['繁體中文','我們是被謊言騙到這裡來的。','我們不該招惹這個東西。','我們會把所有人都帶出去。'],
+      'zh-Hans':['简体中文','我们是被谎言骗到这里来的。','我们不该招惹这个东西。','我们会把所有人都带出去。'],
+      'ko':['한국어','우린 거짓말에 속아서 여기까지 온 거야.','이런 건 건드리면 안 돼.','다 같이 여기서 빠져나간다.'],
+      'es':['Español','Nos mandaron aquí con una mentira.','No deberíamos meternos con esto.','Vamos a sacar a todos de aquí.'],
+      'pt':['Português','Mandaram a gente até aqui com mentiras.','A gente não devia estar mexendo com isso.','Vamos tirar todo mundo daqui.'],
+      'fr':['Français','On nous a envoyés ici avec un mensonge.','On ne devrait pas toucher à ça.','On va sortir tout le monde d’ici.'],
+      'de':['Deutsch','Man hat uns mit einer Lüge hierhergeschickt.','Wir sollten die Finger davon lassen.','Wir holen alle hier raus.'],
+      'it':['Italiano','Ci hanno mandati qui con una bugia.','Non dovremmo immischiarci in questa storia.','Porteremo tutti fuori di qui.'],
+      'id':['Bahasa Indonesia','Kita dikirim ke sini dengan kebohongan.','Seharusnya kita tidak mengusik ini.','Kita akan membawa semuanya keluar dari sini.'],
+      'fil':['Filipino','Nilinlang tayo para dalhin dito.','Hindi tayo dapat nakikialam dito.','Ilalabas natin ang lahat dito.'],
+      'th':['ไทย','เราถูกหลอกให้มาที่นี่','เราไม่ควรยุ่งกับเรื่องนี้','เราจะพาทุกคนออกไปจากที่นี่'],
+      'vi':['Tiếng Việt','Họ đã lừa chúng ta đến đây.','Lẽ ra chúng ta không nên dây vào chuyện này.','Chúng ta sẽ đưa tất cả mọi người ra khỏi đây.'],
+      'ru':['Русский','Нас отправили сюда обманом.','Не надо нам в это лезть.','Мы всех отсюда вытащим.'],
+      'hi':['हिन्दी','हमें झूठ बोलकर यहाँ भेजा गया था।','हमें इससे छेड़छाड़ नहीं करनी चाहिए।','हम सबको यहाँ से निकालेंगे।'],
+      'ar':['العربية','أُرسلنا إلى هنا بناءً على كذبة.','لا ينبغي أن نعبث بهذا.','سنُخرج الجميع من هنا.'],
+      'tr':['Türkçe','Buraya yalan söylenerek gönderildik.','Buna bulaşmamalıyız.','Herkesi buradan çıkaracağız.'],
+      'nl':['Nederlands','Ze hebben ons onder valse voorwendselen hierheen gestuurd.','We moeten hier niet mee rommelen.','We krijgen iedereen hier weg.'],
+      'pl':['Polski','Wysłano nas tu pod fałszywym pretekstem.','Nie powinniśmy się w to mieszać.','Wyciągniemy stąd wszystkich.']
+    };
+    var state=-1,hideT=0,big=false,lang='en',on=true,cur=0,offTries=0,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull'),zoom=document.getElementById('tzoom');
+    Object.keys(SUBS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SUBS[k][0];sel.appendChild(o);});
+    function paint(){var text='';if(on)TIMES.forEach(function(q,i){if(cur>=q[0]&&cur<q[1])text=SUBS[lang][i+1];});if(subs.textContent!==text)subs.textContent=text;}
+    function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;subs.dir=lang==='ar'?'rtl':'ltr';full.textContent=document.fullscreenElement?(ja?'全画面を終了':'Exit full screen'):(ja?'全画面':'Full screen');full.hidden=!m.requestFullscreen;zoom.textContent=m.classList.contains('zoom')?(ja?'ワイド表示':'Widescreen'):(ja?'拡大':'Enlarge');}
+    function store(k,x){try{localStorage.setItem(k,x);}catch(e){}}
+    btn.addEventListener('click',function(){on=!on;store('nsp-sub-on',on?'1':'0');labels();paint();});
+    sel.addEventListener('change',function(){lang=sel.value;on=true;store('nsp-sub-lang',lang);store('nsp-sub-on','1');labels();paint();});
+    function say(o){if(v.contentWindow)v.contentWindow.postMessage(JSON.stringify(o),'https://www.youtube-nocookie.com');}
+    v.addEventListener('load',function(){if(big)say({event:'listening',id:'tvid',channel:'widget'});});
+    window.addEventListener('message',function(e){
+      if(!big||e.source!==v.contentWindow||e.origin!=='https://www.youtube-nocookie.com')return;
+      var d;try{d=JSON.parse(e.data);}catch(x){return;}
+      var st=d&&d.info&&d.info.playerState;if(typeof st==='number'&&st!==state){state=st;clearTimeout(hideT);if(st===1)hideSoon(2500);else m.classList.remove('playing');}
+      var t=d&&d.info&&d.info.currentTime;if(typeof t!=='number')return;
+      if(t>0&&offTries<12){offTries++;['captions','cc'].forEach(function(n){say({event:'command',func:'unloadModule',args:[n]});});}
+      cur=t;paint();
+    });
+    function hideSoon(ms){clearTimeout(hideT);hideT=setTimeout(function(){if(state!==1)return;if(document.activeElement===sel)hideSoon(ms);else m.classList.add('playing');},ms);}
+    function reveal(){m.classList.remove('playing');hideSoon(4000);}
+    document.getElementById('tshield').addEventListener('click',reveal);
+    btn.addEventListener('click',reveal);
+    sel.addEventListener('change',function(){sel.blur();reveal();});
+    zoom.addEventListener('click',function(){m.classList.toggle('zoom');labels();});
+    var resume=false;
+    function holdVideo(){if(state===1&&!resume){resume=true;say({event:'command',func:'pauseVideo',args:[]});}}
+    function resumeVideo(){if(resume){resume=false;say({event:'command',func:'playVideo',args:[]});}}
+    sel.addEventListener('pointerdown',holdVideo);sel.addEventListener('focus',holdVideo);
+    sel.addEventListener('change',resumeVideo);sel.addEventListener('blur',resumeVideo);
+    document.addEventListener('pointerdown',function(e){if(resume&&e.target!==sel){sel.blur();resumeVideo();}});
+    var noticeT=0,wide=window.matchMedia('(orientation:landscape)');
+    function liftSubs(){if(!big||!document.fullscreenElement)return;clearTimeout(noticeT);m.classList.add('notice');noticeT=setTimeout(function(){m.classList.remove('notice');},8000);}
+    document.addEventListener('fullscreenchange',liftSubs);
+    if(wide.addEventListener)wide.addEventListener('change',liftSubs);
+    function goFull(){if(!m.requestFullscreen)return;var p=m.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}
+    full.addEventListener('click',function(){if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}else goFull();});
+    document.addEventListener('fullscreenchange',function(){if(big)labels();});
+    function open(){var site=document.documentElement.lang==='ja'?'ja':'en';lang=site;on=true;
+      try{var p=localStorage.getItem('nsp-sub-lang');if(p&&Object.prototype.hasOwnProperty.call(SUBS,p))lang=p;on=localStorage.getItem('nsp-sub-on')!=='0';}catch(e){}
+      big=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:600px) and (pointer:coarse)').matches;offTries=0;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
+      v.src='https://www.youtube-nocookie.com/embed/OqWrJIDjTZs?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl='+site+'&cc_lang_pref='+(big?lang:site)+(big?'&fs=0&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');m.classList.add('open');m.querySelector('.x').focus();if(big)goFull();}
+    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';v.src='about:blank';}
+        document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-teaser]');if(a){e.preventDefault();open();}});
+    m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  })();
+
+(function(){
+  var d=document.getElementById('drawer'),b=document.getElementById('menubtn');
+  function set(o){d.classList.toggle('open',o);d.setAttribute('aria-hidden',o?'false':'true');d.inert=!o;b.setAttribute('aria-expanded',o?'true':'false');}
+  d.inert=true;
+  b.addEventListener('click',function(){set(true);});
+  d.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a.dl'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  ['en','ja'].forEach(function(l){var a=document.getElementById('b-'+l);a.addEventListener('click',function(){try{localStorage.setItem('nsp-lang',l)}catch(e){}});});
+  var film=document.body.getAttribute('data-film');
+  if(film&&window.gtag)gtag('event','film_page_view',{film:film,page_language:document.documentElement.lang});
+})();
