@@ -78,17 +78,6 @@
   d.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a.dl'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
   ['en','ja'].forEach(function(l){var a=document.getElementById('b-'+l);a.addEventListener('click',function(){try{localStorage.setItem('nsp-lang',l)}catch(e){}});});
-  // load menu pages ahead of the tap so switching feels instant
-  (function(){
-    var c=navigator.connection;if(c&&c.saveData)return;
-    var urls=[].map.call(d.querySelectorAll('a.dl'),function(a){return a.getAttribute('href');}).filter(function(u){return u!==location.pathname;});
-    var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');
-    function rules(kind){var t=document.createElement('script'),o={};t.type='speculationrules';o[kind]=[{source:'list',urls:urls,eagerness:'immediate'}];t.textContent=JSON.stringify(o);document.body.appendChild(t);}
-    var warmed=false,ready=false;
-    function warm(){if(warmed)return;warmed=true;if(spec)rules('prefetch');else urls.forEach(function(u){fetch(u,{credentials:'same-origin'}).catch(function(){});});}
-    if(document.readyState==='complete')setTimeout(warm,300);else window.addEventListener('load',function(){setTimeout(warm,300);});
-    b.addEventListener('click',function(){warm();if(spec&&!ready){ready=true;rules('prerender');}});
-  })();
   var film=document.body.getAttribute('data-film');
   if(film&&window.gtag)gtag('event','film_page_view',{film:film,page_language:document.documentElement.lang});
 })();
