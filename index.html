@@ -388,8 +388,8 @@ html[lang=ja] .go b,html[lang=ja] .hero h1 .ja-t{line-height:1.3}
     <p class="big" data-en="KICKSTARTER<br><span>JANUARY 2027</span>" data-ja="KICKSTARTER<br><span>2027年1月</span>">KICKSTARTER<br><span>JANUARY 2027</span></p>
     <p class="lead" data-en="The story has already begun. The monster is already alive on screen. With your support, we will finish this short film, take it to the studios, and work to make the feature. Every big story has a beginning. This is our first chapter." data-ja="『KAIJU』の物語は、もう動き出しています。映像には、すでに怪獣も姿を現しています。<br><br>皆さまと一緒にこの短編を完成させ、長編映画化への第一歩を踏み出したいと考えています。どんな物語にも、始まりがあります。この短編が、『KAIJU』の第一章です。">The story has already begun. The monster is already alive on screen. With your support, we will finish this short film, take it to the studios, and work to make the feature. Every big story has a beginning. This is our first chapter.</p>
     <a class="btn red" href="#support" aria-disabled="true" data-en="BACK ON KICKSTARTER<br>(LINK COMING)" data-ja="Kickstarterで支援する<br>（リンク準備中）">BACK ON KICKSTARTER<br>(LINK COMING)</a>
-    <div class="signup" id="signup"><div class="kit-en"><script async data-uid="d05ad5427a" src="https://north-star-pictures.kit.com/d05ad5427a/index.js"></script></div><div class="kit-ja"><script async data-uid="5043ebfce0" src="https://north-star-pictures.kit.com/5043ebfce0/index.js"></script></div><p class="note" data-en="By signing up you agree to receive KAIJU news by email. See our <a href='#privacy'>Privacy Policy</a>." data-ja="登録いただくと、『KAIJU』に関するお知らせをメールでお送りします。詳しくは<a href='#privacy'>プライバシーポリシー</a>をご覧ください。">By signing up you agree to receive KAIJU news by email. See our <a href="#privacy">Privacy Policy</a>.</p></div>
-    <style>.kit-ja{display:none}html[lang=ja] .kit-en{display:none}html[lang=ja] .kit-ja{display:block}.signup{margin-top:32px;max-width:440px}.signup .note{margin:12px 0 0;font-size:13px}</style>
+    <div class="signup" id="signup"><form class="sform" id="sform" method="post" action="https://app.kit.com/forms/10300226/subscriptions" novalidate><label class="sr" for="semail" data-en="Email address" data-ja="メールアドレス">Email address</label><input id="semail" type="email" name="email_address" autocomplete="email" required placeholder="Email address" data-ph-en="Email address" data-ph-ja="メールアドレス"><button class="btn red" type="submit" data-en="SIGN UP" data-ja="登録する">SIGN UP</button></form><p class="smsg" id="smsg" role="status" aria-live="polite"></p><p class="note" data-en="By signing up you agree to receive KAIJU news by email. See our <a href='#privacy'>Privacy Policy</a>." data-ja="登録いただくと、『KAIJU』に関するお知らせをメールでお送りします。詳しくは<a href='#privacy'>プライバシーポリシー</a>をご覧ください。">By signing up you agree to receive KAIJU news by email. See our <a href="#privacy">Privacy Policy</a>.</p></div>
+    <style>.signup{margin-top:32px;max-width:520px}.signup .note{margin:12px 0 0;font-size:13px}.sform{display:flex;gap:10px;flex-wrap:wrap}.sform input{flex:1 1 240px;min-width:0;min-height:48px;padding:12px 16px;font:400 16px var(--body);background:#fff;color:#111;border:2px solid #fff;border-radius:0}.sform input::placeholder{color:#666}.sform input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.sform .btn{margin-top:0;cursor:pointer}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.smsg{margin:12px 0 0;font-size:15px;color:var(--bone)}.smsg:empty{display:none}</style>
     
   </div>
 </section>
@@ -675,6 +675,26 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
     route(true);
   })();
 
+  (function(){
+    var f=document.getElementById('sform'),i=document.getElementById('semail'),m=document.getElementById('smsg');
+    if(!f)return;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var ja=document.documentElement.lang==='ja';
+      if(!i.value||i.value.indexOf('@')<1){m.textContent=ja?'メールアドレスを入力してください。':'Please enter a valid email address.';i.focus();return;}
+      var btn=f.querySelector('button'),url='https://app.kit.com/forms/'+(ja?'10300232':'10300226')+'/subscriptions';
+      btn.disabled=true;m.textContent=ja?'送信中…':'Sending…';
+      var fd=new FormData();fd.append('email_address',i.value.trim());
+      fetch(url,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return {}})}).then(function(d){
+        if(d&&d.status==='success'||d&&d.redirect_url!==undefined||d&&d.status===undefined){
+          m.textContent=ja?'ご登録ありがとうございます。確認メールをお送りしましたので、ご確認ください。':'Thank you for signing up. Please check your email to confirm your subscription.';
+          f.reset();
+        }else{throw new Error('fail')}
+      }).catch(function(){
+        m.textContent=ja?'登録できませんでした。しばらくしてからもう一度お試しいただくか、contact@northstarpictures.jp までご連絡ください。':'Sorry, we could not sign you up. Please try again later, or email contact@northstarpictures.jp.';
+      }).then(function(){btn.disabled=false});
+    });
+  })();
 </script>
 </body>
 </html>
