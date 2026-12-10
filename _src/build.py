@@ -61,7 +61,7 @@ html.menu-open{overflow:hidden}
 .drawer-panel>*{flex:none}
 .drawer-x{margin-bottom:4px;padding:8px 14px}
 .drawer-panel .dl{font-size:clamp(18px,3.4vh,26px);line-height:1.25;padding:clamp(7px,1.5vh,14px) 0}
-@media (max-width:700px){.drawer-panel{width:min(380px,92vw);padding-left:20px;padding-right:20px}.drawer-x{margin-bottom:10px}.drawer-panel .dl{padding:clamp(8px,1.8vh,18px) 0;font-size:min(clamp(21px,4.5vh,34px),7.8vw);letter-spacing:.02em}.drawer-panel .dl{flex:1 1 auto;max-height:76px;display:flex;align-items:center;padding:2px 0}}
+@media (max-width:700px){.drawer-panel{width:min(380px,92vw);padding-left:20px;padding-right:20px}.drawer-x{margin-bottom:10px}.drawer-panel .dl{padding:clamp(8px,1.8vh,18px) 0;font-size:min(clamp(21px,4.5vh,34px),7.8vw);letter-spacing:.02em}.drawer-panel .dl{flex:1 1 auto;max-height:62px;display:flex;align-items:center;padding:2px 0}}
 '''
 (OUT / 'site.css').write_text(css)
 
