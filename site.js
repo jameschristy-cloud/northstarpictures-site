@@ -75,9 +75,64 @@
   d.addEventListener('touchmove',function(e){if(!p.contains(e.target)||p.scrollHeight<=p.clientHeight)e.preventDefault();},{passive:false});
   d.inert=true;
   b.addEventListener('click',function(){set(true);});
-  d.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a.dl'))set(false);});
+  d.addEventListener('click',function(e){if(e.target.closest('[data-close]'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
   ['en','ja'].forEach(function(l){var a=document.getElementById('b-'+l);a.addEventListener('click',function(){try{localStorage.setItem('nsp-lang',l)}catch(e){}});});
-  var film=document.body.getAttribute('data-film');
-  if(film&&window.gtag)gtag('event','film_page_view',{film:film,page_language:document.documentElement.lang});
+  function filmView(){var film=document.body.getAttribute('data-film');if(film&&window.gtag)gtag('event','film_page_view',{film:film,page_language:document.documentElement.lang});}
+  filmView();
+
+  // change pages in place: only the content under the header is swapped, each page keeps its own address
+  if(!window.fetch||!window.history.pushState||!window.DOMParser)return;
+  var cache={},here=location.pathname,turn=0;
+  function get(path){
+    if(!cache[path]){
+      cache[path]=fetch(path,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();});
+      cache[path].catch(function(){delete cache[path];});
+    }
+    return cache[path];
+  }
+  function swap(html){
+    var n=new DOMParser().parseFromString(html,'text/html'),m=n.querySelector('main');
+    if(!m||n.documentElement.lang!==document.documentElement.lang)throw 0;
+    document.querySelector('main').replaceWith(document.adoptNode(m));
+    document.title=n.title;
+    document.body.className=n.body.className;
+    if(n.body.hasAttribute('data-film'))document.body.setAttribute('data-film',n.body.getAttribute('data-film'));else document.body.removeAttribute('data-film');
+    ['link[rel="canonical"]','meta[name="description"]'].forEach(function(q){var a=document.head.querySelector(q),c=n.head.querySelector(q);if(a&&c)a.replaceWith(document.adoptNode(c));});
+    ['b-en','b-ja'].forEach(function(id){document.getElementById(id).setAttribute('href',n.getElementById(id).getAttribute('href'));});
+    var now=n.querySelectorAll('header nav a.l');
+    [].forEach.call(document.querySelectorAll('header nav a.l'),function(a,i){if(now[i]&&now[i].hasAttribute('aria-current'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  }
+  function show(url,push,y){
+    var mine=++turn;
+    get(url.pathname).then(function(html){
+      if(mine!==turn)return;
+      if(push){history.replaceState({y:window.scrollY},'');history.pushState({y:0},'',url.pathname+url.hash);}
+      swap(html);here=url.pathname;
+      var t=url.hash&&document.getElementById(url.hash.slice(1));
+      set(false);
+      if(t)t.scrollIntoView({behavior:'instant'});else window.scrollTo({top:y||0,behavior:'instant'});
+      filmView();
+    }).catch(function(){if(mine===turn){if(push)location.assign(url.href);else location.reload();}});
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||a.target||a.hasAttribute('download')||a.closest('.lang'))return;
+    var url=new URL(a.href,location.href);
+    if(url.origin!==location.origin||url.pathname.slice(-1)!=='/')return;
+    if(url.pathname===here){
+      if(a.closest('#drawer')){e.preventDefault();set(false);window.scrollTo({top:0,behavior:'instant'});}
+      return;
+    }
+    e.preventDefault();show(url,true);
+  });
+  window.addEventListener('popstate',function(e){
+    set(false);
+    if(location.pathname!==here)show(new URL(location.href),false,e.state&&e.state.y);else turn++;
+  });
+  window.addEventListener('pageshow',function(){set(false);});
+  // fetch the menu pages ahead of the tap (plain downloads, a few kilobytes each)
+  function warm(){var c=navigator.connection;if(c&&c.saveData)return;[].forEach.call(d.querySelectorAll('a.dl'),function(a){var u=a.getAttribute('href');if(u!==here)get(u).catch(function(){});});}
+  if(document.readyState==='complete')setTimeout(warm,200);else window.addEventListener('load',function(){setTimeout(warm,200);});
 })();
