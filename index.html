@@ -573,7 +573,7 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
 .modal{position:fixed;inset:0;z-index:100;background:rgba(3,4,8,.94);display:none;align-items:center;justify-content:center;padding:24px}
 .modal.open{display:flex}
 .modal .box{width:min(1100px,100%)}
-.modal .frame{margin-top:0}
+.modal .frame{margin-top:0}.modal .frame::before,.modal .frame::after{content:none}
 .modal .x{position:absolute;top:18px;right:22px;background:none;border:1px solid var(--line);color:var(--bone);font:700 14px var(--display);letter-spacing:.2em;padding:10px 16px;cursor:pointer}
 </style>
 <div class="modal" id="tmodal" role="dialog" aria-modal="true" aria-label="KAIJU teaser">
