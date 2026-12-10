@@ -574,7 +574,8 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
 .modal.open{display:flex}
 .modal .box{width:min(1100px,100%);width:min(1100px,100%,calc((100vh - 150px)*16/9));width:min(1100px,100%,calc((100dvh - 150px)*16/9))}
 .modal .frame{margin-top:0}.modal .frame::before,.modal .frame::after{content:none}
-.modal .subs,.modal .subctl{display:none}
+.modal .subs,.modal .subctl,#tshield{display:none}
+#tshield{position:absolute;inset:0;z-index:1}
 .modal.bigsubs .subctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .subctl button,.subctl select{min-height:46px;padding:0 14px;background:#10131d;color:#fff;border:1px solid #556;font-size:16px;white-space:nowrap;cursor:pointer}
 .modal.bigsubs{padding:12px;background:#000}
@@ -589,11 +590,12 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
 .modal.bigsubs .subctl{position:fixed;top:8px;left:12px;z-index:2;margin:0}
 .modal.bigsubs .subctl button,.modal.bigsubs .subctl select{min-height:40px;font-size:14px}
 .modal.playing .x,.modal.playing .subctl{opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.playing #tshield{display:block}
 }
 </style>
 <div class="modal" id="tmodal" role="dialog" aria-modal="true" aria-label="KAIJU teaser">
   <button class="x" type="button" data-en="CLOSE" data-ja="閉じる">CLOSE</button>
-  <div class="box"><div class="frame" id="tframe"><iframe id="tvid" title="KAIJU teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe></div><div class="subs" id="tsubs"></div><div class="subctl"><button type="button" id="tsubon"></button><select id="tsublang"></select><button type="button" id="tfull"></button></div></div>
+  <div class="box"><div class="frame" id="tframe"><iframe id="tvid" title="KAIJU teaser" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe><div id="tshield"></div></div><div class="subs" id="tsubs"></div><div class="subctl"><button type="button" id="tsubon"></button><select id="tsublang"></select><button type="button" id="tfull"></button></div></div>
 </div>
 <script>
 (function(){
@@ -696,11 +698,16 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
     window.addEventListener('message',function(e){
       if(!big||e.source!==v.contentWindow||e.origin!=='https://www.youtube-nocookie.com')return;
       var d;try{d=JSON.parse(e.data);}catch(x){return;}
-      var st=d&&d.info&&d.info.playerState;if(typeof st==='number'&&st!==state){state=st;clearTimeout(hideT);if(st===1)hideT=setTimeout(function(){m.classList.add('playing');},2500);else m.classList.remove('playing');}
+      var st=d&&d.info&&d.info.playerState;if(typeof st==='number'&&st!==state){state=st;clearTimeout(hideT);if(st===1)hideSoon(2500);else m.classList.remove('playing');}
       var t=d&&d.info&&d.info.currentTime;if(typeof t!=='number')return;
       if(t>0&&offTries<12){offTries++;['captions','cc'].forEach(function(n){say({event:'command',func:'unloadModule',args:[n]});});}
       cur=t;paint();
     });
+    function hideSoon(ms){clearTimeout(hideT);hideT=setTimeout(function(){if(state!==1)return;if(document.activeElement===sel)hideSoon(ms);else m.classList.add('playing');},ms);}
+    function reveal(){m.classList.remove('playing');hideSoon(4000);}
+    document.getElementById('tshield').addEventListener('click',reveal);
+    btn.addEventListener('click',reveal);
+    sel.addEventListener('change',function(){sel.blur();reveal();});
     function goFull(){if(!m.requestFullscreen)return;var p=m.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}
     full.addEventListener('click',function(){if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}else goFull();});
     document.addEventListener('fullscreenchange',function(){if(big)labels();});
