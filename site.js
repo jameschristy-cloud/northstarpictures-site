@@ -52,10 +52,9 @@
     sel.addEventListener('pointerdown',holdVideo);sel.addEventListener('focus',holdVideo);
     sel.addEventListener('change',resumeVideo);sel.addEventListener('blur',resumeVideo);
     document.addEventListener('pointerdown',function(e){if(resume&&e.target!==sel){sel.blur();resumeVideo();}});
-    var noticeT=0,wide=window.matchMedia('(orientation:landscape)');
+    var noticeT=0;
     function liftSubs(){if(!big||!document.fullscreenElement)return;clearTimeout(noticeT);m.classList.add('notice');noticeT=setTimeout(function(){m.classList.remove('notice');},8000);}
     document.addEventListener('fullscreenchange',liftSubs);
-    if(wide.addEventListener)wide.addEventListener('change',liftSubs);
     function goFull(){if(!m.requestFullscreen)return;var p=m.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}
     full.addEventListener('click',function(){if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}else goFull();});
     document.addEventListener('fullscreenchange',function(){if(big)labels();});
