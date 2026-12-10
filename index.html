@@ -110,6 +110,9 @@ html,body{overflow-x:clip}
 
 .hero h1 .en-t,.hero h1 .ja-t{color:inherit}
 .hero h1 .ja-t{display:none;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:.8em;line-height:1;letter-spacing:.06em}
+.hero h1 .tm-wrap{display:block;position:relative;width:min(576px,78vw);margin:0 auto}
+.hero h1 .tm-wrap .kaiju-logo{width:100%}
+.hero h1 .tm{position:absolute;left:100%;bottom:0;margin-left:6px;font:700 clamp(11px,1.6vw,18px)/1 Arial,sans-serif;letter-spacing:0;text-shadow:none}
 html[lang="ja"] .hero h1 .en-t{display:none}
 html[lang="ja"] .hero h1 .ja-t{display:inline;font-size:1.02em;letter-spacing:.08em}
 html[lang="ja"] .hero .tag{font-size:clamp(28px,5.4vw,54px);letter-spacing:.08em}
@@ -152,7 +155,7 @@ nav a.l[aria-current="page"]{color:var(--bone);border-bottom:2px solid var(--bon
   <div class="wrap hero-in">
     <div class="hero-main"><div class="hero-head">
     <p class="eyebrow" data-en="North Star Pictures Presents" data-ja="ノース・スター・ピクチャーズ<span class='eb2'> プレゼンツ</span>">North Star Pictures Presents</p>
-    <h1><span class="en-t"><img class="kaiju-logo" src="kaiju-title.jpg" alt="KAIJU"></span><span class="ja-t" lang="ja"><img class="kaiju-logo" src="kaiju-title-ja.jpg" alt="カイジュウ"></span></h1>
+    <h1><span class="en-t"><span class="tm-wrap"><img class="kaiju-logo" src="kaiju-title.jpg" alt="KAIJU"><span class="tm">TM</span></span></span><span class="ja-t" lang="ja"><span class="tm-wrap"><img class="kaiju-logo" src="kaiju-title-ja.jpg" alt="カイジュウ"><span class="tm">TM</span></span></span></h1>
   </div>
   <div class="hero-pics"><div class="hp"><a class="btn red" href="#" data-teaser="1" data-en="WATCH THE TEASER" data-ja="予告編を見る">WATCH THE TEASER</a><div class="hero-art" id="heroart" role="img" aria-label="KAIJU creature concept art"></div></div><div class="hp"><a class="btn red" href="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter-en" data-href-en="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter-en" data-href-ja="https://sites.google.com/northstarpictures.jp/kaiju-confirmed-ja/newsletter" target="_blank" rel="noopener" data-en="SIGN UP FOR THE NEWSLETTER" data-ja="ニュースレターを受け取る">SIGN UP FOR THE NEWSLETTER</a><div class="hero-still" role="img" aria-label="Osprey flying over the island"></div></div></div>
   <a class="btn imdbbtn hero-imdb" href="https://www.imdb.com/title/tt8572290/" target="_blank" rel="noopener" aria-label="KAIJU on IMDb" data-aria-ja="IMDbで『KAIJU』を見る"><img src="imdb-logo.svg" alt="IMDb" width="180" height="100"></a>
