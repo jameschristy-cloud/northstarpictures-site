@@ -252,7 +252,8 @@ company = section('company', kicker('Company', '会社情報') + h1('North Star 
     facts([('Name', '会社名', 'North Star Pictures', 'ノース・スター・ピクチャーズ合同会社'), ('Japanese name', '英語表記', 'ノース・スター・ピクチャーズ合同会社', 'North Star Pictures'),
            ('Location', '所在国', 'Japan', '日本'), ('Short film', '短編映画', 'KAIJU: The Forbidden Land (in production)', 'カイジュウ：禁断の地（制作中）'),
            ('Feature film', '長編映画', 'KAIJU: Island of Fire (in development)', 'カイジュウ：火の島（企画・開発中）'),
-           ('YouTube', 'YouTube', '<a href="https://www.youtube.com/@NorthStarPicturesJP" target="_blank" rel="noopener">@NorthStarPicturesJP</a>', '<a href="https://www.youtube.com/@NorthStarPicturesJP" target="_blank" rel="noopener">@NorthStarPicturesJP</a>')]) +
+           ('YouTube', 'YouTube', '<a href="https://www.youtube.com/@NorthStarPicturesJP" target="_blank" rel="noopener">@NorthStarPicturesJP</a>', '<a href="https://www.youtube.com/@NorthStarPicturesJP" target="_blank" rel="noopener">@NorthStarPicturesJP</a>'),
+           ('Instagram', 'Instagram', '<a href="https://www.instagram.com/northstarpicturesjp/" target="_blank" rel="noopener">@northstarpicturesjp</a>', '<a href="https://www.instagram.com/northstarpicturesjp/" target="_blank" rel="noopener">@northstarpicturesjp</a>')]) +
     '<div class="pagelinks">' + btn(L('/services/'), 'PRODUCTION SERVICES', '映像制作のご依頼') + btn(L('/contact/'), 'CONTACT US', 'お問い合わせ') + '</div>')
 
 contact_sec = copy.copy(soup0.find(id='contact'))
@@ -318,7 +319,7 @@ def ld(lang, path, title, desc, img):
     short_id, feat_id = BASE + '/#movie-the-forbidden-land', BASE + '/#movie-island-of-fire'
     page = BASE + url(lang, path)
     g = [{'@type': 'Organization', '@id': org, 'name': 'North Star Pictures', 'alternateName': 'ノース・スター・ピクチャーズ', 'legalName': 'ノース・スター・ピクチャーズ合同会社',
-          'url': BASE + '/', 'logo': BASE + '/logo.png', 'email': 'contact@northstarpictures.jp', 'sameAs': ['https://www.youtube.com/@NorthStarPicturesJP'],
+          'url': BASE + '/', 'logo': BASE + '/logo.png', 'email': 'contact@northstarpictures.jp', 'sameAs': ['https://www.youtube.com/@NorthStarPicturesJP', 'https://www.instagram.com/northstarpicturesjp/'],
           'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'press', 'email': 'press@northstarpictures.jp'}, {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'business@northstarpictures.jp'}]},
          {'@type': 'WebSite', '@id': site, 'url': BASE + '/', 'name': 'North Star Pictures', 'alternateName': 'ノース・スター・ピクチャーズ', 'publisher': {'@id': org}, 'inLanguage': ['en', 'ja']},
          {'@type': 'WebPage', '@id': page + '#webpage', 'url': page, 'name': title, 'description': desc, 'inLanguage': lang, 'isPartOf': {'@id': site}, 'primaryImageOfPage': BASE + '/' + img}]
