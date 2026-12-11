@@ -6,7 +6,7 @@
       'ja':['日本語','任務は嘘だったんだ。','これ以上関わるべきじゃない。','全員をここから連れ出す。'],
       'zh-Hant':['繁體中文','我們是被謊言騙到這裡來的。','我們不該招惹這個東西。','我們會把所有人都帶出去。'],
       'zh-Hans':['简体中文','我们是被谎言骗到这里来的。','我们不该招惹这个东西。','我们会把所有人都带出去。'],
-      'ko':['한국어','우린 거짓말에 속아서 여기까지 온 거야.','이런 건 건드리면 안 돼.','다 같이 여기서 빠져나간다.'],
+      'ko':['한국어','우린 거짓말에 속아서 여기까지 온 거야.','우린 이걸 건드려선 안 됐어.','다 같이 여기서 빠져나간다.'],
       'es':['Español','Nos mandaron aquí con una mentira.','No deberíamos meternos con esto.','Vamos a sacar a todos de aquí.'],
       'pt':['Português','Mandaram a gente até aqui com mentiras.','A gente não devia estar mexendo com isso.','Vamos tirar todo mundo daqui.'],
       'fr':['Français','On nous a envoyés ici avec un mensonge.','On ne devrait pas toucher à ça.','On va sortir tout le monde d’ici.'],
