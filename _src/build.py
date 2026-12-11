@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the bilingual static site from _src/template.html (the original single page).
 Usage: python3 _src/build.py [--staging]   (staging adds noindex and blocks crawlers)"""
+import datetime, re, subprocess
 import hashlib
 import json, re, sys, copy, pathlib
 from bs4 import BeautifulSoup
@@ -498,11 +499,19 @@ nf = nf.replace("to='/#'+map[p[i]]", 'to=map[p[i]]').replace('<title>', '<meta n
 (OUT / '404.html').write_text(nf)
 
 # ---------- sitemap, robots ----------
+# lastmod moves only when a page's HTML differs from the last commit
+_sm = OUT / 'sitemap.xml'
+_old = dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>', _sm.read_text())) if _sm.exists() else {}
+_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+def lastmod(u):
+    f = u.lstrip('/') + 'index.html'
+    same = subprocess.run(['git', '-C', str(OUT), 'diff', '--quiet', 'HEAD', '--', f]).returncode == 0
+    return _old[BASE + u] if same and BASE + u in _old else _today
 x = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for path in indexable:
     for lang in ('en', 'ja'):
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{p}"/>' for l, p in (('en', path), ('ja', '/ja' + path), ('x-default', path)))
-        x.append(f'<url><loc>{BASE}{url(lang, path)}</loc><lastmod>{UPDATED}</lastmod>{alts}</url>')
+        x.append(f'<url><loc>{BASE}{url(lang, path)}</loc><lastmod>{lastmod(url(lang, path))}</lastmod>{alts}</url>')
 (OUT / 'sitemap.xml').write_text('\n'.join(x + ['</urlset>']) + '\n')
 robots = 'User-agent: *\nDisallow: /\n' if STAGING else f'''# All public pages are open to search crawlers, including AI search.
 User-agent: Googlebot
