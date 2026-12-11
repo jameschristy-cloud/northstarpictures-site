@@ -332,7 +332,7 @@ def ld(lang, path, title, desc, img):
     if path == '/':
         vid = BASE + '/#video-teaser'
         g.append({'@type': 'VideoObject', '@id': vid, 'name': T('KAIJU official teaser', '『カイジュウ』公式予告編', lang), 'description': T('The official KAIJU teaser, with subtitles in 20 languages.', '『カイジュウ』の公式予告編。20言語の字幕付き。', lang),
-                  'thumbnailUrl': BASE + '/og-teaser.jpg', 'uploadDate': '2026-12-10', 'embedUrl': f'https://www.youtube-nocookie.com/embed/{YT}',
+                  'thumbnailUrl': BASE + '/og-teaser.jpg', 'uploadDate': '2026-12-10T12:56:07+09:00', 'embedUrl': f'https://www.youtube-nocookie.com/embed/{YT}',
                   'url': page, 'publisher': {'@id': org}}); g[2]['video'] = {'@id': vid}
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False)
 
