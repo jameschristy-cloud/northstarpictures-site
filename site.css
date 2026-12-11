@@ -330,6 +330,7 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
 .modal.bigsubs.notice .subs{bottom:24%}
 }
 
+html[lang=en] .drawer-panel .dl{font-family:"Barlow Semi Condensed",var(--body);font-weight:600;letter-spacing:.03em}
 .lang a{display:flex;align-items:center;justify-content:center;text-decoration:none;line-height:normal}
 body.sub main>:first-child{border-top:0}
 .pagelinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}

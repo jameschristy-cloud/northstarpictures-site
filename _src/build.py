@@ -40,6 +40,7 @@ css = css.replace('.lang button[aria-pressed="true"]', '.lang a[aria-current="tr
 css = re.sub(r'(\.sec|#film|#news|#stills|#privacy|#disclaimer|#plan|html\[lang=ja\] \.sec|html\[lang=ja\] #plan) h2\b', r'\1 :is(h1,h2)', css)
 css = css.replace('url(', 'url(/').replace('url(/"data:', 'url("data:')
 css += '''
+html[lang=en] .drawer-panel .dl{font-family:"Barlow Semi Condensed",var(--body);font-weight:600;letter-spacing:.03em}
 .lang a{display:flex;align-items:center;justify-content:center;text-decoration:none;line-height:normal}
 body.sub main>:first-child{border-top:0}
 .pagelinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
