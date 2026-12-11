@@ -211,7 +211,7 @@ feature = section('film', kicker('Feature film · In development', '長編映画
     still('s-volcano.jpg', 'An erupting volcano at night', '夜の火山の噴火') +
     f'<div class="narr short top">{feature_ps}</div>' +
     facts([('Format', '形式', 'Feature film', '長編映画'), ('Status', '制作状況', 'In development', '企画・開発中'),
-           ('Casting', 'キャスト', 'Actor scouting has started', 'キャスト選定に着手'),
+           ('Casting', 'キャスト', 'In progress', 'キャスティング進行中'),
            ('Production company', '制作会社', 'North Star Pictures', 'ノース・スター・ピクチャーズ合同会社')]) +
     '<div class="pagelinks">' + btn(L('/news/'), 'PRESS COVERAGE', 'メディア掲載情報') +
     btn(L('/films/the-forbidden-land/'), 'THE SHORT FILM', '短編映画の詳細を見る') + '</div>')
