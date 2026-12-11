@@ -408,11 +408,17 @@ def sizes(html):
             i['width'], i['height'] = map(str, Image.open(f).size)
     return str(s)
 
+# The flyer QR (/#signup) and /newsletter/ go straight to the signup page in the visitor's language
+def newsletter_js(lang):
+    test = 'true' if lang == 'ja' else "(function(){var s=null;try{s=localStorage.getItem('nsp-lang')}catch(e){}return s==='ja'||(!s&&(navigator.language||'').toLowerCase().indexOf('ja')===0)})()"
+    return f"location.replace({test}?'{_nl}':'{_nl}-en');"
+
 def redirect_script(path, lang):
     r = ''
     if path == '/':
         pre = '/ja' if lang == 'ja' else ''
-        r = f"var m={json.dumps(HASH)},h=location.hash.slice(1);if(m.hasOwnProperty(h)){{location.replace('{pre}'+m[h]);return}}"
+        r = "var h=location.hash.slice(1);if(h==='signup'){" + newsletter_js(lang) + "return}"
+        r += f"var m={json.dumps(HASH)};if(m.hasOwnProperty(h)){{location.replace('{pre}'+m[h]);return}}"
     if lang == 'en':
         r += ("var s=null;try{s=localStorage.getItem('nsp-lang')}catch(e){}"
               f"if(s==='ja'||(!s&&(navigator.language||'').toLowerCase().indexOf('ja')===0))location.replace('/ja{path}'+location.search+location.hash);")
@@ -474,10 +480,12 @@ for path, key, body, en, ja, img, index in PAGES:
 
 # ---------- legacy addresses (GitHub Pages has no server-side 301) ----------
 LEGACY = {'home': '/', 'clients': '/services/', 'studio': '/company/', 'about': '/company/', 'support': '/kickstarter/', 'support-us': '/kickstarter/',
-          'newsletter': '/kickstarter/', 'stills': '/gallery/', 'film': '/films/'}
+          'stills': '/gallery/', 'film': '/films/'}
 for old, new in LEGACY.items():
     (OUT / old).mkdir(exist_ok=True)
     (OUT / old / 'index.html').write_text(f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{BASE}{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a></body></html>\n')
+(OUT / 'newsletter').mkdir(exist_ok=True)
+(OUT / 'newsletter' / 'index.html').write_text(f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Newsletter</title><script>{newsletter_js("en")}</script></head><body><a href="{_nl}-en">Sign up for the newsletter</a> / <a href="{_nl}" lang="ja">ニュースレターに登録</a></body></html>\n')
 nf = (SRC / '404.html').read_text()
 nf = re.sub(r'var map=\{.*?\};', "var map={news:'/news/',film:'/films/',films:'/films/',stills:'/gallery/',gallery:'/gallery/',contact:'/contact/',support:'/kickstarter/','support-us':'/kickstarter/',newsletter:'/kickstarter/',clients:'/services/',studio:'/company/',about:'/company/',privacy:'/privacy/',disclaimer:'/disclaimer/'};", nf)
 nf = nf.replace("to='/#'+map[p[i]]", 'to=map[p[i]]').replace('<title>', '<meta name="robots" content="noindex">\n<title>')
