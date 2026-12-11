@@ -23,7 +23,9 @@ def _join(text, old, before, words, after, href):
     link = f'<a href="{href}" target="_blank" rel="noopener" style="color:var(--bone);text-decoration:none;border-bottom:1px solid var(--red)">{words}</a>'
     return text.replace(old, before + link + after)
 _lead['data-en'] = _join(_lead['data-en'], 'This is our first chapter.', '', 'Join us', ' in our first chapter.', _nl + '-en')
-_lead['data-ja'] = _join(_lead['data-ja'], 'この短編が、『カイジュウ』の第一章です。', '『カイジュウ』の第一章に、', 'ぜひご参加ください', '。', _nl)
+_ja_end = 'この短編が、『カイジュウ』の第一章です。'
+assert _ja_end in _lead['data-ja']
+_lead['data-ja'] = _lead['data-ja'].replace(_ja_end, f'『カイジュウ』の第一章に、ぜひご参加ください。<br><a href="{_nl}" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:var(--bone);text-decoration:none;border-bottom:1px solid var(--red)">ニュースレターを受け取る</a>')
 
 def frag(html): return BeautifulSoup(html, 'html.parser')
 def url(lang, path): return ('/ja' if lang == 'ja' else '') + path
@@ -180,9 +182,9 @@ def card(img, w, h, alt_en, alt_ja, title_en, title_ja, hook_en, hook_ja, status
 
 films = section('film-index', kicker('Films', '作品紹介') + h1('KAIJU films', '『カイジュウ』作品紹介') + '<div class="cards">' +
     card('kaiju-concept.jpg', 1800, 945, 'Concept render of the KAIJU creature beside a person for scale', '人物と並べた怪獣のコンセプトCG',
-         'KAIJU: The Forbidden Land', 'カイジュウ：禁断の地', 'Soldiers face off with the Kaiju in a full action sequence, shot on location in Japan.', '兵士たちが怪獣と対峙する本格アクションを、日本ロケで撮影。', 'Short film · In production', '短編映画・制作中', '/films/the-forbidden-land/') +
+         'KAIJU: The Forbidden Land', "<span class='nw'>カイジュウ：</span><span class='nw'>禁断の地</span>", 'Soldiers face off with the Kaiju in a full action sequence, shot on location in Japan.', '兵士たちが怪獣と対峙する、日本ロケのSFアクションホラー。', 'Short film · In production', '短編映画・制作中', '/films/the-forbidden-land/') +
     card('s-volcano.jpg', 1600, 667, 'An erupting volcano at night', '夜の火山の噴火',
-         'KAIJU: Island of Fire', 'カイジュウ：火の島', 'Everyone stationed on a remote Japanese island has vanished. The task force sent to find them is not alone.', '日本の離島で、駐在していた全員が姿を消した。捜索に向かった部隊を待っていたのは、彼らだけではない何かだった。', 'Feature film · In development', '長編映画・企画開発中', '/films/island-of-fire/') + '</div>')
+         'KAIJU: Island of Fire', "<span class='nw'>カイジュウ：</span><span class='nw'>火の島</span>", 'Everyone stationed on a remote Japanese island has vanished. The task force sent to find them is not alone.', '日本の離島で、駐留していた軍関係者と科学者が全員、姿を消した。捜索に向かった部隊を待ち受けていたのは、島に潜む謎の怪獣だった。', 'Feature film · In development', '長編映画・企画・開発中', '/films/island-of-fire/') + '</div>')
 
 film_sec = soup0.find(id='film')
 narr = film_sec.select('.narr')
@@ -202,17 +204,17 @@ short = section('film', kicker('Short film · In production', '短編映画・�
            ('Status', '制作状況', 'In production', '制作中'), ('Production company', '制作会社', 'North Star Pictures', 'ノース・スター・ピクチャーズ合同会社'),
            ('Kickstarter', 'Kickstarter', 'January 2027, to support completion', '2027年1月（作品の完成に向けた支援募集）')]) +
     '<div class="pagelinks">' + btn(L('/kickstarter/') + '#support', 'THE KICKSTARTER', 'Kickstarterについて') +
-    btn(L('/films/island-of-fire/'), 'THE FEATURE FILM', '長編映画を見る') + '</div>')
+    btn(L('/films/island-of-fire/'), 'THE FEATURE FILM', '長編映画の詳細を見る') + '</div>')
 
-feature = section('film', kicker('Feature film · In development', '長編映画・企画開発中') +
+feature = section('film', kicker('Feature film · In development', '長編映画・企画・開発中') +
     both('h1', 'KAIJU: Island of Fire', 'カイジュウ：火の島', title_style) +
     still('s-volcano.jpg', 'An erupting volcano at night', '夜の火山の噴火') +
     f'<div class="narr short top">{feature_ps}</div>' +
-    facts([('Format', '形式', 'Feature film', '長編映画'), ('Status', '制作状況', 'In development', '企画開発中'),
-           ('Casting', 'キャスト', 'Actor scouting has started', '出演者のスカウトを開始'),
+    facts([('Format', '形式', 'Feature film', '長編映画'), ('Status', '制作状況', 'In development', '企画・開発中'),
+           ('Casting', 'キャスト', 'Actor scouting has started', 'キャスト選定に着手'),
            ('Production company', '制作会社', 'North Star Pictures', 'ノース・スター・ピクチャーズ合同会社')]) +
     '<div class="pagelinks">' + btn(L('/news/'), 'PRESS COVERAGE', 'メディア掲載情報') +
-    btn(L('/films/the-forbidden-land/'), 'THE SHORT FILM', '短編映画を見る') + '</div>')
+    btn(L('/films/the-forbidden-land/'), 'THE SHORT FILM', '短編映画の詳細を見る') + '</div>')
 
 kick = sec('plan') + sec('support')
 
@@ -232,7 +234,7 @@ factsheet = ('<div class="prose" id="facts">' + h2('Fact sheet and press kit', '
     facts([('Production company', '制作会社', 'North Star Pictures (ノース・スター・ピクチャーズ合同会社)', 'ノース・スター・ピクチャーズ合同会社（North Star Pictures）'),
            ('Series', '作品シリーズ', 'KAIJU, original sci-fi action horror filmed in Japan', '『カイジュウ』（KAIJU）日本ロケのSFアクションホラー'),
            ('Short film', '短編映画', 'KAIJU: The Forbidden Land. In production.', 'カイジュウ：禁断の地（制作中）'),
-           ('Feature film', '長編映画', 'KAIJU: Island of Fire. In development.', 'カイジュウ：火の島（企画開発中）'),
+           ('Feature film', '長編映画', 'KAIJU: Island of Fire. In development.', 'カイジュウ：火の島（企画・開発中）'),
            ('Crowdfunding', 'クラウドファンディング', 'Kickstarter, January 2027, to support completion of the short film', 'Kickstarter（2027年1月）短編映画の完成に向けた支援募集'),
            ('Press contact', '取材のお問い合わせ', '<a href="mailto:press@northstarpictures.jp">press@northstarpictures.jp</a>', '<a href="mailto:press@northstarpictures.jp">press@northstarpictures.jp</a>')]) +
     '<div class="pagelinks">' + btn('/press/north-star-pictures-kaiju-press-kit.zip', 'DOWNLOAD THE PRESS KIT (ZIP)', 'プレスキットをダウンロード（ZIP）', 'btn red', 'download') + '</div>')
@@ -245,10 +247,10 @@ bts = section('bts', kicker('Production', '制作') + h1('Behind the scenes', '�
 
 company = section('company', kicker('Company', '会社情報') + h1('North Star Pictures', 'ノース・スター・ピクチャーズ') + '<div class="prose">' +
     P('North Star Pictures is a film production company in Japan. It is the home of KAIJU, an original series of sci-fi action horror films, beginning with The Forbidden Land and Island of Fire. The company also shoots commercials and promotional material for businesses.',
-      'ノース・スター・ピクチャーズ合同会社は日本の映像制作会社です。オリジナルのSFアクションホラー映画シリーズ『カイジュウ』を展開しており、その始まりとなるのが『禁断の地』と『火の島』です。企業向けのCMやプロモーション映像の撮影も承ります。') + '</div>' +
+      'ノース・スター・ピクチャーズ合同会社は日本の映像制作会社です。オリジナルのSFアクションホラー『カイジュウ』シリーズを手がけています。現在、短編『禁断の地』を制作し、長編『火の島』の企画・開発を進めています。企業向けのCMやプロモーション映像の撮影も承ります。') + '</div>' +
     facts([('Name', '会社名', 'North Star Pictures', 'ノース・スター・ピクチャーズ合同会社'), ('Japanese name', '英語表記', 'ノース・スター・ピクチャーズ合同会社', 'North Star Pictures'),
            ('Location', '所在国', 'Japan', '日本'), ('Short film', '短編映画', 'KAIJU: The Forbidden Land (in production)', 'カイジュウ：禁断の地（制作中）'),
-           ('Feature film', '長編映画', 'KAIJU: Island of Fire (in development)', 'カイジュウ：火の島（企画開発中）'),
+           ('Feature film', '長編映画', 'KAIJU: Island of Fire (in development)', 'カイジュウ：火の島（企画・開発中）'),
            ('YouTube', 'YouTube', '<a href="https://www.youtube.com/@NorthStarPicturesJP" target="_blank" rel="noopener">@NorthStarPicturesJP</a>', '<a href="https://www.youtube.com/@NorthStarPicturesJP" target="_blank" rel="noopener">@NorthStarPicturesJP</a>')]) +
     '<div class="pagelinks">' + btn(L('/services/'), 'PRODUCTION SERVICES', '映像制作のご依頼') + btn(L('/contact/'), 'CONTACT US', 'お問い合わせ') + '</div>')
 
@@ -257,9 +259,9 @@ worked = contact_sec.select_one('.worked').extract()
 h = contact_sec.find('h2'); h.name = 'h1'
 contact_sec.select_one('.wrap').append(frag('<div class="pagelinks">' + btn(L('/services/'), "PRODUCTION SERVICES AND OUR TEAM'S EXPERIENCE", '映像制作サービスとメンバーの実績') + '</div>'))
 services = section('contact', kicker('For businesses', '企業の皆様へ') + h1('Film production and commercials', '映像制作・CM撮影') + '<div class="prose">' +
-    P('North Star Pictures can shoot commercials and promotional material for your business.', 'ノース・スター・ピクチャーズでは、企業様向けのCMやプロモーション映像の撮影を承ります。') +
+    P('North Star Pictures can shoot commercials and promotional material for your business.', 'ノース・スター・ピクチャーズでは、企業向けのCMやプロモーション映像の撮影を承ります。') +
     P('When you write, please tell us what you want to make, where and when you would like to shoot, and where the video will be shown.',
-      'お問い合わせの際は、制作したい映像の内容、撮影のご希望の場所と時期、公開先をお知らせください。') + '</div>' +
+      'お問い合わせの際は、ご希望の映像の内容、撮影場所・時期、公開先をお知らせください。') + '</div>' +
     '<div class="pagelinks">' + '<a style="font-size:clamp(15px,4.6vw,22px);color:var(--bone);text-decoration:none;border-bottom:1px solid var(--red);overflow-wrap:anywhere" href="mailto:business@northstarpictures.jp">business@northstarpictures.jp</a>' + '</div>' + str(worked))
 
 stills_sec = copy.copy(soup0.find(id='stills')); stills_sec.find('h2').name = 'h1'
@@ -267,7 +269,7 @@ privacy = copy.copy(soup0.find(id='privacy')); privacy.find('h2').name = 'h1'
 disc = copy.copy(soup0.find(id='disclaimer')); disc.find('h2').name = 'h1'
 disc = str(disc)
 for a, b in [('KAIJU is currently in production. The schedules', 'The KAIJU short film is in production and the feature film is in development. The schedules'),
-             ('『カイジュウ』は現在制作中の作品です。', '『カイジュウ』は、短編映画が制作中、長編映画が企画開発中です。'),
+             ('『カイジュウ』は現在制作中の作品です。', '『カイジュウ』シリーズでは、短編映画を制作中で、長編映画は企画・開発段階にあります。'),
              ('Last updated: December 9, 2026', 'Last updated: December 10, 2026'), ('最終更新日：2026年12月9日', '最終更新日：2026年12月10日')]:
     assert a in disc, a
     disc = disc.replace(a, b)
@@ -284,7 +286,7 @@ PAGES = [
  ('/films/the-forbidden-land/', 'films', short, ('KAIJU: The Forbidden Land | Short Film in Production', 'KAIJU: The Forbidden Land is a sci-fi action horror short film in production in Japan, blending practical effects and CG as soldiers face the Kaiju.'),
    ('短編映画『カイジュウ：禁断の地』（KAIJU: The Forbidden Land）制作中', '兵士たちと怪獣の激闘を描く短編映画『カイジュウ：禁断の地』。プラクティカルエフェクトとCGを組み合わせ、日本で制作中です。'), 'og-creature.jpg', True),
  ('/films/island-of-fire/', 'films', feature, ('KAIJU: Island of Fire | Feature Film in Development', 'KAIJU: Island of Fire is a Japanese monster feature film in development. A military task force searches a remote island and finds a terrifying creature.'),
-   ('長編映画『カイジュウ：火の島』（KAIJU: Island of Fire）企画開発中', '離島で消息を絶った人々を捜索する合同任務部隊を待ち受けるものとは。企画開発中の長編怪獣映画『カイジュウ：火の島』の作品情報です。'), 'og-volcano.jpg', True),
+   ('長編映画『カイジュウ：火の島』（KAIJU: Island of Fire）企画・開発中', '離島で消息を絶った人々を捜索する合同任務部隊を待ち受けるものとは。企画開発中の長編怪獣映画『カイジュウ：火の島』の作品情報です。'), 'og-volcano.jpg', True),
  ('/kickstarter/', 'support', kick, ('KAIJU Kickstarter, January 2027 | How to Support', 'The KAIJU Kickstarter opens in January 2027 to help complete the short film The Forbidden Land. See four ways to support it and join the newsletter.'),
    ('『カイジュウ』Kickstarter（2027年1月開始）｜応援する方法', '短編映画『カイジュウ：禁断の地』の完成に向けたKickstarterは2027年1月開始予定。応援する4つの方法とニュースレター登録をご案内します。'), 'og-creature.jpg', True),
  ('/news/', 'news', news, ('KAIJU News, Press Coverage and Press Kit', 'Dated press coverage of KAIJU: Island of Fire, a current fact sheet, press kit download and press contact for journalists.'),
@@ -359,6 +361,9 @@ def localize(html, lang):
     for n in s.find_all(attrs={'data-en': True}):
         if n.get('data-' + lang):
             n.clear(); n.append(frag(n['data-' + lang]))
+    if lang == 'ja':
+        for n in s.find_all(attrs={'data-ja-omit': True}):
+            n.decompose()           # Japanese page leaves this field out
     for n in s.find_all(True):
         if lang == 'ja':
             for src, dst in (('data-alt-ja', 'alt'), ('data-aria-ja', 'aria-label'), ('data-title-ja', 'title')):
@@ -366,7 +371,7 @@ def localize(html, lang):
             if n.get('alt') in ALT: n['alt'] = ALT[n['alt']]
             if n.get('aria-label') in ALT: n['aria-label'] = ALT[n['aria-label']]
         if n.get('data-href-' + lang): n['href'] = n['data-href-' + lang]
-        for k in [k for k in n.attrs if k.startswith(('data-en', 'data-ja', 'data-href-', 'data-alt-', 'data-aria-', 'data-title-', 'data-lang-'))]:
+        for k in [k for k in n.attrs if k.startswith(('data-en', 'data-ja', 'data-href-', 'data-alt-', 'data-aria-', 'data-title-', 'data-lang-', 'data-ja-omit'))]:
             del n[k]
     out = str(s)
     out = re.sub(r'@@(/[^@]*)@@', lambda m: url(lang, m.group(1)), out).replace('@@lang@@', lang)
@@ -378,14 +383,14 @@ ALT = {
  'KAIJU creature concept art': '怪獣のコンセプトアート', 'KAIJU creature concept art ': '怪獣のコンセプトアート',
  'Soldiers advancing through smoke, from the teaser': '煙の中を進む兵士たち（予告編より）',
  'The Kaiju breathing fire over a burning city, from the teaser': '炎上する街で火を吐く怪獣（予告編より）',
- 'A soldier in night vision among jagged rocks, from the teaser': '切り立つ岩場の暗視装置を着けた兵士（予告編より）',
+ 'A soldier in night vision among jagged rocks, from the teaser': '切り立った岩場にいる、暗視装置を着けた兵士（予告編より）',
  'A burning C-130 wreck on the ridge, from the teaser': '尾根で燃えるC-130の残骸（予告編より）',
  'A rescue worker lying on the sand, from the teaser': '砂の上に倒れた救助隊員（予告編より）',
  'A soldier shouting behind his rifle, from the trailer': '銃を構えて叫ぶ兵士（予告編より）',
  'A wounded soldier crawling out of the water at dusk, from the trailer': '夕暮れの水辺から這い上がる負傷兵（予告編より）',
- 'A soldier in a night-vision helmet with mud on his face, from the trailer': '顔に泥をつけた暗視装置付きヘルメットの兵士（予告編より）',
+ 'A soldier in a night-vision helmet with mud on his face, from the trailer': '泥だらけの顔で、暗視装置付きのヘルメットをかぶった兵士（予告編より）',
  'A soldier crouched behind a tree in the forest, from the trailer': '森の木陰に身を潜める兵士（予告編より）',
- 'A burning aircraft going down through the smoke, from the teaser': '煙の中を墜落する炎上した航空機（予告編より）',
+ 'A burning aircraft going down through the smoke, from the teaser': '炎を上げ、煙の中を墜落していく航空機（予告編より）',
  'Soldiers moving through a cave entrance': '洞窟の入口を進む兵士たち',
  'Concept render of the KAIJU creature standing over a person for scale': '人物とのサイズ比較を示す怪獣のコンセプトCG',
  'Osprey flying over the island': '島の上空を飛ぶオスプレイ', 'KAIJU': 'カイジュウ',
