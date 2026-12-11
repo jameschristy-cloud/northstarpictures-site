@@ -261,8 +261,8 @@ h = contact_sec.find('h2'); h.name = 'h1'
 contact_sec.select_one('.wrap').append(frag('<div class="pagelinks">' + btn(L('/services/'), "PRODUCTION SERVICES AND OUR TEAM'S EXPERIENCE", '映像制作サービスとメンバーの実績') + '</div>'))
 services = section('contact', kicker('For businesses', '企業の皆様へ') + h1('Film production and commercials', '映像制作・CM撮影') + '<div class="prose">' +
     P('North Star Pictures can shoot commercials and promotional material for your business.', 'ノース・スター・ピクチャーズでは、企業向けのCMやプロモーション映像の撮影を承ります。') +
-    P('When you write, please tell us what you want to make, where and when you would like to shoot, and where the video will be shown.',
-      'お問い合わせの際は、ご希望の映像の内容、撮影場所・時期、公開先をお知らせください。') + '</div>' +
+    P('Let’s bring your creative vision to life. Tell us about your project, including your creative goals, anticipated filming locations, production timeline, and intended distribution.',
+      '思い描く映像を、私たちと一緒に形にしませんか。制作の目的や作品のイメージ、撮影予定地、制作スケジュール、公開・配信の予定など、ぜひお聞かせください。') + '</div>' +
     '<div class="pagelinks">' + '<a style="font-size:clamp(15px,4.6vw,22px);color:var(--bone);text-decoration:none;border-bottom:1px solid var(--red);overflow-wrap:anywhere" href="mailto:business@northstarpictures.jp">business@northstarpictures.jp</a>' + '</div>' + str(worked))
 
 stills_sec = copy.copy(soup0.find(id='stills')); stills_sec.find('h2').name = 'h1'
