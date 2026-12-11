@@ -46,6 +46,7 @@ body.sub main>:first-child{border-top:0}
 #support{scroll-margin-top:40px}.sec h1{max-width:none}.sec h1+.creature{margin-top:22px}
 @media (max-width:600px){.sec .kicker{font-size:12px;letter-spacing:.14em;white-space:nowrap}}
 @media (max-width:340px){.sec .kicker{font-size:11px;letter-spacing:.08em}}
+@media (max-width:700px){#film h1{font-size:min(7.8vw,calc((100vw - 48px) / 14));white-space:nowrap}}
 .sec .pagelinks+.creature{margin-top:48px}
 html[lang=ja] .sec h1{word-break:auto-phrase;font-size:clamp(34px,9vw,80px);max-width:none}
 .prose{max-width:62ch}.prose p{color:var(--mute);margin-top:18px}.prose a{border-bottom:1px solid var(--red);text-decoration:none}
@@ -56,7 +57,7 @@ html[lang=ja] .sec h1{word-break:auto-phrase;font-size:clamp(34px,9vw,80px);max-
 .watch{position:relative;aspect-ratio:16/9;margin-top:36px;border:1px solid var(--line)}.watch iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (max-width:700px),(max-height:600px) and (pointer:coarse){.watch{display:none}}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}@media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
-.card{border:1px solid var(--line);padding:0 0 24px}.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}.card>*:not(img){margin:14px 22px 0}.card h2{font-family:var(--display);font-size:30px;line-height:1.15}.card p{color:var(--mute)}
+.card{border:1px solid var(--line);padding:0 0 24px}.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}.card>*:not(img){margin:14px 22px 0}.card{container-type:inline-size}.card h2{font-family:var(--display);font-size:30px;font-size:min(30px,calc((100cqw - 44px) / 14));line-height:1.15;max-width:none;white-space:nowrap}.card p{color:var(--mute)}
 /* menu: fit on one screen, page stays put */
 html.menu-open{overflow:hidden}
 .drawer-bg{touch-action:none}
