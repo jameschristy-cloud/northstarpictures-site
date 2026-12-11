@@ -409,15 +409,17 @@ def sizes(html):
     return str(s)
 
 # The flyer QR (/#signup) and /newsletter/ go straight to the signup page in the visitor's language
-def newsletter_js(lang):
+# Only the flyer QR uses /#signup, so Google Analytics can count those scans
+QR_TAG = '?utm_source=flyer&utm_medium=qr&utm_campaign=comiccon2026'
+def newsletter_js(lang, query=''):
     test = 'true' if lang == 'ja' else "(function(){var s=null;try{s=localStorage.getItem('nsp-lang')}catch(e){}return s==='ja'||(!s&&(navigator.language||'').toLowerCase().indexOf('ja')===0)})()"
-    return f"location.replace({test}?'{_nl}':'{_nl}-en');"
+    return f"location.replace(({test}?'{_nl}':'{_nl}-en')+'{query}');"
 
 def redirect_script(path, lang):
     r = ''
     if path == '/':
         pre = '/ja' if lang == 'ja' else ''
-        r = "var h=location.hash.slice(1);if(h==='signup'){" + newsletter_js(lang) + "return}"
+        r = "var h=location.hash.slice(1);if(h==='signup'){" + newsletter_js(lang, QR_TAG) + "return}"
         r += f"var m={json.dumps(HASH)};if(m.hasOwnProperty(h)){{location.replace('{pre}'+m[h]);return}}"
     if lang == 'en':
         r += ("var s=null;try{s=localStorage.getItem('nsp-lang')}catch(e){}"
