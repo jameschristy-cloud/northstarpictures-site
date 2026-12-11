@@ -346,6 +346,8 @@ def chrome(path, key):
     fl = footer.select_one('.flinks')
     for p, en, ja in [('/company/', 'Company', '会社情報'), ('/services/', 'Production Services', '映像制作')][::-1]:
         fl.insert(0, frag(btn(L(p), en, ja, '')))
+    for url, name in [('https://www.instagram.com/northstarpicturesjp/', 'Instagram'), ('https://www.youtube.com/@NorthStarPicturesJP', 'YouTube')]:
+        fl.append(frag(f'<a href="{url}" target="_blank" rel="noopener">{name}</a>'))
     for part in (header, drawer, footer):
         for a in part.find_all('a'):
             if a.get('href') in navmap:
