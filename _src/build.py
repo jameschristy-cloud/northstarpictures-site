@@ -203,7 +203,7 @@ short = section('film', kicker('Short film · In production', '短編映画・�
     still('s-smoke.jpg', 'Soldiers advancing through smoke, from the teaser', '煙の中を進む兵士たち（予告編より）') +
     facts([('Format', '形式', 'Short film', '短編映画'), ('Genre', 'ジャンル', 'Sci-fi action horror', 'SFアクションホラー'),
            ('Status', '制作状況', 'In production', '制作中'), ('Production company', '制作会社', 'North Star Pictures', 'ノース・スター・ピクチャーズ合同会社'),
-           ('Kickstarter', 'Kickstarter', 'January 2027, to support completion', '2027年1月（作品の完成に向けた支援募集）')]) +
+           ('Kickstarter', 'クラウドファンディング', 'Launching January 2027', '2027年1月開始予定')]) +
     '<div class="pagelinks">' + btn(L('/kickstarter/') + '#support', 'THE KICKSTARTER', 'Kickstarterについて') +
     btn(L('/films/island-of-fire/'), 'THE FEATURE FILM', '長編映画の詳細を見る') + '</div>')
 
