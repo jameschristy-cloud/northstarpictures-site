@@ -39,8 +39,10 @@ else if(h.indexOf('imdb.com')>-1)gtag('event','imdb_click',{page_language:l});},
 <style>html[lang=ja] #film-index .card h2.short-title-ja{white-space:nowrap;text-wrap:nowrap;font-size:min(30px, calc((100cqw - 44px) / 19.25))}</style>
 <style>
 @media (min-width:761px){
-  #film-index .cards{row-gap:0}
-  #film-index .cards > .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-items:start}
+  #film-index .cards{container-type:inline-size;row-gap:0;--card-copy-width:calc((100cqw - 16px) / 2 - 46px)}
+  #film-index .cards > .card{container-type:normal;contain:none;display:grid;grid-row:span 5;grid-template-rows:subgrid;align-items:start;min-width:0}
+  #film-index .cards > .card > h2{font-size:min(30px,calc(var(--card-copy-width) / 11))}
+  html #film-index .cards > .card > h2:is(.short-title-en,.short-title-ja){font-size:min(30px,calc(var(--card-copy-width) / 19.25))}
 }
 </style>
 </head>
