@@ -333,7 +333,7 @@ footer a.imdb{display:inline-flex;align-items:center;border:0;padding:0}footer a
 @media (any-hover:hover) and (any-pointer:fine){
 .modal.open:not(.bigsubs) .box{height:auto;width:min(1100px,100%,calc((100vh - 160px)*16/9));width:min(1100px,100%,calc((100dvh - 160px)*16/9))}
 .modal.open:not(.bigsubs) .frame{height:auto;aspect-ratio:16/9}
-.modal.open:not(.bigsubs) .subs{display:block;min-height:2.5em;margin-top:8px;color:#fff;font-size:clamp(18px,2.3vw,30px);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
+.modal.open:not(.bigsubs) .subs{display:block;min-height:2.5em;margin-top:8px;color:#fff;font-size:clamp(20px,2.65vw,36px);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
 .modal.open:not(.bigsubs) .subctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .modal.open:not(.bigsubs) .subctl :is(button,select){min-height:36px;font-size:14px}
 .modal.open:not(.bigsubs) #tzoom{display:none}
