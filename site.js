@@ -102,8 +102,8 @@
   // change pages in place: only the content under the header is swapped, each page keeps its own address
   if(!window.fetch||!window.history.pushState||!window.DOMParser)return;
   var cache={},here=location.pathname,turn=0;
-  // Film routes load their own styles and scripts; never swap just their body.
-  function filmRoute(path){return /^\/(?:ja\/)?films?(?:\/|$)/.test(path);}
+  // Load the full document for menu destinations so styles match the active page.
+  function fullPageRoute(path){return /^\/(?:ja\/)?(?:$|(?:films?|gallery|news|kickstarter|contact|company|services)(?:\/|$))/.test(path);}
   function get(path){
     if(!cache[path]){
       cache[path]=fetch(path,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();});
@@ -145,16 +145,16 @@
       if(a.closest('#drawer')){e.preventDefault();set(false);window.scrollTo({top:0,behavior:'instant'});}
       return;
     }
-    if(filmRoute(here)||filmRoute(url.pathname))return;
+    if(fullPageRoute(here)||fullPageRoute(url.pathname))return;
     e.preventDefault();show(url,true);
   });
   window.addEventListener('popstate',function(e){
     set(false);
-    if(location.pathname!==here&&(filmRoute(here)||filmRoute(location.pathname))){turn++;location.reload();return;}
+    if(location.pathname!==here&&(fullPageRoute(here)||fullPageRoute(location.pathname))){turn++;location.reload();return;}
     if(location.pathname!==here)show(new URL(location.href),false,e.state&&e.state.y);else turn++;
   });
   window.addEventListener('pageshow',function(){set(false);});
-  // fetch the menu pages ahead of the tap (plain downloads, a few kilobytes each)
-  function warm(){var c=navigator.connection;if(c&&c.saveData)return;[].forEach.call(d.querySelectorAll('a.dl'),function(a){var u=a.getAttribute('href');if(u!==here&&!filmRoute(u))get(u).catch(function(){});});}
+  // Only prefetch drawer routes that support in-place navigation.
+  function warm(){var c=navigator.connection;if(c&&c.saveData)return;[].forEach.call(d.querySelectorAll('a.dl'),function(a){var u=a.getAttribute('href');if(u!==here&&!fullPageRoute(u))get(u).catch(function(){});});}
   if(document.readyState==='complete')setTimeout(warm,200);else window.addEventListener('load',function(){setTimeout(warm,200);});
 })();
