@@ -11,7 +11,6 @@ OUT = SRC.parent
 STAGING = '--staging' in sys.argv
 BASE = 'https://www.northstarpictures.jp'
 UPDATED = '2026-12-10'
-YT = 'OqWrJIDjTZs'
 IMDB = 'https://www.imdb.com/title/tt8572290/'
 TPL = (SRC / 'template.html').read_text()
 soup0 = BeautifulSoup(TPL, 'html.parser')
@@ -144,6 +143,8 @@ extra = '''
   if(document.readyState==='complete')setTimeout(warm,200);else window.addEventListener('load',function(){setTimeout(warm,200);});
 })();
 '''
+# Keep structured data on the same domain-restricted embed as the player.
+teaser_embed_url = re.search(r'https://player\.vimeo\.com/video/\d+', teaser).group()
 (OUT / 'site.js').write_text(teaser + extra)
 
 GA = soup0.find_all('script')[1].string.replace(
@@ -153,7 +154,7 @@ V = {n: hashlib.sha1((OUT / n).read_bytes()).hexdigest()[:8] for n in ('site.css
 
 # ---------- page content ----------
 def sec(i): return str(soup0.find(id=i))
-hero = str(soup0.find(id='hero')).replace('href="#"', 'href="https://www.youtube.com/watch?v=' + YT + '"')
+hero = str(soup0.find(id='hero')).replace('href="#"', 'href="#video-teaser"')
 
 def section(sid, inner):
     return f'<section class="sec" id="{sid}"><div class="wrap">{inner}</div></section>'
@@ -166,7 +167,7 @@ def btn(href, en, ja, cls='btn', more=''):
     return both('a', en, ja, f'class="{cls}" href="{href}" {more}')
 def L(path): return f'@@{path}@@'          # replaced per language
 NEWS_BTN = str(soup0.select_one('.step.now a.btn'))
-TEASER_BTN = lambda: btn(f'https://www.youtube.com/watch?v={YT}', 'WATCH THE TEASER', '予告編を見る', 'btn red', 'data-teaser="1"')
+TEASER_BTN = lambda: btn('#video-teaser', 'WATCH THE TEASER', '予告編を見る', 'btn red', 'data-teaser="1"')
 def facts(rows):
     return '<dl class="facts">' + ''.join(both('dt', a, b) + both('dd', c, d) for a, b, c, d in rows) + '</dl>'
 
@@ -334,7 +335,7 @@ def ld(lang, path, title, desc, img):
     if path == '/':
         vid = BASE + '/#video-teaser'
         g.append({'@type': 'VideoObject', '@id': vid, 'name': T('KAIJU official teaser', '『カイジュウ』公式予告編', lang), 'description': T('The official KAIJU teaser, with subtitles in 20 languages.', '『カイジュウ』の公式予告編。20言語の字幕付き。', lang),
-                  'thumbnailUrl': BASE + '/og-teaser.jpg', 'uploadDate': '2026-12-10T12:56:07+09:00', 'embedUrl': f'https://www.youtube-nocookie.com/embed/{YT}',
+                  'thumbnailUrl': BASE + '/og-teaser.jpg', 'uploadDate': '2026-12-10T12:56:07+09:00', 'embedUrl': teaser_embed_url,
                   'url': page, 'publisher': {'@id': org}}); g[2]['video'] = {'@id': vid}
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False)
 
