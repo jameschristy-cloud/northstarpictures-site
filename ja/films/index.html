@@ -45,6 +45,7 @@ else if(h.indexOf('imdb.com')>-1)gtag('event','imdb_click',{page_language:l});},
   html #film-index .cards > .card > h2:is(.short-title-en,.short-title-ja){font-size:min(30px,calc(var(--card-copy-width) / 11.5))}
 }
 </style>
+<style>@media (max-width:760px){html[lang] #film-index .card h2,html[lang] #film-index .card h2:is(.short-title-en,.short-title-ja){font-size:min(30px,calc((100cqw - 44px) / 11.5));white-space:nowrap;text-wrap:nowrap}}</style>
 </head>
 <body class="sub">
 <div class="grain" aria-hidden="true"></div>
