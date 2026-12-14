@@ -67,6 +67,16 @@ html.menu-open{overflow:hidden}
 .drawer-x{margin-bottom:4px;padding:8px 14px}
 .drawer-panel .dl{font-size:clamp(18px,3.4vh,26px);line-height:1.25;padding:clamp(7px,1.5vh,14px) 0}
 @media (max-width:700px){.drawer-panel{width:100%;border-right:0;padding-left:20px;padding-right:20px}.drawer-x{margin-bottom:10px}.drawer-panel .dl{padding:clamp(8px,1.8vh,18px) 0;font-size:min(clamp(20px,4.3vh,32px),7.4vw);letter-spacing:.02em}.drawer-panel .dl{flex:1 1 auto;max-height:56px;display:flex;align-items:center;padding:2px 0}}
+/* Desktop uses the same timed subtitles and language picker as mobile. */
+@media (any-hover:hover) and (any-pointer:fine){
+.modal.open:not(.bigsubs) .box{height:auto;width:min(1100px,100%,calc((100vh - 160px)*16/9));width:min(1100px,100%,calc((100dvh - 160px)*16/9))}
+.modal.open:not(.bigsubs) .frame{height:auto;aspect-ratio:16/9}
+.modal.open:not(.bigsubs) .subs{display:block;min-height:2.5em;margin-top:8px;color:#fff;font-size:clamp(18px,2.3vw,30px);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
+.modal.open:not(.bigsubs) .subctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.modal.open:not(.bigsubs) .subctl :is(button,select){min-height:36px;font-size:14px}
+.modal.open:not(.bigsubs) #tzoom{display:none}
+.modal.open:not(.bigsubs) #tfull:not([hidden]){display:inline-block}
+}
 '''
 (OUT / 'site.css').write_text(css)
 
