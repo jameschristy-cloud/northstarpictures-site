@@ -153,7 +153,13 @@
     if(location.pathname!==here&&(fullPageRoute(here)||fullPageRoute(location.pathname))){turn++;location.reload();return;}
     if(location.pathname!==here)show(new URL(location.href),false,e.state&&e.state.y);else turn++;
   });
-  window.addEventListener('pageshow',function(){set(false);});
+  // Back/Forward can restore a whole old document without asking the host.
+  window.addEventListener('pageshow',function(e){
+    set(false);
+    if(e.persisted && /^\/(?:ja\/)?films(?:\/|$)/.test(location.pathname)){
+      location.reload();
+    }
+  });
   // Only prefetch drawer routes that support in-place navigation.
   function warm(){var c=navigator.connection;if(c&&c.saveData)return;[].forEach.call(d.querySelectorAll('a.dl'),function(a){var u=a.getAttribute('href');if(u!==here&&!fullPageRoute(u))get(u).catch(function(){});});}
   if(document.readyState==='complete')setTimeout(warm,200);else window.addEventListener('load',function(){setTimeout(warm,200);});
