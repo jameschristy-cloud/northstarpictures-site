@@ -36,7 +36,12 @@ else if(h.indexOf('imdb.com')>-1)gtag('event','imdb_click',{page_language:l});},
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Barlow+Semi+Condensed:wght@600&amp;family=Cardo:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="/site.css?v=mobile-menu-headings">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.northstarpictures.jp/#organization", "name": "North Star Pictures", "alternateName": "ノース・スター・ピクチャーズ", "legalName": "ノース・スター・ピクチャーズ合同会社", "url": "https://www.northstarpictures.jp/", "logo": "https://www.northstarpictures.jp/logo.png", "email": "contact@northstarpictures.jp", "sameAs": ["https://www.youtube.com/@NorthStarPicturesJP", "https://www.instagram.com/northstarpicturesjp/"], "contactPoint": [{"@type": "ContactPoint", "contactType": "press", "email": "press@northstarpictures.jp"}, {"@type": "ContactPoint", "contactType": "sales", "email": "business@northstarpictures.jp"}]}, {"@type": "WebSite", "@id": "https://www.northstarpictures.jp/#website", "url": "https://www.northstarpictures.jp/", "name": "North Star Pictures", "alternateName": "ノース・スター・ピクチャーズ", "publisher": {"@id": "https://www.northstarpictures.jp/#organization"}, "inLanguage": ["en", "ja"]}, {"@type": "WebPage", "@id": "https://www.northstarpictures.jp/films/#webpage", "url": "https://www.northstarpictures.jp/films/", "name": "KAIJU Films: Short and Feature | North Star Pictures", "description": "The two KAIJU films from North Star Pictures: the short film KAIJU: Hail to the Chief, in development, and the feature film Island of Fire, in production.", "inLanguage": "en", "isPartOf": {"@id": "https://www.northstarpictures.jp/#website"}, "primaryImageOfPage": "https://www.northstarpictures.jp/og-creature.jpg"}]}</script>
-<style>html[lang=en] #film-index .card h2.short-title-en{white-space:nowrap;text-wrap:nowrap;font-size:min(30px, calc((100cqw - 44px) / 19.25))}</style>
+<style>
+/* English film cards share the feature title's type scale on phones. */
+@media (max-width:760px){
+  html[lang=en] #film-index .card > h2{white-space:normal;text-wrap:balance}
+}
+</style>
 <style>
 @media (min-width:761px){
   #film-index .cards{container-type:inline-size;row-gap:0;--card-copy-width:calc((100cqw - 16px) / 2 - 46px)}
