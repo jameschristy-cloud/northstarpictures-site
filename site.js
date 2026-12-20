@@ -171,7 +171,7 @@
         if(!data.fatal||hls!==instance)return;
         if(retry30)retry30();else if(prewarming)cancelWarmup();else fallback(id);
       });
-      if(warming)instance.on(Hls.Events.FRAG_LOADED,function(_,data){
+      if(warming||debugColdProbe)instance.on(Hls.Events.FRAG_LOADED,function(_,data){
         // Keep the handoff segment at the opening quality. A fast speculative
         // download can overestimate throughput just as playback begins.
         // HLS.js clears this one-fragment preference after a successful load.
