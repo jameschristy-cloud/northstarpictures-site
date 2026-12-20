@@ -101,10 +101,13 @@
         source='hls';
         hls=new Hls({capLevelToPlayerSize:true,enableWorker:false});
         hls.on(Hls.Events.ERROR,function(_,data){if(data.fatal)fallback(id);});
-        hls.loadSource(url);
+        hls.on(Hls.Events.MEDIA_ATTACHED,function(){
+          if(!current(id)||source!=='hls')return;
+          hls.loadSource(url);
+          // Native controls remain visible if a browser requires a second tap for sound.
+          if(wanted)playVideo();
+        });
         hls.attachMedia(v);
-        // Keep the native play button available if autoplay stops at the async boundary.
-        if(wanted)playVideo();
       }).catch(function(){fallback(id);});
     }
     v.addEventListener('playing',function(){wanted=true;});
