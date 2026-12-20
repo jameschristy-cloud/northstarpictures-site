@@ -23,7 +23,7 @@
       'nl':['Nederlands','Ze hebben ons onder valse voorwendselen hierheen gestuurd.','We moeten hier niet mee rommelen.','We krijgen iedereen hier weg.'],
       'pl':['Polski','Wysłano nas tu pod fałszywym pretekstem.','Nie powinniśmy się w to mieszać.','Wyciągniemy stąd wszystkich.']
     };
-    var state=-1,hideT=0,big=false,lang='en',on=true,cur=0,player=null,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull'),zoom=document.getElementById('tzoom');
+    var state=-1,big=false,lang='en',on=true,cur=0,player=null,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull'),zoom=document.getElementById('tzoom');
     Object.keys(SUBS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SUBS[k][0];sel.appendChild(o);});
     function paint(){var text='';if(on)TIMES.forEach(function(q,i){if(cur>=q[0]&&cur<q[1])text=SUBS[lang][i+1];});if(subs.textContent!==text)subs.textContent=text;}
     function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;subs.dir=lang==='ar'?'rtl':'ltr';full.textContent=document.fullscreenElement?(ja?'全画面を終了':'Exit full screen'):(ja?'全画面':'Full screen');full.hidden=!m.requestFullscreen;zoom.textContent=m.classList.contains('zoom')?(ja?'ワイド表示':'Widescreen'):(ja?'拡大':'Enlarge');}
@@ -40,7 +40,7 @@
     nativeVideo.setAttribute('aria-label',document.documentElement.lang==='ja'?'KAIJU 特報':'KAIJU teaser');
     nativeVideo.addEventListener('contextmenu',function(e){e.preventDefault();});
     v.replaceWith(nativeVideo);v=nativeVideo;
-    function setState(value){state=value;clearTimeout(hideT);if(big&&value===1)hideSoon(2500);else m.classList.remove('playing');}
+    function setState(value){state=value;}
     v.addEventListener('play',function(){if(m.classList.contains('open'))setState(1);});
     v.addEventListener('pause',function(){if(m.classList.contains('open'))setState(2);});
     v.addEventListener('ended',function(){if(m.classList.contains('open'))setState(0);});
@@ -186,7 +186,15 @@
       wanted=false;v.pause();
       if(hls){suspended=true;hls.stopLoad();}
     }
-    document.addEventListener('visibilitychange',function(){if(document.hidden)hidePlayback();else if(m.classList.contains('open')&&!source)connectPlayer(false);});
+    var visibilityTimer=0;
+    document.addEventListener('visibilitychange',function(){
+      clearTimeout(visibilityTimer);
+      if(document.hidden){
+        if(prewarming){cancelWarmup();return;}
+        // Mobile fullscreen chrome can briefly report the tab hidden during a transition.
+        visibilityTimer=setTimeout(function(){if(document.hidden)hidePlayback();},900);
+      }else if(m.classList.contains('open')&&!source)connectPlayer(false);
+    });
     window.addEventListener('pagehide',hidePlayback);
     v.addEventListener('play',function(){
       if(!m.classList.contains('open')){v.pause();return;}
@@ -195,11 +203,8 @@
     });
     v.addEventListener('playing',function(){wanted=true;});
     v.addEventListener('pause',function(){if(source&&v.readyState>=2&&!v.error)wanted=false;});
-    function hideSoon(ms){clearTimeout(hideT);hideT=setTimeout(function(){if(state!==1)return;if(document.activeElement===sel)hideSoon(ms);else m.classList.add('playing');},ms);}
-    function reveal(){m.classList.remove('playing');hideSoon(4000);}
-    document.getElementById('tshield').addEventListener('click',reveal);
-    btn.addEventListener('click',reveal);
-    sel.addEventListener('change',function(){sel.blur();reveal();});
+    // Let the browser manage its video controls; never cover the media with a timed shield.
+    sel.addEventListener('change',function(){sel.blur();});
     zoom.addEventListener('click',function(){m.classList.toggle('zoom');labels();});
     var resume=false;
     function holdVideo(){if(state===1&&!resume){resume=true;if(player)player.pause().catch(function(){});}}
@@ -218,7 +223,7 @@
       big=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:600px) and (pointer:coarse)').matches;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
       if(m.classList.contains('open'))return;
       m.classList.add('open');m.querySelector('.x').focus();connectPlayer();if(big)goFull();}
-    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';player=null;generation++;source='';wanted=false;prewarming=false;warmAttempted=true;suspended=false;mediaAttached=false;destroyHls();v.pause();v.removeAttribute('src');v.load();}
+    function close(){clearTimeout(visibilityTimer);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';player=null;generation++;source='';wanted=false;prewarming=false;warmAttempted=true;suspended=false;mediaAttached=false;destroyHls();v.pause();v.removeAttribute('src');v.load();}
         document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-teaser]');if(a){e.preventDefault();open();}});
     m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
