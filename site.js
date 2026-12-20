@@ -46,11 +46,72 @@
     v.addEventListener('ended',function(){setState(0);});
     v.addEventListener('loadedmetadata',function(){paint();});
     v.addEventListener('timeupdate',function(){cur=v.currentTime;paint();});
-    v.addEventListener('error',function(){if(m.classList.contains('open')){resume=false;setState(2);subs.textContent=document.documentElement.lang==='ja'?'動画を読み込めませんでした。閉じてもう一度お試しください。':'Unable to load the teaser. Close and try again.';}});
-    function connectPlayer(){
-      player={pause:function(){v.pause();return Promise.resolve();},play:function(){return v.play();}};
-      v.play().catch(function(){});
+    var mediaRoot='https://northstar-trailer.james-christy.workers.dev';
+    var source='', hls=null, library=null, generation=0, wanted=false;
+    function playVideo(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    function destroyHls(){if(hls){var old=hls;hls=null;old.destroy();}}
+    function current(id){return id===generation&&m.classList.contains('open');}
+    function mp4(position,playing,id){
+      if(!current(id)||source==='mp4')return;
+      source='mp4';
+      destroyHls();
+      v.src=mediaRoot+'/kaiju-teaser.mp4';
+      if(position>0){
+        v.addEventListener('loadedmetadata',function(){
+          if(!current(id)||source!=='mp4')return;
+          if(Number.isFinite(v.duration))v.currentTime=Math.min(position,v.duration);
+        },{once:true});
+      }
+      if(playing)playVideo();
     }
+    function fallback(id){
+      if(!current(id)||source==='mp4')return;
+      mp4(v.currentTime||cur,wanted,id);
+    }
+    v.addEventListener('error',function(){
+      if(!m.classList.contains('open')||!v.error)return;
+      if(source==='native'||source==='hls'){fallback(generation);return;}
+      if(source!=='mp4')return;
+      resume=false;setState(2);
+      subs.textContent=document.documentElement.lang==='ja'?'動画を読み込めませんでした。閉じてもう一度お試しください。':'Unable to load the teaser. Close and try again.';
+    });
+    function loadHls(){
+      if(!library)library=new Promise(function(resolve,reject){
+        var script=document.createElement('script');
+        script.src='/vendor/hls.light-1.6.15.min.js';
+        var deadline=setTimeout(fail,6000);
+        function fail(){clearTimeout(deadline);script.remove();reject(new Error('HLS library unavailable'));}
+        script.onload=function(){clearTimeout(deadline);if(window.Hls)resolve(window.Hls);else fail();};
+        script.onerror=fail;
+        document.head.appendChild(script);
+      }).catch(function(e){library=null;throw e;});
+      return library;
+    }
+    function connectPlayer(){
+      var id=++generation,url=mediaRoot+'/hls/master.m3u8';
+      wanted=true;
+      player={pause:function(){v.pause();return Promise.resolve();},play:function(){return v.play();}};
+      if(v.canPlayType('application/vnd.apple.mpegurl')){
+        source='native'; v.src=url;playVideo();return;
+      }
+      if(!window.MediaSource&&!window.ManagedMediaSource){mp4(0,true,id);return;}
+      loadHls().then(function(Hls){
+        if(!current(id))return;
+        if(!Hls.isSupported()){fallback(id);return;}
+        source='hls';
+        hls=new Hls({capLevelToPlayerSize:true,enableWorker:false});
+        hls.on(Hls.Events.ERROR,function(_,data){if(data.fatal)fallback(id);});
+        hls.on(Hls.Events.MEDIA_ATTACHED,function(){
+          if(!current(id)||source!=='hls')return;
+          hls.loadSource(url);
+          // Native controls remain visible if a browser requires a second tap for sound.
+          if(wanted)playVideo();
+        });
+        hls.attachMedia(v);
+      }).catch(function(){fallback(id);});
+    }
+    v.addEventListener('playing',function(){wanted=true;});
+    v.addEventListener('pause',function(){if(source&&v.readyState>=2&&!v.error)wanted=false;});
     function hideSoon(ms){clearTimeout(hideT);hideT=setTimeout(function(){if(state!==1)return;if(document.activeElement===sel)hideSoon(ms);else m.classList.add('playing');},ms);}
     function reveal(){m.classList.remove('playing');hideSoon(4000);}
     document.getElementById('tshield').addEventListener('click',reveal);
@@ -72,9 +133,9 @@
     function open(){var site=document.documentElement.lang==='ja'?'ja':'en';lang=site;on=true;
       try{var p=localStorage.getItem('nsp-sub-lang');if(p&&Object.prototype.hasOwnProperty.call(SUBS,p))lang=p;on=localStorage.getItem('nsp-sub-on')!=='0';}catch(e){}
       big=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:600px) and (pointer:coarse)').matches;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
-      v.src='https://northstar-trailer.james-christy.workers.dev/kaiju-teaser.mp4';
+      if(m.classList.contains('open'))return;
       m.classList.add('open');m.querySelector('.x').focus();connectPlayer();if(big)goFull();}
-    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';player=null;v.pause();v.removeAttribute('src');v.load();}
+    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';player=null;generation++;source='';wanted=false;destroyHls();v.pause();v.removeAttribute('src');v.load();}
         document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-teaser]');if(a){e.preventDefault();open();}});
     m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
