@@ -88,7 +88,7 @@
         libraryTag=script;
         var deadline=setTimeout(fail,6000);
         function fail(){clearTimeout(deadline);script.remove();reject(new Error('HLS library unavailable'));}
-        script.onload=function(){clearTimeout(deadline);if(window.Hls)resolve(window.Hls);else fail();};
+        script.onload=function(){clearTimeout(deadline);if(window.Hls){debugPhase('library');resolve(window.Hls);}else fail();};
         script.onerror=fail;
         document.head.appendChild(script);
       }).catch(function(e){library=null;libraryTag=null;throw e;});
@@ -139,8 +139,10 @@
       destroyHls();v.removeAttribute('src');v.load();
     }
     function startHls(Hls,id,warming){
-      source='hls';mediaAttached=false;debug(warming?'HLS.js warm start':'HLS.js tap start');
-      var instance=new Hls({capLevelToPlayerSize:true,enableWorker:false,startLevel:warming?0:-1});
+      source='hls';mediaAttached=false;
+      if(debugPanel){delete debugPhases.manifest;delete debugPhases.segment;}
+      debug(warming?'HLS.js warm start':'HLS.js tap start');
+      var instance=new Hls({capLevelToPlayerSize:true,enableWorker:false,startLevel:warming||preferAndroidMse()?0:-1});
       hls=instance;
       instance.on(Hls.Events.ERROR,function(_,data){
         if(!data.fatal||hls!==instance)return;
@@ -151,7 +153,12 @@
         // the built-in buffering callback can request the second numbered segment.
         if(prewarming&&data.frag.type==='main'&&Number.isFinite(data.frag.sn)){instance.pauseBuffering();debug('warm: one segment requested');}
       });
-      if(warming)instance.on(Hls.Events.FRAG_BUFFERED,function(_,data){if(prewarming&&Number.isFinite(data.frag.sn))debug('warm: segment ready');});
+      if(debugPanel){
+        instance.on(Hls.Events.MANIFEST_PARSED,function(){debugPhase('manifest');});
+        instance.on(Hls.Events.FRAG_BUFFERED,function(_,data){
+          if(hls===instance&&data.frag.type==='main'&&Number.isFinite(data.frag.sn)&&!debugPhases.segment){debugPhase('segment');if(prewarming)debug('warm: segment ready');}
+        });
+      }
       instance.on(Hls.Events.MEDIA_ATTACHED,function(){
         if(hls!==instance)return;
         mediaAttached=true;
@@ -160,20 +167,29 @@
       instance.loadSource(manifest);
       instance.attachMedia(v);
     }
-    var debugPanel=null,debugLog=[],debugTapAt=null,debugFirstTime='',debugTick=-1,debugSession=0;
+    var debugPanel=null,debugLog=[],debugTapAt=null,debugFirstTime='',debugTick=-1,debugSession=0,debugWarm='not started',debugPath='—',debugIssue='—',debugPhases={};
+    function debugPhase(name){if(debugPanel){debugPhases[name]=performance.now();debug(name+' ready');}}
+    function phaseLabel(name){
+      var t=debugPhases[name];if(t===undefined)return name+' —';
+      var relative=debugTapAt===null?NaN:Math.round(t-debugTapAt);
+      return name+' '+Math.round(t)+'ms'+(Number.isFinite(relative)?' ('+(relative>0?'+':'')+relative+' from tap)':'');
+    }
     function debug(label){
       if(!debugPanel)return;
+      if(label.indexOf('warm')===0&&label!=='warm canceled or unsupported')debugWarm=label;
+      if(label.indexOf('native HLS:')===0||label.indexOf('MP4:')===0||label==='HLS.js tap start'||label==='tap: reuse HLS.js buffer')debugPath=label;
+      if(/^(pause|waiting|stalled|error)\b/.test(label))debugIssue=label;
       debugLog.push(Math.round(performance.now())+'ms '+label);
       if(debugLog.length>6)debugLog.shift();
       var n=navigator.connection;
       debugPanel.textContent='Trailer diagnostics | '+(document.hidden?'hidden':'visible')+' | '+(n&&n.effectiveType||'unknown link')+' | saveData '+(n?(n.saveData?'on':'off'):'unknown')+'\n'+
         'native '+nativeHls()+' | MSE '+!!(window.MediaSource||window.ManagedMediaSource)+' | Android MSE priority '+preferAndroidMse()+'\n'+
-        'source '+(source||'none')+' | tap '+(debugTapAt===null?'—':Math.round(debugTapAt)+'ms')+' | first frame '+(debugFirstTime||'—')+'\n'+debugLog.join('\n');
+        'source '+(source||'none')+' | '+debugPath+'\n'+debugWarm+' | last issue '+debugIssue+'\n'+'tap '+(debugTapAt===null?'—':Math.round(debugTapAt)+'ms')+' | first frame '+(debugFirstTime||'—')+'\n'+['library','manifest','segment'].map(phaseLabel).join(' | ')+'\n'+debugLog.join('\n');
     }
     function debugTap(){
       if(!debugPanel)return;
       var session=++debugSession;
-      debugTapAt=performance.now();debugFirstTime='';debugTick=-1;
+      debugTapAt=performance.now();debugFirstTime='';debugIssue='—';debugTick=-1;
       m.appendChild(debugPanel);debug('tap / modal opened');
       if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){
         if(session!==debugSession||!m.classList.contains('open'))return;
