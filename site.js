@@ -41,9 +41,9 @@
     nativeVideo.addEventListener('contextmenu',function(e){e.preventDefault();});
     v.replaceWith(nativeVideo);v=nativeVideo;
     function setState(value){state=value;clearTimeout(hideT);if(big&&value===1)hideSoon(2500);else m.classList.remove('playing');}
-    v.addEventListener('play',function(){setState(1);});
-    v.addEventListener('pause',function(){setState(2);});
-    v.addEventListener('ended',function(){setState(0);});
+    v.addEventListener('play',function(){if(m.classList.contains('open'))setState(1);});
+    v.addEventListener('pause',function(){if(m.classList.contains('open'))setState(2);});
+    v.addEventListener('ended',function(){if(m.classList.contains('open'))setState(0);});
     v.addEventListener('loadedmetadata',function(){paint();});
     v.addEventListener('timeupdate',function(){cur=v.currentTime;paint();});
     var mediaRoot='https://northstar-trailer.james-christy.workers.dev';
@@ -164,12 +164,12 @@
       if(prewarming&&hls){
         prewarming=false;
         hls.resumeBuffering();
-        if(mediaAttached)playVideo();
+        if(mediaAttached&&wanted)playVideo();
         return;
       }
       var id=++generation;
       if(nativeHls()){
-        source='native';v.src=manifest;playVideo();return;
+        source='native';v.src=manifest;if(wanted)playVideo();return;
       }
       if(!window.MediaSource&&!window.ManagedMediaSource){mp4(0,wanted,id);return;}
       loadHls('high').then(function(Hls){
@@ -187,6 +187,7 @@
     document.addEventListener('visibilitychange',function(){if(document.hidden)hidePlayback();else if(m.classList.contains('open')&&!source)connectPlayer(false);});
     window.addEventListener('pagehide',hidePlayback);
     v.addEventListener('play',function(){
+      if(!m.classList.contains('open')){v.pause();return;}
       if(document.hidden){hidePlayback();return;}
       if(suspended&&hls){suspended=false;hls.startLoad(v.currentTime||-1,true);}
     });
