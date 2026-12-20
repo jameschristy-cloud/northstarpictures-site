@@ -149,6 +149,12 @@
         if(!data.fatal||hls!==instance)return;
         if(prewarming)cancelWarmup();else fallback(id);
       });
+      if(warming)instance.on(Hls.Events.FRAG_LOADED,function(_,data){
+        // Keep the handoff segment at the opening quality. A fast speculative
+        // download can overestimate throughput just as playback begins.
+        // HLS.js clears this one-fragment preference after a successful load.
+        if(data.frag.type==='main'&&data.frag.sn===0)instance.nextAutoLevel=0;
+      });
       if(warming)instance.on(Hls.Events.FRAG_LOADING,function(_,data){
         // FRAG_LOADING fires after the request starts. Pause scheduling now, before
         // the built-in buffering callback can request the second numbered segment.
