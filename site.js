@@ -47,7 +47,7 @@
     v.addEventListener('loadedmetadata',function(){paint();});
     v.addEventListener('timeupdate',function(){cur=v.currentTime;paint();});
     var mediaRoot='https://northstar-trailer.james-christy.workers.dev';
-    var source='', hls=null, library=null, libraryTag=null, generation=0, wanted=false;
+    var source='', hls=null, library=null, libraryTag=null, libraryFailed=false, generation=0, wanted=false;
     var prewarming=false, warmAttempted=false, mediaAttached=false, suspended=false;
     var manifest=mediaRoot+'/hls/master.m3u8';
     function playVideo(){if(document.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
@@ -80,6 +80,7 @@
       subs.textContent=document.documentElement.lang==='ja'?'動画を読み込めませんでした。閉じてもう一度お試しください。':'Unable to load the teaser. Close and try again.';
     });
     function loadHls(priority){
+      if(libraryFailed)return Promise.reject(new Error('HLS library unavailable this visit'));
       if(libraryTag&&priority==='high')libraryTag.fetchPriority='high';
       if(!library)library=new Promise(function(resolve,reject){
         var script=document.createElement('script');
@@ -91,7 +92,7 @@
         script.onload=function(){clearTimeout(deadline);if(window.Hls){debugPhase('library');resolve(window.Hls);}else fail();};
         script.onerror=fail;
         document.head.appendChild(script);
-      }).catch(function(e){library=null;libraryTag=null;throw e;});
+      }).catch(function(e){library=null;libraryTag=null;libraryFailed=true;debug('HLS library failed');throw e;});
       return library;
     }
     var warmedConnection=false;
