@@ -47,7 +47,7 @@
     v.addEventListener('loadedmetadata',function(){paint();});
     v.addEventListener('timeupdate',function(){cur=v.currentTime;paint();});
     var mediaRoot='https://northstar-trailer.james-christy.workers.dev';
-    var source='', hls=null, library=null, generation=0, wanted=false;
+    var source='', hls=null, library=null, libraryTag=null, generation=0, wanted=false;
     function playVideo(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
     function destroyHls(){if(hls){var old=hls;hls=null;old.destroy();}}
     function current(id){return id===generation&&m.classList.contains('open');}
@@ -75,27 +75,58 @@
       resume=false;setState(2);
       subs.textContent=document.documentElement.lang==='ja'?'動画を読み込めませんでした。閉じてもう一度お試しください。':'Unable to load the teaser. Close and try again.';
     });
-    function loadHls(){
+    function loadHls(priority){
+      if(libraryTag&&priority==='high')libraryTag.fetchPriority='high';
       if(!library)library=new Promise(function(resolve,reject){
         var script=document.createElement('script');
         script.src='/vendor/hls.light-1.6.15.min.js';
+        script.fetchPriority=priority;
+        libraryTag=script;
         var deadline=setTimeout(fail,6000);
         function fail(){clearTimeout(deadline);script.remove();reject(new Error('HLS library unavailable'));}
         script.onload=function(){clearTimeout(deadline);if(window.Hls)resolve(window.Hls);else fail();};
         script.onerror=fail;
         document.head.appendChild(script);
-      }).catch(function(e){library=null;throw e;});
+      }).catch(function(e){library=null;libraryTag=null;throw e;});
       return library;
+    }
+    var warmedConnection=false;
+    function nativeHls(){return !!v.canPlayType('application/vnd.apple.mpegurl');}
+    function canWarmLibrary(){
+      var n=navigator.connection;
+      return !nativeHls()&&(window.MediaSource||window.ManagedMediaSource)&&!(n&&(n.saveData||/2g/.test(n.effectiveType)));
+    }
+    function warmConnection(){
+      if(warmedConnection||document.getElementById('teaser-media-preconnect'))return;
+      warmedConnection=true;
+      var link=document.createElement('link');
+      link.rel='preconnect';link.href=mediaRoot;link.crossOrigin='anonymous';
+      document.head.appendChild(link);
+    }
+    function warmLibrary(){if(canWarmLibrary())loadHls('low').catch(function(){});}
+    if(document.querySelector('a[data-teaser]')){
+      // Warm the small player dependency on visible trailer entry pages, not the video.
+      function afterLoad(){
+        if('requestIdleCallback' in window)window.requestIdleCallback(warmLibrary,{timeout:1500});
+        else setTimeout(warmLibrary,300);
+      }
+      if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad,{once:true});
+      function trailerIntent(e){
+        if(e.target.closest&&e.target.closest('a[data-teaser]')){warmConnection();warmLibrary();}
+      }
+      document.addEventListener('pointerover',trailerIntent,{passive:true});
+      document.addEventListener('pointerdown',trailerIntent,{passive:true});
+      document.addEventListener('focusin',trailerIntent);
     }
     function connectPlayer(){
       var id=++generation,url=mediaRoot+'/hls/master.m3u8';
       wanted=true;
       player={pause:function(){v.pause();return Promise.resolve();},play:function(){return v.play();}};
-      if(v.canPlayType('application/vnd.apple.mpegurl')){
+      if(nativeHls()){
         source='native'; v.src=url;playVideo();return;
       }
       if(!window.MediaSource&&!window.ManagedMediaSource){mp4(0,true,id);return;}
-      loadHls().then(function(Hls){
+      loadHls('high').then(function(Hls){
         if(!current(id))return;
         if(!Hls.isSupported()){fallback(id);return;}
         source='hls';
@@ -103,10 +134,10 @@
         hls.on(Hls.Events.ERROR,function(_,data){if(data.fatal)fallback(id);});
         hls.on(Hls.Events.MEDIA_ATTACHED,function(){
           if(!current(id)||source!=='hls')return;
-          hls.loadSource(url);
           // Native controls remain visible if a browser requires a second tap for sound.
           if(wanted)playVideo();
         });
+        hls.loadSource(url);
         hls.attachMedia(v);
       }).catch(function(){fallback(id);});
     }
