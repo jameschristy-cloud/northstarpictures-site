@@ -171,7 +171,7 @@
         if(!data.fatal||hls!==instance)return;
         if(retry30)retry30();else if(prewarming)cancelWarmup();else fallback(id);
       });
-      if(warming)instance.on(Hls.Events.FRAG_LOADED,function(_,data){
+      if(warming||debugColdProbe)instance.on(Hls.Events.FRAG_LOADED,function(_,data){
         // Keep the handoff segment at the opening quality. A fast speculative
         // download can overestimate throughput just as playback begins.
         // HLS.js clears this one-fragment preference after a successful load.
@@ -207,7 +207,7 @@
       instance.attachMedia(v);
     }
     var debugPanel=null,debugLog=[],debugTapAt=null,debugFirstTime='',debugTick=-1,debugSession=0,debugWarm='not started',debugPath='—',debugIssue='—',debugPhases={};
-    var debugRendition='',debugFragments=[],debugCadence='—',debugGapMs=0,debugWait='—';
+    var debugRendition='',debugFragments=[],debugCadence='—',debugGapMs=0,debugWait='—',debugColdProbe=false;
     function bufferAhead(){
       for(var i=0;i<v.buffered.length;i++){
         if(v.buffered.start(i)<=v.currentTime+0.05&&v.buffered.end(i)>=v.currentTime)return (v.buffered.end(i)-v.currentTime).toFixed(2);
@@ -232,7 +232,7 @@
       debugLog.push(Math.round(performance.now())+'ms '+label);
       if(debugLog.length>6)debugLog.shift();
       var n=navigator.connection;
-      debugPanel.textContent='Trailer diagnostics | '+(document.hidden?'hidden':'visible')+' | '+(n&&n.effectiveType||'unknown link')+' | saveData '+(n?(n.saveData?'on':'off'):'unknown')+'\n'+
+      debugPanel.textContent='Trailer diagnostics | '+(debugColdProbe?'B: visible attach':'A: standard handoff')+' | '+(document.hidden?'hidden':'visible')+' | '+(n&&n.effectiveType||'unknown link')+' | saveData '+(n?(n.saveData?'on':'off'):'unknown')+'\n'+
         'native '+nativeHls()+' | MSE '+!!(window.MediaSource||window.ManagedMediaSource)+' | Android MSE priority '+preferAndroidMse()+'\n'+
         'source '+(source==='hls'?debugRendition:source==='native'?'29.97 fps native HLS':source==='mp4'?'MP4 fallback':'none')+' | '+debugPath+'\n'+debugWarm+' | last issue '+debugIssue+'\n'+'tap '+(debugTapAt===null?'—':Math.round(debugTapAt)+'ms')+' | first frame '+(debugFirstTime||'—')+'\n'+['library','manifest','segment'].map(phaseLabel).join(' | ')+'\n'+'post-start wait: '+debugWait+'\n'+'early frame gap: '+debugCadence+' | dropped/total '+frameCount()+'\n'+'media TTFB+body: '+(debugFragments.join(' | ')||'—')+'\n'+debugLog.join('\n');
     }
@@ -240,8 +240,8 @@
       if(!debugPanel)return;
       var session=++debugSession;
       debugTapAt=performance.now();debugFirstTime='';debugIssue='—';debugTick=-1;
-      m.appendChild(debugPanel);debug('tap / modal opened');
       debugCadence='—';debugGapMs=0;debugWait='—';
+      m.appendChild(debugPanel);debug('tap / modal opened');
       var lastFrame=null;
       if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function collect(now,frame){
         if(session!==debugSession||!m.classList.contains('open'))return;
@@ -256,6 +256,7 @@
       });
     }
     if(new URLSearchParams(location.search).get('trailer-debug')==='1'){
+      debugColdProbe=new URLSearchParams(location.search).get('trailer-probe')==='visible';
       debugPanel=document.createElement('pre');
       debugPanel.id='trailer-debug';
       debugPanel.style.cssText='position:fixed;right:4px;bottom:4px;max-width:96vw;margin:0;padding:6px;z-index:2147483647;color:white;background:#111e;font:10px/1.2 monospace;text-shadow:0 1px black;white-space:pre-wrap;pointer-events:none;';
@@ -283,6 +284,7 @@
       if(document.hidden||!canWarmLibrary()){debug('warm skip: '+(document.hidden?'hidden':warmGate()));return;}
       debug('warm: loading HLS library');
       warmAttempted=true;
+      if(debugColdProbe){warmLibrary();debug('warm: library only; visible attach probe');return;}
       var id=generation;
       loadHls('low').then(function(Hls){
         if(id!==generation||document.hidden||source||m.classList.contains('open')||!Hls.isSupported()){debug('warm canceled or unsupported');return;}
