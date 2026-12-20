@@ -111,11 +111,13 @@
     function warmLibrary(){if(canWarmLibrary())loadHls('low').catch(function(){});}
     if(document.querySelector('a[data-teaser]')){
       // Only the two homepages have the actual trailer link; warm one fragment after idle.
-      function afterLoad(){
-        if('requestIdleCallback' in window)window.requestIdleCallback(warmFirstFragment,{timeout:1500});
-        else setTimeout(warmFirstFragment,300);
+      function afterPaint(){
+        if('requestIdleCallback' in window)window.requestIdleCallback(warmFirstFragment,{timeout:350});
+        else setTimeout(warmFirstFragment,100);
       }
-      if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad,{once:true});
+      // Let the homepage render before opportunistic buffering, without waiting
+      // for unrelated images/fonts to finish loading.
+      requestAnimationFrame(function(){requestAnimationFrame(afterPaint);});
       function trailerIntent(e){
         if(e.target.closest&&e.target.closest('a[data-teaser]')){warmConnection();warmLibrary();}
       }
