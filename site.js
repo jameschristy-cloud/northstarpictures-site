@@ -23,37 +23,33 @@
       'nl':['Nederlands','Ze hebben ons onder valse voorwendselen hierheen gestuurd.','We moeten hier niet mee rommelen.','We krijgen iedereen hier weg.'],
       'pl':['Polski','Wysłano nas tu pod fałszywym pretekstem.','Nie powinniśmy się w to mieszać.','Wyciągniemy stąd wszystkich.']
     };
-    var state=-1,hideT=0,big=false,lang='en',on=true,cur=0,player=null,sdk=null,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull'),zoom=document.getElementById('tzoom');
+    var state=-1,hideT=0,big=false,lang='en',on=true,cur=0,player=null,v=document.getElementById('tvid'),subs=document.getElementById('tsubs'),btn=document.getElementById('tsubon'),sel=document.getElementById('tsublang'),full=document.getElementById('tfull'),zoom=document.getElementById('tzoom');
     Object.keys(SUBS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SUBS[k][0];sel.appendChild(o);});
     function paint(){var text='';if(on)TIMES.forEach(function(q,i){if(cur>=q[0]&&cur<q[1])text=SUBS[lang][i+1];});if(subs.textContent!==text)subs.textContent=text;}
     function labels(){var ja=document.documentElement.lang==='ja';btn.textContent=(ja?'字幕：':'Subtitles: ')+(on?(ja?'オン':'On'):(ja?'オフ':'Off'));btn.setAttribute('aria-pressed',on);sel.setAttribute('aria-label',ja?'字幕の言語':'Subtitle language');sel.value=lang;subs.lang=lang;subs.dir=lang==='ar'?'rtl':'ltr';full.textContent=document.fullscreenElement?(ja?'全画面を終了':'Exit full screen'):(ja?'全画面':'Full screen');full.hidden=!m.requestFullscreen;zoom.textContent=m.classList.contains('zoom')?(ja?'ワイド表示':'Widescreen'):(ja?'拡大':'Enlarge');}
     function store(k,x){try{localStorage.setItem(k,x);}catch(e){}}
     btn.addEventListener('click',function(){on=!on;store('nsp-sub-on',on?'1':'0');labels();paint();});
     sel.addEventListener('change',function(){lang=sel.value;on=true;store('nsp-sub-lang',lang);store('nsp-sub-on','1');labels();paint();});
-    function loadPlayerSDK(){
-      if(!sdk)sdk=new Promise(function(resolve,reject){
-        var script=document.createElement('script');
-        script.src='https://player.vimeo.com/api/player.js';
-        script.onload=resolve;
-        script.onerror=function(){script.remove();sdk=null;reject(new Error('Vimeo player unavailable'));};
-        document.head.appendChild(script);
-      });
-      return sdk;
-    }
-    function connectPlayer(url){
-      var frame=v;
-      loadPlayerSDK().then(function(){
-        if(v!==frame||v.src!==url||!m.classList.contains('open'))return;
-        player=new Vimeo.Player(v);
-        function setState(value){
-          state=value;clearTimeout(hideT);
-          if(big&&value===1)hideSoon(2500);else m.classList.remove('playing');
-        }
-        player.on('play',function(){setState(1);});
-        player.on('pause',function(){setState(2);});
-        player.on('ended',function(){setState(0);});
-        player.on('timeupdate',function(data){cur=data.seconds;paint();});
-      }).catch(function(){});
+    // R2 delivers the approved teaser only via the North Star Pictures origin.
+    var nativeVideo=document.createElement('video');
+    nativeVideo.id=v.id; nativeVideo.style.cssText=v.style.cssText+';object-fit:contain';
+    nativeVideo.controls=true; nativeVideo.playsInline=true; nativeVideo.preload='none';
+    nativeVideo.crossOrigin='anonymous';
+    nativeVideo.setAttribute('controlsList','nodownload noremoteplayback nofullscreen');
+    nativeVideo.disablePictureInPicture=true; nativeVideo.disableRemotePlayback=true;
+    nativeVideo.setAttribute('aria-label',document.documentElement.lang==='ja'?'KAIJU 特報':'KAIJU teaser');
+    nativeVideo.addEventListener('contextmenu',function(e){e.preventDefault();});
+    v.replaceWith(nativeVideo);v=nativeVideo;
+    function setState(value){state=value;clearTimeout(hideT);if(big&&value===1)hideSoon(2500);else m.classList.remove('playing');}
+    v.addEventListener('play',function(){setState(1);});
+    v.addEventListener('pause',function(){setState(2);});
+    v.addEventListener('ended',function(){setState(0);});
+    v.addEventListener('loadedmetadata',function(){paint();});
+    v.addEventListener('timeupdate',function(){cur=v.currentTime;paint();});
+    v.addEventListener('error',function(){if(m.classList.contains('open')){resume=false;setState(2);subs.textContent=document.documentElement.lang==='ja'?'動画を読み込めませんでした。閉じてもう一度お試しください。':'Unable to load the teaser. Close and try again.';}});
+    function connectPlayer(){
+      player={pause:function(){v.pause();return Promise.resolve();},play:function(){return v.play();}};
+      v.play().catch(function(){});
     }
     function hideSoon(ms){clearTimeout(hideT);hideT=setTimeout(function(){if(state!==1)return;if(document.activeElement===sel)hideSoon(ms);else m.classList.add('playing');},ms);}
     function reveal(){m.classList.remove('playing');hideSoon(4000);}
@@ -76,11 +72,9 @@
     function open(){var site=document.documentElement.lang==='ja'?'ja':'en';lang=site;on=true;
       try{var p=localStorage.getItem('nsp-sub-lang');if(p&&Object.prototype.hasOwnProperty.call(SUBS,p))lang=p;on=localStorage.getItem('nsp-sub-on')!=='0';}catch(e){}
       big=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:600px) and (pointer:coarse)').matches;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
-      var desktopSubs=!big&&typeof m.requestFullscreen==='function'&&window.matchMedia('(any-hover:hover) and (any-pointer:fine)').matches;
-      var url='https://player.vimeo.com/video/1254707657?autoplay=1&playsinline=1&dnt=1&transparent=0&byline=0&portrait=0'+(big||desktopSubs?'&fullscreen=0':'');
-      v.referrerPolicy='strict-origin-when-cross-origin';v.src=url;
-      m.classList.add('open');m.querySelector('.x').focus();if(big)goFull();connectPlayer(url);}
-    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';if(player){['play','pause','ended','timeupdate'].forEach(function(event){player.off(event);});player=null;}var frame=v.cloneNode(false);frame.src='about:blank';v.replaceWith(frame);v=frame;}
+      v.src='https://northstar-trailer.james-christy.workers.dev/kaiju-teaser.mp4';
+      m.classList.add('open');m.querySelector('.x').focus();connectPlayer();if(big)goFull();}
+    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';player=null;v.pause();v.removeAttribute('src');v.load();}
         document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-teaser]');if(a){e.preventDefault();open();}});
     m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
