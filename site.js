@@ -50,8 +50,19 @@
     var source='', hls=null, library=null, libraryTag=null, libraryFailed=false, generation=0, wanted=false;
     var prewarming=false, warmAttempted=false, mediaAttached=false, suspended=false;
     var manifest=mediaRoot+'/hls/master.m3u8';
+    var manifest60=mediaRoot+'/hls-60/r1/master.m3u8', decoder60=false, failed60=false, retry30=null;
+    // Probe in parallel. An unfinished probe never delays or upgrades an in-flight start.
+    if(document.querySelector('a[data-teaser]')&&preferAndroidMse()&&navigator.mediaCapabilities&&navigator.mediaCapabilities.decodingInfo){
+      navigator.mediaCapabilities.decodingInfo({type:'media-source',video:{
+        contentType:'video/mp4; codecs="avc1.64002a"',width:1920,height:1080,bitrate:3943369,framerate:60000/1001
+      }}).then(function(c){decoder60=c.supported&&c.smooth&&c.powerEfficient;},function(){});
+    }
+    function select60(){
+      var n=navigator.connection;
+      return decoder60&&!failed60&&preferAndroidMse()&&!(n&&(/3g/.test(n.effectiveType)||(n.downlink>0&&n.downlink<4)));
+    }
     function playVideo(){if(document.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
-    function destroyHls(){if(hls){var old=hls;hls=null;old.destroy();}}
+    function destroyHls(){if(hls){var old=hls;hls=null;retry30=null;old.destroy();}}
     function current(id){return id===generation&&m.classList.contains('open');}
     function mp4(position,playing,id){
       if(!current(id)||source==='mp4')return;
@@ -68,11 +79,12 @@
     }
     function fallback(id){
       if(!current(id)||source==='mp4')return;
+      if(retry30){retry30();return;}
       mp4(v.currentTime||cur,wanted,id);
     }
     v.addEventListener('error',function(){
       if(!v.error)return;
-      if(prewarming){cancelWarmup();return;}
+      if(prewarming){if(retry30)retry30();else cancelWarmup();return;}
       if(!m.classList.contains('open'))return;
       if(source==='native'||source==='hls'){fallback(generation);return;}
       if(source!=='mp4')return;
@@ -139,15 +151,25 @@
       prewarming=false;mediaAttached=false;generation++;source='';
       destroyHls();v.removeAttribute('src');v.load();
     }
-    function startHls(Hls,id,warming){
+    function startHls(Hls,id,warming,force30,position){
+      var stream60=!force30&&select60();
       source='hls';mediaAttached=false;
       if(debugPanel){delete debugPhases.manifest;delete debugPhases.segment;}
       debug(warming?'HLS.js warm start':'HLS.js tap start');
-      var instance=new Hls({capLevelToPlayerSize:true,enableWorker:false,startLevel:warming||preferAndroidMse()?0:-1});
+      var instance=new Hls({capLevelToPlayerSize:true,enableWorker:false,startLevel:warming||preferAndroidMse()?0:-1,startPosition:position||-1});
       hls=instance;
+      retry30=stream60?function(){
+        if(hls!==instance)return;
+        failed60=true;
+        var wasWarm=prewarming, playbackPosition=v.currentTime||cur||0, shouldPlay=wanted;
+        destroyHls();
+        wanted=shouldPlay;
+        debug('60 fps unavailable: retry 30 fps');
+        startHls(Hls,id,wasWarm,true,wasWarm?0:playbackPosition);
+      }:null;
       instance.on(Hls.Events.ERROR,function(_,data){
         if(!data.fatal||hls!==instance)return;
-        if(prewarming)cancelWarmup();else fallback(id);
+        if(retry30)retry30();else if(prewarming)cancelWarmup();else fallback(id);
       });
       if(warming)instance.on(Hls.Events.FRAG_LOADED,function(_,data){
         // Keep the handoff segment at the opening quality. A fast speculative
@@ -171,7 +193,7 @@
         mediaAttached=true;
         if(current(id)&&wanted)playVideo();
       });
-      instance.loadSource(manifest);
+      instance.loadSource(stream60?manifest60:manifest);
       instance.attachMedia(v);
     }
     var debugPanel=null,debugLog=[],debugTapAt=null,debugFirstTime='',debugTick=-1,debugSession=0,debugWarm='not started',debugPath='—',debugIssue='—',debugPhases={};
