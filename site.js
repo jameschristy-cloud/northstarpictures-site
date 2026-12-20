@@ -41,14 +41,16 @@
     nativeVideo.addEventListener('contextmenu',function(e){e.preventDefault();});
     v.replaceWith(nativeVideo);v=nativeVideo;
     function setState(value){state=value;clearTimeout(hideT);if(big&&value===1)hideSoon(2500);else m.classList.remove('playing');}
-    v.addEventListener('play',function(){setState(1);});
-    v.addEventListener('pause',function(){setState(2);});
-    v.addEventListener('ended',function(){setState(0);});
+    v.addEventListener('play',function(){if(m.classList.contains('open'))setState(1);});
+    v.addEventListener('pause',function(){if(m.classList.contains('open'))setState(2);});
+    v.addEventListener('ended',function(){if(m.classList.contains('open'))setState(0);});
     v.addEventListener('loadedmetadata',function(){paint();});
     v.addEventListener('timeupdate',function(){cur=v.currentTime;paint();});
     var mediaRoot='https://northstar-trailer.james-christy.workers.dev';
     var source='', hls=null, library=null, libraryTag=null, generation=0, wanted=false;
-    function playVideo(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    var prewarming=false, warmAttempted=false, mediaAttached=false, suspended=false;
+    var manifest=mediaRoot+'/hls/master.m3u8';
+    function playVideo(){if(document.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
     function destroyHls(){if(hls){var old=hls;hls=null;old.destroy();}}
     function current(id){return id===generation&&m.classList.contains('open');}
     function mp4(position,playing,id){
@@ -69,7 +71,9 @@
       mp4(v.currentTime||cur,wanted,id);
     }
     v.addEventListener('error',function(){
-      if(!m.classList.contains('open')||!v.error)return;
+      if(!v.error)return;
+      if(prewarming){cancelWarmup();return;}
+      if(!m.classList.contains('open'))return;
       if(source==='native'||source==='hls'){fallback(generation);return;}
       if(source!=='mp4')return;
       resume=false;setState(2);
@@ -94,7 +98,8 @@
     function nativeHls(){return !!v.canPlayType('application/vnd.apple.mpegurl');}
     function canWarmLibrary(){
       var n=navigator.connection;
-      return !nativeHls()&&(window.MediaSource||window.ManagedMediaSource)&&!(n&&(n.saveData||/2g/.test(n.effectiveType)));
+      var androidMse=/\bAndroid\b/.test(navigator.userAgent)&&!!window.MediaSource;
+      return (!nativeHls()||androidMse)&&(window.MediaSource||window.ManagedMediaSource)&&!(n&&(n.saveData||/2g/.test(n.effectiveType)));
     }
     function warmConnection(){
       if(warmedConnection||document.getElementById('teaser-media-preconnect'))return;
@@ -105,12 +110,14 @@
     }
     function warmLibrary(){if(canWarmLibrary())loadHls('low').catch(function(){});}
     if(document.querySelector('a[data-teaser]')){
-      // Warm the small player dependency on visible trailer entry pages, not the video.
-      function afterLoad(){
-        if('requestIdleCallback' in window)window.requestIdleCallback(warmLibrary,{timeout:1500});
-        else setTimeout(warmLibrary,300);
+      // Only the two homepages have the actual trailer link; warm one fragment after idle.
+      function afterPaint(){
+        if('requestIdleCallback' in window)window.requestIdleCallback(warmFirstFragment,{timeout:350});
+        else setTimeout(warmFirstFragment,100);
       }
-      if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad,{once:true});
+      // Let the homepage render before opportunistic buffering, without waiting
+      // for unrelated images/fonts to finish loading.
+      requestAnimationFrame(function(){requestAnimationFrame(afterPaint);});
       function trailerIntent(e){
         if(e.target.closest&&e.target.closest('a[data-teaser]')){warmConnection();warmLibrary();}
       }
@@ -118,29 +125,74 @@
       document.addEventListener('pointerdown',trailerIntent,{passive:true});
       document.addEventListener('focusin',trailerIntent);
     }
-    function connectPlayer(){
-      var id=++generation,url=mediaRoot+'/hls/master.m3u8';
-      wanted=true;
-      player={pause:function(){v.pause();return Promise.resolve();},play:function(){return v.play();}};
-      if(nativeHls()){
-        source='native'; v.src=url;playVideo();return;
+    function cancelWarmup(){
+      if(!prewarming)return;
+      prewarming=false;mediaAttached=false;generation++;source='';
+      destroyHls();v.removeAttribute('src');v.load();
+    }
+    function startHls(Hls,id,warming){
+      source='hls';mediaAttached=false;
+      var instance=new Hls({capLevelToPlayerSize:true,enableWorker:false,startLevel:warming?0:-1});
+      hls=instance;
+      instance.on(Hls.Events.ERROR,function(_,data){
+        if(!data.fatal||hls!==instance)return;
+        if(prewarming)cancelWarmup();else fallback(id);
+      });
+      if(warming)instance.on(Hls.Events.FRAG_LOADING,function(_,data){
+        // FRAG_LOADING fires after the request starts. Pause scheduling now, before
+        // the built-in buffering callback can request the second numbered segment.
+        if(prewarming&&data.frag.type==='main'&&Number.isFinite(data.frag.sn))instance.pauseBuffering();
+      });
+      instance.on(Hls.Events.MEDIA_ATTACHED,function(){
+        if(hls!==instance)return;
+        mediaAttached=true;
+        if(current(id)&&wanted)playVideo();
+      });
+      instance.loadSource(manifest);
+      instance.attachMedia(v);
+    }
+    function warmFirstFragment(){
+      if(warmAttempted||document.hidden||source||m.classList.contains('open')||!canWarmLibrary())return;
+      warmAttempted=true;
+      var id=generation;
+      loadHls('low').then(function(Hls){
+        if(id!==generation||document.hidden||source||m.classList.contains('open')||!Hls.isSupported())return;
+        prewarming=true;startHls(Hls,++generation,true);
+      }).catch(function(){cancelWarmup();});
+    }
+    function connectPlayer(autoplay){
+      wanted=autoplay!==false;suspended=false;
+      player={pause:function(){v.pause();return Promise.resolve();},play:function(){return document.hidden?Promise.resolve():v.play();}};
+      if(prewarming&&hls){
+        prewarming=false;
+        hls.resumeBuffering();
+        if(mediaAttached&&wanted)playVideo();
+        return;
       }
-      if(!window.MediaSource&&!window.ManagedMediaSource){mp4(0,true,id);return;}
+      var id=++generation;
+      if(nativeHls()){
+        source='native';v.src=manifest;if(wanted)playVideo();return;
+      }
+      if(!window.MediaSource&&!window.ManagedMediaSource){mp4(0,wanted,id);return;}
       loadHls('high').then(function(Hls){
-        if(!current(id))return;
+        if(!current(id)||document.hidden)return;
         if(!Hls.isSupported()){fallback(id);return;}
-        source='hls';
-        hls=new Hls({capLevelToPlayerSize:true,enableWorker:false});
-        hls.on(Hls.Events.ERROR,function(_,data){if(data.fatal)fallback(id);});
-        hls.on(Hls.Events.MEDIA_ATTACHED,function(){
-          if(!current(id)||source!=='hls')return;
-          // Native controls remain visible if a browser requires a second tap for sound.
-          if(wanted)playVideo();
-        });
-        hls.loadSource(url);
-        hls.attachMedia(v);
+        startHls(Hls,id,false);
       }).catch(function(){fallback(id);});
     }
+    function hidePlayback(){
+      if(prewarming){cancelWarmup();return;}
+      if(!m.classList.contains('open'))return;
+      wanted=false;v.pause();
+      if(hls){suspended=true;hls.stopLoad();}
+    }
+    document.addEventListener('visibilitychange',function(){if(document.hidden)hidePlayback();else if(m.classList.contains('open')&&!source)connectPlayer(false);});
+    window.addEventListener('pagehide',hidePlayback);
+    v.addEventListener('play',function(){
+      if(!m.classList.contains('open')){v.pause();return;}
+      if(document.hidden){hidePlayback();return;}
+      if(suspended&&hls){suspended=false;hls.startLoad(v.currentTime||-1,true);}
+    });
     v.addEventListener('playing',function(){wanted=true;});
     v.addEventListener('pause',function(){if(source&&v.readyState>=2&&!v.error)wanted=false;});
     function hideSoon(ms){clearTimeout(hideT);hideT=setTimeout(function(){if(state!==1)return;if(document.activeElement===sel)hideSoon(ms);else m.classList.add('playing');},ms);}
@@ -166,7 +218,7 @@
       big=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:600px) and (pointer:coarse)').matches;cur=0;labels();paint();m.classList.toggle('bigsubs',big);
       if(m.classList.contains('open'))return;
       m.classList.add('open');m.querySelector('.x').focus();connectPlayer();if(big)goFull();}
-    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';player=null;generation++;source='';wanted=false;destroyHls();v.pause();v.removeAttribute('src');v.load();}
+    function close(){clearTimeout(hideT);clearTimeout(noticeT);m.classList.remove('notice');state=-1;resume=false;m.classList.remove('playing');m.classList.remove('zoom');if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}m.classList.remove('open');big=false;subs.textContent='';player=null;generation++;source='';wanted=false;prewarming=false;warmAttempted=true;suspended=false;mediaAttached=false;destroyHls();v.pause();v.removeAttribute('src');v.load();}
         document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-teaser]');if(a){e.preventDefault();open();}});
     m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
